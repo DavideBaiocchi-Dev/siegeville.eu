@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>(function(){try{var m=location.pathname.match(/^\/(it|ru|zh)(\/|$)/);var l=m?m[1]:localStorage.getItem('sv_lang');if(l==='it'||l==='ru'||l==='zh'){document.documentElement.className+=' sv-i18n-loading';}}catch(e){}})();</script>
+    <style>html.sv-i18n-loading body{opacity:0;animation:svI18nShow 0s 2.6s forwards}@keyframes svI18nShow{to{opacity:1}}</style>
+    <title>Compare Clash Royale players | SiegeVille</title>
+    <meta name="description" content="Compare two Clash Royale players side by side: trophies, win rate, current form, decks and more.">
+    <link rel="canonical" href="https://siegeville.eu/compare">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SiegeVille">
+    <meta property="og:url" content="https://siegeville.eu/compare">
+    <meta property="og:title" content="Compare Clash Royale players | SiegeVille">
+    <meta property="og:description" content="Compare two Clash Royale players side by side.">
+    <meta property="og:image" content="https://siegeville.eu/icon-512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://siegeville.eu/compare">
+    <meta name="twitter:title" content="Compare Clash Royale players | SiegeVille">
+    <meta name="twitter:description" content="Compare two Clash Royale players side by side.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+    <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face { font-family: 'Bricolage Grotesque'; font-display: swap; font-weight: 200 800; src: url('/fonts/bricolage-grotesque.woff2') format('woff2'); }
+        @font-face { font-family: 'Manrope'; font-display: swap; font-weight: 200 800; src: url('/fonts/manrope.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+        @font-face { font-family: 'Manrope'; font-display: swap; font-weight: 200 800; src: url('/fonts/manrope-cyrillic.woff2') format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+        @font-face { font-family: 'JetBrains Mono'; font-display: swap; font-weight: 100 800; src: url('/fonts/jetbrains-mono.woff2') format('woff2'); }
+        :root {
+            --night: #050505; --surface: #0f0f0f; --surface-2: #161616; --line: #2a2a2a; --line-soft: rgba(255,255,255,.09);
+            --ink: #fff; --ink-2: #cfcfcf; --ink-3: #9a9a9a;
+            --display: 'Bricolage Grotesque', system-ui, sans-serif; --main: 'Manrope', system-ui, sans-serif; --mono: 'JetBrains Mono', monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { background: var(--night); }
+        body {
+            min-height: 100vh; color: var(--ink); font-family: var(--main);
+            background: radial-gradient(1000px 560px at 50% -220px, rgba(255,255,255,.09), transparent 70%), var(--night);
+            -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 1;
+        }
+        a { color: inherit; }
+        :focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 6px; }
+        .top { position: sticky; top: 0; z-index: 10; background: rgba(5,5,5,.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line-soft); }
+        .top-in { max-width: 980px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
+        .brand img { width: 32px; height: 32px; }
+        .brand span { color: #bdbdbd; }
+        .back { color: var(--ink-2); text-decoration: none; font-weight: 700; font-size: .9rem; border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; }
+        main { max-width: 980px; margin: 0 auto; padding: 28px 16px 64px; }
+        h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 7vw, 3.4rem); letter-spacing: -.035em; line-height: 1; text-align: center; }
+        .lead { text-align: center; color: var(--ink-2); margin: 12px auto 24px; max-width: 32em; line-height: 1.55; }
+        form { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 8px; }
+        .field { display: flex; align-items: center; gap: 6px; padding: 0 12px; background: var(--night); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+        .field:focus-within { border-color: #fff; }
+        .field b { color: var(--ink-3); }
+        /* the field shows focus with its own border: no second outline on the input */
+        input:focus, input:focus-visible { outline: none; box-shadow: none; }
+        .field:focus-within { box-shadow: 0 0 0 3px rgba(255,255,255,.12); }
+        input { width: 100%; -webkit-appearance: none; appearance: none; border-radius: 0; min-width: 0; background: none; border: 0; outline: 0; color: var(--ink); font: 700 1rem var(--main); padding: 14px 0; text-transform: uppercase; }
+        input::placeholder { text-transform: none; color: var(--ink-3); font-weight: 500; }
+        .vs { font-family: var(--display); font-weight: 800; color: var(--ink-3); }
+        .go { grid-column: 1 / -1; background: linear-gradient(180deg, #fff, #cfcfcf); color: #000; border: 0; border-radius: 14px; padding: 14px; font: 800 1rem var(--main); cursor: pointer; }
+        .go:active { transform: scale(.98); }
+        .msg { text-align: center; color: var(--ink-2); margin-top: 24px; }
+        .board { margin-top: 26px; display: none; }
+        .board.on { display: block; animation: rise .5s cubic-bezier(.2,.8,.2,1); }
+        @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+        .heads { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .head { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--line-soft); border-radius: 20px; padding: 16px; min-width: 0; }
+        .head.winner { border-color: rgba(255,255,255,.55); }
+        .head .lvl { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 12px; background: #fff; color: #000; font-family: var(--display); font-weight: 800; margin-bottom: 10px; }
+        .head h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.1rem, 4.4vw, 1.6rem); letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .head a.tag { font-family: var(--mono); color: var(--ink-3); font-size: .85rem; text-decoration: none; }
+        .head .clan { color: var(--ink-2); font-size: .85rem; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .score { text-align: center; margin: 16px 0 8px; color: var(--ink-2); font-weight: 600; }
+        .score strong { color: #fff; font-family: var(--display); font-size: 1.3rem; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+        td { background: var(--surface); padding: 12px 14px; font-variant-numeric: tabular-nums; }
+        td:first-child { border-radius: 12px 0 0 12px; text-align: left; }
+        td:last-child { border-radius: 0 12px 12px 0; text-align: right; }
+        td.lbl { text-align: center; color: var(--ink-3); font-size: .82rem; font-weight: 600; width: 34%; }
+        td.v { font-family: var(--display); font-weight: 800; font-size: 1.1rem; color: #7a7a7a; width: 33%; }
+        td.v.best { color: #fff; }
+        td.v.best::after { content: " ●"; font-size: .6rem; vertical-align: middle; }
+        td.v:first-child.best::after { content: ""; }
+        td.v:first-child.best::before { content: "● "; font-size: .6rem; vertical-align: middle; }
+        h3 { font-family: var(--display); font-weight: 800; font-size: 1.2rem; margin: 22px 0 10px; }
+        .decks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .deck { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 16px; padding: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+        .deck img { width: 100%; aspect-ratio: 5/6; object-fit: contain; }
+        .deck p { grid-column: 1 / -1; color: var(--ink-3); font-size: .8rem; text-align: center; margin-top: 4px; }
+        .actions { display: flex; gap: 8px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+        .btn { background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--ink); border-radius: 12px; padding: 11px 16px; font: 700 .92rem var(--main); text-decoration: none; cursor: pointer; }
+        .btn.primary { background: #fff; color: #000; border-color: #fff; }
+        .top-in { gap: 8px; }
+        .top-in .brand { margin-right: auto; }
+        .sv-lang { position: relative; }
+        .sv-lang-toggle { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--ink); font: 800 .8rem/1 var(--main); cursor: pointer; }
+        .sv-lang-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 20; min-width: 150px; padding: 6px; border-radius: 14px; background: #0f0f0f; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.6); display: flex; flex-direction: column; gap: 2px; }
+        .sv-lang-menu[hidden] { display: none; }
+        .sv-lang-menu button { text-align: left; padding: 10px 12px; border-radius: 10px; border: 0; background: transparent; color: var(--ink-2); font: 700 .92rem/1.2 var(--main); cursor: pointer; }
+        .sv-lang-menu button.active { background: #fff; color: #000; }
+        @media (max-width: 560px) {
+            form { grid-template-columns: 1fr; }
+            .vs { text-align: center; }
+            td { padding: 10px 8px; }
+            td.v { font-size: 1rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { .board.on { animation: none; } }
+    </style>
+</head>
+<body>
+    <header class="top"><div class="top-in">
+        <a class="brand" href="/" translate="no"><img src="/side_emblem_transparent.png" alt=""><b>Siege<span>Ville</span></b></a>
+        <a class="back" href="/">Back to tracker</a>
+    </div></header>
+
+    <main>
+        <h1>Player vs player</h1>
+        <p class="lead">Put two Clash Royale players side by side: trophies, win rate, current form and decks.</p>
+
+        <form id="cmp-form" autocomplete="off">
+            <label class="field"><b>#</b><input id="tag-a" placeholder="First player tag" aria-label="First player tag" spellcheck="false"></label>
+            <span class="vs" aria-hidden="true">vs</span>
+            <label class="field"><b>#</b><input id="tag-b" placeholder="Second player tag" aria-label="Second player tag" spellcheck="false"></label>
+            <button class="go" type="submit">Compare players</button>
+        </form>
+
+        <p class="msg" id="msg" role="status"></p>
+
+        <section class="board" id="board" aria-live="polite"></section>
+    </main>
+
+    <script src="/i18n.js?v=7.7.0"></script>
+    <script>
+    (function () {
+        const $ = id => document.getElementById(id);
+        const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const nf = new Intl.NumberFormat('en-US');
+        const clean = v => String(v || '').trim().toUpperCase().replace(/^#/, '').replace(/O/g, '0');
+
+        function form(battles) {
+            const list = (battles || []).filter(b => b.team?.[0] && b.opponent?.[0]).slice(0, 25);
+            let w = 0;
+            list.forEach(b => { if ((b.team[0].crowns || 0) > (b.opponent[0].crowns || 0)) w++; });
+            return list.length ? Math.round((w / list.length) * 100) : null;
+        }
+        const avgElixir = deck => {
+            const v = (deck || []).map(c => c.elixirCost).filter(x => typeof x === 'number');
+            return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : null;
+        };
+        const icon = c => {
+            const src = c.iconUrls ? ((c.evolutionLevel > 0 && c.iconUrls.evolutionMedium) || c.iconUrls.medium) : '';
+            return `<img src="${esc(src)}" alt="${esc(c.name)}" title="${esc(c.name)}" loading="lazy">`;
+        };
+
+        async function load(tag) {
+            const r = await fetch(`/api/player/${encodeURIComponent(tag)}`);
+            const data = await r.json().catch(() => ({}));
+            if (!r.ok) {
+                const err = new Error(data.reason === 'turnstile_required'
+                    ? 'Open the SiegeVille homepage once to pass the security check, then come back.'
+                    : (data.error || `Player #${tag} not found.`));
+                throw err;
+            }
+            return data;
+        }
+
+        function render(A, B) {
+            const a = A.player, b = B.player;
+            const rows = [
+                ['Trophies', a.trophies, b.trophies, 'high'],
+                ['Best trophies', a.bestTrophies, b.bestTrophies, 'high'],
+                ['King level', a.expLevel, b.expLevel, 'high'],
+                ['Win rate (all time)', a.wins + a.losses ? Math.round(a.wins / (a.wins + a.losses) * 1000) / 10 : null, b.wins + b.losses ? Math.round(b.wins / (b.wins + b.losses) * 1000) / 10 : null, 'high', '%'],
+                ['Form (last 25)', form(A.battleLog), form(B.battleLog), 'high', '%'],
+                ['Wins', a.wins, b.wins, 'high'],
+                ['3-crown wins', a.threeCrownWins, b.threeCrownWins, 'high'],
+                ['Battles played', a.battleCount, b.battleCount, 'high'],
+                ['Cards collected', (a.cards || []).length, (b.cards || []).length, 'high'],
+                ['Deck elixir', avgElixir(a.currentDeck), avgElixir(b.currentDeck), 'none']
+            ];
+            let sa = 0, sb = 0;
+            const tr = rows.map(([label, va, vb, rule, unit = '']) => {
+                let ca = '', cb = '';
+                if (rule === 'high' && typeof va === 'number' && typeof vb === 'number' && va !== vb) {
+                    if (va > vb) { ca = 'best'; sa++; } else { cb = 'best'; sb++; }
+                }
+                const f = v => (v === null || v === undefined) ? '—' : nf.format(v) + unit;
+                return `<tr><td class="v ${ca}">${f(va)}</td><td class="lbl">${label}</td><td class="v ${cb}">${f(vb)}</td></tr>`;
+            }).join('');
+            const head = (p, win) => `<div class="head ${win ? 'winner' : ''}">
+                <div class="lvl">${esc(p.expLevel)}</div>
+                <h2>${esc(p.name)}</h2>
+                <a class="tag" href="/player/${esc(p.tag.replace('#', ''))}">${esc(p.tag)}</a>
+                <p class="clan">${esc(p.clan ? p.clan.name : 'No clan')}</p>
+            </div>`;
+            const deck = p => `<div class="deck">${(p.currentDeck || []).map(icon).join('')}<p>${esc(p.name)}</p></div>`;
+            const lead = sa === sb ? 'Dead even' : `<strong>${esc(sa > sb ? a.name : b.name)}</strong> leads ${Math.max(sa, sb)}–${Math.min(sa, sb)}`;
+            $('board').innerHTML = `
+                <div class="heads">${head(a, sa > sb)}${head(b, sb > sa)}</div>
+                <p class="score">${lead}</p>
+                <table><tbody>${tr}</tbody></table>
+                <h3>Current decks</h3>
+                <div class="decks">${deck(a)}${deck(b)}</div>
+                <div class="actions">
+                    <button class="btn primary" id="share">Copy link</button>
+                    <a class="btn" href="/player/${esc(a.tag.replace('#', ''))}">${esc(a.name)}'s profile</a>
+                    <a class="btn" href="/player/${esc(b.tag.replace('#', ''))}">${esc(b.name)}'s profile</a>
+                </div>`;
+            $('board').classList.add('on');
+            document.title = `${a.name} vs ${b.name} – Clash Royale comparison | SiegeVille`;
+            $('share').onclick = async () => {
+                const url = location.href;
+                try {
+                    if (navigator.share) await navigator.share({ title: document.title, url });
+                    else { await navigator.clipboard.writeText(url); $('share').textContent = 'Link copied'; }
+                } catch (_) {}
+            };
+        }
+
+        async function compare(ta, tb, push) {
+            ta = clean(ta); tb = clean(tb);
+            $('tag-a').value = ta; $('tag-b').value = tb;
+            if (!ta || !tb) { $('msg').textContent = 'Enter both player tags.'; return; }
+            if (ta === tb) { $('msg').textContent = 'Pick two different players.'; return; }
+            $('msg').textContent = 'Loading both players…';
+            $('board').classList.remove('on');
+            try {
+                const [A, B] = await Promise.all([load(ta), load(tb)]);
+                $('msg').textContent = '';
+                if (push) history.pushState({}, '', `/compare/${ta}/${tb}`);
+                render(A, B);
+            } catch (e) {
+                $('msg').textContent = e.message;
+            }
+        }
+
+        $('cmp-form').addEventListener('submit', e => {
+            e.preventDefault();
+            compare($('tag-a').value, $('tag-b').value, true);
+        });
+
+        const parts = location.pathname.split('/').filter(Boolean); // ["compare", A, B]
+        if (parts[1]) $('tag-a').value = clean(parts[1]);
+        if (parts[1] && parts[2]) compare(parts[1], parts[2], false);
+        else if (parts[1]) $('tag-b').focus();
+        window.addEventListener('popstate', () => location.reload());
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SiegeVille Recoil – Standalone Windows App | SiegeVille</title>
+    <meta name="description" content="Download SiegeVille Recoil v7.5 for Windows. Standalone anti-recoil suite with 78 operators, Auto-Learn [F6], automatic R6 GameSettings.ini sync, Makcu 2-PC support and instant token activation.">
+    <link rel="canonical" href="https://siegeville.eu/recoil">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SiegeVille">
+    <meta property="og:url" content="https://siegeville.eu/recoil">
+    <meta property="og:title" content="SiegeVille Recoil – Standalone Windows App">
+    <meta property="og:description" content="78 Operators, Auto-Learn [F6], Auto R6 Settings Sync, Makcu 2-PC & 1-PC support. Download SiegeVille.exe directly.">
+    <meta property="og:image" content="https://siegeville.eu/icon-512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+    <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css?v=7.9.5">
+    <style>
+        @font-face { font-family: 'Bricolage Grotesque'; font-display: swap; font-weight: 200 800; src: url('/fonts/bricolage-grotesque.woff2') format('woff2'); }
+        @font-face { font-family: 'Manrope'; font-display: swap; font-weight: 200 800; src: url('/fonts/manrope.woff2') format('woff2'); }
+        :root {
+            --night: #050505;
+            --surface: #0f0f0f;
+            --surface-2: #161616;
+            --line: #2a2a2a;
+            --line-soft: rgba(255, 255, 255, 0.12);
+            --ink: #ffffff;
+            --ink-2: #cfcfcf;
+            --ink-3: #9a9a9a;
+            --display: 'Bricolage Grotesque', system-ui, sans-serif;
+            --main: 'Manrope', system-ui, sans-serif;
+            --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        /* /style.css is shared with the home (navbar + menu): keep this page's own look.
+           Its "* { font-family }" rule must not replace the fonts the content inherits,
+           and the home's flex body / film grain are not used here. */
+        :where(main, main :not(code, pre, kbd, samp)) { font-family: inherit; }
+        :where(main code, main pre, main kbd, main samp) { font-family: monospace; }
+        main { font-feature-settings: normal; text-rendering: auto; }
+        body { display: block; }
+        body::after { content: none; }
+
+        /* Current page in the shared navbar (desktop links + mobile menu) */
+        .nav-links .nav-link-btn.active { background: rgba(255, 255, 255, 0.14) !important; border-color: rgba(255, 255, 255, 0.35) !important; color: #fff !important; }
+        .m-drawer-link-btn.active { background: rgba(255, 255, 255, 0.08) !important; border-color: rgba(255, 255, 255, 0.35) !important; }
+        .m-drawer-user-lead { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+        html { background: var(--night); scroll-behavior: smooth; overflow-x: clip; }
+        body {
+            min-height: 100vh;
+            color: var(--ink);
+            font-family: var(--main);
+            background:
+                radial-gradient(1100px 620px at 50% -220px, rgba(255, 255, 255, 0.10), transparent 70%),
+                #050505;
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        a { color: inherit; }
+        img { display: block; max-width: 100%; }
+
+        /* Signature left-edge SiegeVille watermark (matches index.html) */
+        .side-graphic-overlay {
+            position: fixed; top: 50%; left: 0;
+            transform: translate3d(-50%, -50%, 0);
+            width: clamp(700px, 68vw, 1250px); height: clamp(700px, 68vw, 1250px);
+            background: url('/side_emblem_transparent.webp') center / contain no-repeat;
+            opacity: 0.06; filter: saturate(0) brightness(1.4);
+            pointer-events: none; z-index: 0;
+        }
+
+
+        main { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 56px 20px 80px; }
+
+        /* Hero */
+        .hero { text-align: center; max-width: 780px; margin: 0 auto; }
+        .tag {
+            display: inline-flex; align-items: center; gap: 9px;
+            padding: 6px 15px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--ink-2); font-size: .78rem; font-weight: 700; letter-spacing: .06em;
+        }
+        .tag i { width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16); }
+
+        h1 {
+            margin-top: 20px; font-family: var(--display); font-weight: 900;
+            font-size: clamp(2.8rem, 9vw, 5.6rem); letter-spacing: -.05em; line-height: .92;
+            color: #fff; text-shadow: 0 4px 30px rgba(255, 255, 255, 0.22), 0 12px 40px rgba(0, 0, 0, 0.85);
+        }
+        h1 .dim { color: #a1a1aa; }
+        .sub-tagline {
+            display: inline-flex; align-items: center; gap: 14px; margin-top: 16px;
+            font-size: .82rem; font-weight: 800; letter-spacing: .28em; text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.62);
+        }
+        .sub-tagline::before, .sub-tagline::after {
+            content: ""; width: 34px; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45));
+        }
+        .sub-tagline::after { transform: scaleX(-1); }
+
+        .lead { color: var(--ink-2); margin: 22px auto 0; max-width: 36em; line-height: 1.65; font-size: 1.05rem; }
+
+        /* Buttons matching index.html hero */
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
+        .btn {
+            position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            min-height: 54px; padding: 0 26px; border-radius: 14px;
+            font-weight: 800; font-size: .98rem; text-decoration: none;
+            transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn:active { transform: scale(0.97); }
+        .btn-main {
+            background: linear-gradient(180deg, #ffffff, #a6a6a6);
+            color: #050505;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 10px 30px rgba(255, 255, 255, 0.12);
+        }
+        .btn-main:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 36px rgba(255, 255, 255, 0.22); }
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); color: #fff;
+        }
+        .btn-ghost:hover { border-color: #d9d9d9; background: rgba(255, 255, 255, 0.12); }
+
+        .file-meta {
+            margin-top: 16px; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px;
+            font-family: var(--mono); font-size: .78rem; color: var(--ink-3);
+        }
+        .file-meta b { color: var(--ink-2); }
+
+        /* Bento Cards matching index.html .sv-spot-card */
+        .section-title {
+            margin-top: 68px; margin-bottom: 18px; text-align: center;
+            font-family: var(--display); font-size: 1.6rem; font-weight: 800; letter-spacing: -.025em;
+        }
+        .section-sub {
+            max-width: 540px; margin: -8px auto 24px; text-align: center;
+            font-size: .92rem; color: var(--ink-3); line-height: 1.55;
+        }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .card {
+            background: radial-gradient(420px 220px at 0% 0%, rgba(255, 255, 255, 0.06), transparent 70%), var(--surface);
+            border: 1px solid var(--line); border-radius: 22px; padding: 24px;
+            display: flex; flex-direction: column; gap: 8px;
+            transition: transform .18s ease, border-color .18s ease;
+        }
+        .card:hover { border-color: #3d3d3d; transform: translateY(-3px); }
+        .card-kicker {
+            width: fit-content; font-family: var(--mono); font-size: .68rem; font-weight: 800;
+            letter-spacing: .08em; text-transform: uppercase;
+            padding: 3px 9px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06); color: var(--ink-2); border: 1px solid var(--line);
+        }
+        .card h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 800; letter-spacing: normal; margin-top: 4px; color: #fff; }
+        .card p { font-size: .9rem; color: var(--ink-3); line-height: 1.55; }
+
+        /* Pricing Grid */
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+            align-items: stretch;
+        }
+        .price-card {
+            position: relative;
+            background: radial-gradient(460px 240px at 50% 0%, rgba(255, 255, 255, 0.07), transparent 72%), var(--surface);
+            border: 1px solid var(--line); border-radius: 22px; padding: 24px;
+            display: flex; flex-direction: column; gap: 14px;
+            transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+        }
+        .price-card:hover {
+            border-color: #454545; transform: translateY(-4px);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+        }
+        .price-card.featured {
+            background:
+                radial-gradient(500px 260px at 50% 0%, rgba(255, 255, 255, 0.14), transparent 72%),
+                linear-gradient(180deg, #151515 0%, #0d0d0d 100%);
+            border-color: rgba(255, 255, 255, 0.36);
+            box-shadow: 0 14px 36px rgba(255, 255, 255, 0.06);
+        }
+        .price-top {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        }
+        .price-badge {
+            width: fit-content; font-family: var(--mono); font-size: .68rem; font-weight: 800;
+            letter-spacing: .08em; text-transform: uppercase;
+            padding: 3px 9px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06); color: var(--ink-2); border: 1px solid var(--line);
+        }
+        .price-card.featured .price-badge {
+            background: #ffffff; color: #050505; border-color: #ffffff;
+        }
+        .price-card h3 {
+            font-family: var(--display); font-size: 1.2rem; font-weight: 800;
+            color: #fff; letter-spacing: -.02em;
+        }
+        .price-amount-row {
+            display: flex; align-items: baseline; gap: 8px;
+            padding: 4px 0 8px; border-bottom: 1px solid var(--line-soft);
+        }
+        .price-val {
+            font-family: var(--display); font-size: 2.35rem; font-weight: 900;
+            letter-spacing: -.04em; line-height: 1; color: #fff;
+        }
+        .price-period {
+            font-family: var(--mono); font-size: .78rem; color: var(--ink-3);
+        }
+        .price-list {
+            list-style: none; display: flex; flex-direction: column; gap: 9px;
+            font-size: .88rem; color: var(--ink-2); line-height: 1.45;
+        }
+        .price-list li {
+            display: flex; align-items: flex-start; gap: 8px;
+        }
+        .price-list li::before {
+            content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%;
+            margin-top: 7px; background: rgba(255, 255, 255, 0.72);
+        }
+        .price-list li.muted {
+            color: var(--ink-3);
+        }
+        .price-list li.muted::before {
+            background: rgba(255, 255, 255, 0.28);
+        }
+        .price-cta {
+            margin-top: auto; padding-top: 6px;
+        }
+        .btn-price {
+            width: 100%; min-height: 46px; padding: 0 18px; border-radius: 12px;
+            font-size: .9rem; font-weight: 800;
+        }
+        .price-note {
+            margin-top: 14px; text-align: center;
+            font-family: var(--mono); font-size: .76rem; color: var(--ink-3);
+        }
+
+        .steps-card {
+            margin-top: 18px; background: var(--surface); border: 1px solid var(--line);
+            border-radius: 22px; padding: 26px;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+        }
+        .step { display: flex; flex-direction: column; gap: 6px; }
+        .step-num {
+            width: 28px; height: 28px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line);
+            color: #fff; font-family: var(--mono); font-size: .82rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .step b { font-size: .96rem; margin-top: 2px; color: #fff; }
+        .step span { font-size: .88rem; color: var(--ink-3); line-height: 1.5; }
+
+        .hash-box {
+            margin-top: 18px; padding: 13px 18px; border-radius: 14px;
+            background: var(--surface); border: 1px solid var(--line);
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+            font-family: var(--mono); font-size: .75rem; color: var(--ink-3);
+        }
+        .hash-box code { color: var(--ink-2); word-break: break-all; }
+
+        footer {
+            margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line-soft);
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+            font-size: .84rem; color: var(--ink-3);
+        }
+        .dev-pill {
+            display: inline-flex; align-items: center; gap: 7px;
+            font-family: var(--mono); font-size: .78rem; font-weight: 700;
+            padding: 5px 12px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); color: var(--ink-2);
+        }
+        .dev-pill i { width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px rgba(255,255,255,.7); }
+        .dev-pill b { color: #fff; }
+
+        @media (max-width: 1024px) {
+            .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 860px) {
+            .grid, .steps-card { grid-template-columns: 1fr; }
+        }
+
+        /* Windows-only notice: shown only on touch devices (phones and tablets) */
+        .pc-only-note { display: none; }
+        @media (hover: none) and (pointer: coarse) {
+            .pc-only-note {
+                display: flex; align-items: center; justify-content: center; gap: 10px;
+                width: fit-content; max-width: 100%; margin: 16px auto 0; padding: 11px 16px;
+                border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04);
+                color: var(--ink-2); font-size: .88rem; font-weight: 700; line-height: 1.4; text-align: left;
+            }
+            .pc-only-note svg { flex: none; color: #fff; }
+        }
+
+        /* Phones */
+        @media (max-width: 599.98px) {
+            main { padding-left: 16px; padding-right: 16px; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .actions { flex-direction: column; align-items: stretch; gap: 10px; }
+            .actions .btn { width: 100%; min-height: 58px; padding: 0 18px; font-size: 1.02rem; }
+            .pc-only-note { width: 100%; }
+            .file-meta {
+                display: grid; grid-template-columns: 1fr; width: 100%; gap: 0; margin-top: 18px;
+                border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden;
+            }
+            .file-meta span {
+                display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 12px;
+                padding: 11px 14px; text-align: left;
+            }
+            .file-meta span + span { border-top: 1px solid var(--line); }
+            .file-meta b { text-align: right; overflow-wrap: anywhere; }
+            .hash-box { flex-direction: column; align-items: flex-start; }
+            .hash-box code { display: block; max-width: 100%; min-width: 0; overflow-wrap: anywhere; word-break: break-all; }
+        }
+    </style>
+</head>
+<body>
+    <div class="side-graphic-overlay" aria-hidden="true"></div>
+
+    <nav class="nav-bar">
+        <div class="nav-inner">
+            <div class="nav-brand" id="brand-home" title="Go to SiegeVille Home" style="cursor: pointer;">
+                <img src="/side_emblem_transparent.png" alt="SiegeVille Logo" class="nav-logo-img">
+                <span class="nav-title" translate="no">Siege<strong>Ville</strong></span>
+            </div>
+            <!-- Desktop Nav Links -->
+            <div class="nav-links">
+                <button type="button" id="nav-boosting-btn" class="nav-link-btn">
+                    <span>Boosting</span>
+                </button>
+                <a href="/remote" class="nav-link-btn nav-app-link"><span>Remote</span><span class="nav-new">App</span></a>
+                <a href="/recoil" class="nav-link-btn nav-app-link active" aria-current="page"><span>Recoil</span><span class="nav-new">New</span></a>
+                <a href="/rush" class="nav-link-btn nav-app-link" hidden style="display:none!important"><span>👑 Play &amp; win</span><span class="nav-new">Free</span></a>
+                <a href="/hardware" class="nav-link-btn nav-app-link"><span>Hardware</span><span class="nav-new">Soon</span></a>
+                <button type="button" id="nav-services-btn" class="nav-link-btn">
+                    <span>Services</span>
+                </button>
+                <button type="button" id="nav-reviews-btn" class="nav-link-btn">
+                    <span>Reviews</span>
+                </button>
+                <div class="nav-more" id="nav-more" hidden style="display:none!important">
+                    <button type="button" class="nav-link-btn nav-more-btn" id="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="nav-more-menu">
+                        <span>Tools</span>
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="nav-more-menu" id="nav-more-menu" role="menu" hidden>
+                        <a href="/tracker" role="menuitem" hidden><b>Clash Royale tracker</b><small>Player stats, top players and decks</small></a>
+                        <a href="/compare" role="menuitem" hidden><b>Compare players</b><small>Two players side by side</small></a>
+                        <a href="/live" role="menuitem" class="sv-pc-only" hidden><b>Live scout</b><small>Your opponent's deck, on PC</small></a>
+                        <a href="/remote" role="menuitem"><b>Remote Control</b><small>Android app, control a phone in real time</small></a>
+                        <a href="/recoil" role="menuitem"><b>SiegeVille Recoil</b><small>Standalone R6 Windows app &amp; download</small></a>
+                        <a href="/rush" role="menuitem" hidden><b>Crown Rush</b><small>Free game: win discounts and Remote keys</small></a>
+                        <a href="/hardware" role="menuitem"><b>Hardware</b><small>MAKCU and 75T DMA card, coming soon</small></a>
+                        <a href="/admin" id="nav-admin-link" role="menuitem" class="hidden"><b>Admin Panel</b><small>Site statistics</small></a>
+                    </div>
+                </div>
+                <button type="button" id="nav-hub-btn" class="nav-link-btn nav-hub-highlight">
+                    <span id="nav-hub-avatar" class="nav-hub-avatar-wrap hidden"></span>
+                    <span id="nav-hub-text">Player Hub</span>
+                </button>
+            </div>
+
+            <!-- Social icons (always visible in the header) -->
+            <div class="nav-socials">
+                <a href="https://www.tiktok.com/@siegeville" target="_blank" rel="noopener noreferrer" class="nav-social-link" aria-label="TikTok" title="TikTok">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/pvvrq_" target="_blank" rel="noopener noreferrer" class="nav-social-link" aria-label="Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+                </a>
+                <a href="https://discord.gg/RXXQgsUYQZ" target="_blank" rel="noopener noreferrer" class="nav-social-link" aria-label="Discord" title="Discord">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Toggle Button -->
+            <button type="button" id="nav-burger-btn" class="nav-burger-btn" aria-label="Open menu" aria-expanded="false">
+                <span class="burger-bar"></span>
+                <span class="burger-bar"></span>
+                <span class="burger-bar"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Overlay & Menu -->
+        <div id="mobile-nav-drawer" class="mobile-nav-drawer hidden">
+            <div class="m-drawer-inner">
+                <div class="m-drawer-header">
+                    <span class="m-drawer-title">Menu</span>
+                    <button type="button" id="m-drawer-close" class="m-drawer-close-btn" aria-label="Close menu">✕</button>
+                </div>
+                <div class="m-drawer-links">
+                    <button type="button" id="m-nav-hub-btn" class="m-drawer-link-btn m-drawer-hub-btn">
+                        <div class="m-drawer-user-lead">
+                            <span id="m-nav-hub-avatar" class="m-nav-hub-avatar-wrap hidden"></span>
+                            <span id="m-nav-hub-text">My Player Hub</span>
+                        </div>
+                        <span class="m-link-arrow">→</span>
+                    </button>
+                    <a href="/admin" id="m-nav-admin-link" class="m-drawer-link-btn hidden" style="text-decoration:none;">
+                        <span>Admin Panel</span>
+                        <span class="m-link-arrow">→</span>
+                    </a>
+                    <div class="m-drawer-group">SiegeVille</div>
+                    <button type="button" id="m-nav-boosting-btn" class="m-drawer-link-btn">
+                        <span>Boosting</span>
+                        <span class="m-link-arrow">→</span>
+                    </button>
+                    <button type="button" id="m-nav-services-btn" class="m-drawer-link-btn">
+                        <span>Services</span>
+                        <span class="m-link-arrow">→</span>
+                    </button>
+                    <button type="button" id="m-nav-reviews-btn" class="m-drawer-link-btn">
+                        <span>Reviews</span>
+                        <span class="m-link-arrow">→</span>
+                    </button>
+                    <div class="m-drawer-group">Tools &amp; Hardware</div>
+                    <a href="/remote" class="m-drawer-link-btn m-drawer-app" style="text-decoration:none;">
+                        <span class="m-drawer-app-lead"><img src="/icon-192.png" alt="" width="34" height="34"><span>Remote Control<small>Android app · from €20</small></span></span>
+                        <span class="m-link-arrow">→</span>
+                    </a>
+                    <a href="/recoil" class="m-drawer-link-btn m-drawer-app active" aria-current="page" style="text-decoration:none;">
+                        <span class="m-drawer-app-lead"><img src="/side_emblem_transparent.png" alt="" width="34" height="34" style="object-fit:contain;border-radius:9px;background:#07070c;border:1px solid rgba(168,85,247,.5);padding:3px;"><span>SiegeVille Recoil<small>R6 Windows app · standalone</small></span></span>
+                        <span class="m-link-arrow">→</span>
+                    </a>
+                    <a href="/rush" class="m-drawer-link-btn m-drawer-app" style="display:none!important;text-decoration:none;" hidden>
+                        <span class="m-drawer-app-lead"><span aria-hidden="true" style="display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg,#2a0d3d,#07030f);border:1px solid rgba(255,200,61,.5);font-size:18px">👑</span><span>Crown Rush<small>Free game · win a key</small></span></span>
+                        <span class="m-link-arrow">→</span>
+                    </a>
+                    <a href="/hardware" class="m-drawer-link-btn m-drawer-app" style="text-decoration:none;">
+                        <span class="m-drawer-app-lead"><img src="/hardware/makcu.webp" alt="" width="34" height="34" style="object-fit:contain;border-radius:9px;background:#111;border:1px solid #2a2a2a"><span>Hardware<small>MAKCU · DMA 75T · coming soon</small></span></span>
+                        <span class="m-link-arrow">→</span>
+                    </a>
+                    <div class="m-drawer-group" style="display:none!important" hidden>Tools</div>
+                    <a href="/tracker" class="m-drawer-link-btn" style="display:none!important;text-decoration:none;" hidden>
+                        <span>Clash Royale tracker</span>
+                        <span class="m-link-arrow">→</span>
+                    </a>
+                    <a href="/compare" class="m-drawer-link-btn" style="display:none!important;text-decoration:none;" hidden>
+                        <span>Compare players</span>
+                        <span class="m-link-arrow">→</span>
+                    </a>
+                </div>
+                <div class="m-drawer-footer">
+                    <div class="m-drawer-socials">
+                        <a href="https://www.tiktok.com/@siegeville" target="_blank" rel="noopener noreferrer" class="m-drawer-social-link" aria-label="TikTok" title="TikTok">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/pvvrq_" target="_blank" rel="noopener noreferrer" class="m-drawer-social-link" aria-label="Instagram" title="Instagram">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+                        </a>
+                        <a href="https://discord.gg/RXXQgsUYQZ" target="_blank" rel="noopener noreferrer" class="m-drawer-social-link" aria-label="Discord" title="Discord">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                        </a>
+                    </div>
+                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="m-drawer-discord-btn">
+                        <span>Discord ticket</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="tag"><i></i> Standalone Windows App &middot; v7.5.0</div>
+            <h1>SiegeVille <span class="dim">Recoil</span></h1>
+            <div class="sub-tagline">R6 STANDALONE SUITE</div>
+            <p class="lead">
+                No loader and no account required. Download a single standalone executable, paste your Discord token,
+                and get automatic Rainbow Six Siege sensitivity sync, 78 operators, Auto-Learn calibration and Makcu 2-PC support.
+            </p>
+            <div class="actions">
+                <a href="/downloads/SiegeVille.exe" download="SiegeVille.exe" class="btn btn-main">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download SiegeVille.exe
+                </a>
+                <a href="#pricing" class="btn btn-ghost">
+                    View Pricing &rarr;
+                </a>
+            </div>
+            <p class="pc-only-note" role="note">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <span>Windows only — open this page on your PC to install</span>
+            </p>
+            <div class="file-meta">
+                <span>Version: <b>v7.5.0</b></span>
+                <span>Platform: <b>Windows 10 / 11 (64-bit)</b></span>
+                <span>Size: <b>2.14 MB</b></span>
+            </div>
+        </section>
+
+        <h2 class="section-title">Built for clean, zero-friction control</h2>
+        <section class="grid">
+            <article class="card">
+                <span class="card-kicker">Token Auth</span>
+                <h3>Instant Token Activation</h3>
+                <p>No separate Hub or account signup needed. Paste the token purchased on our Discord server directly into SiegeVille.exe and auto-login handles the rest.</p>
+            </article>
+            <article class="card">
+                <span class="card-kicker">Auto Sync</span>
+                <h3>Reads R6 GameSettings.ini</h3>
+                <p>Automatically imports Horizontal, Vertical, Mouse Multiplier, FOV, 1.0x ADS and 2.5x ADS directly from your active Rainbow Six Siege profile.</p>
+            </article>
+            <article class="card">
+                <span class="card-kicker">78 Operators</span>
+                <h3>Auto-Op &amp; HUD Overlay</h3>
+                <p>Instant switching for all 39 Attackers &amp; 39 Defenders via 1-PC Live OCR or 2-PC Cloud Panel, with a lightweight toggleable in-game overlay.</p>
+            </article>
+            <article class="card">
+                <span class="card-kicker">Calibration</span>
+                <h3>Auto-Learn v3 Pro [F6]</h3>
+                <p>Dedicated calibration tab to learn or refine any weapon pattern in the Shooting Range from scratch with live precision tracking.</p>
+            </article>
+            <article class="card">
+                <span class="card-kicker">Hardware Ready</span>
+                <h3>Makcu 2-PC &amp; Multi-Driver</h3>
+                <p>Native Makcu V3/V4 hardware bridge with resilient COM handshake, plus Razer, Logitech, Interception and Windows SendInput backends.</p>
+            </article>
+            <article class="card">
+                <span class="card-kicker">Stealth UI</span>
+                <h3>OBS Hide &amp; Clean Noir UI</h3>
+                <p>One-click OBS anti-capture toggle, single-instance protection so processes never stack, and a sleek black &amp; white interface.</p>
+            </article>
+        </section>
+
+        <h2 id="pricing" class="section-title">Transparent token &amp; hardware passes</h2>
+        <p class="section-sub">Instant token delivery via Discord. Choose a short test key, monthly access, or bundled Makcu hardware tiers.</p>
+        <section class="pricing-grid" aria-label="Pricing plans">
+            <article class="price-card">
+                <div class="price-top">
+                    <span class="price-badge">Testing Key</span>
+                </div>
+                <h3>1 Week Pass</h3>
+                <div class="price-amount-row">
+                    <span class="price-val">&euro;20</span>
+                    <span class="price-period">/ 7 days</span>
+                </div>
+                <ul class="price-list">
+                    <li>Full access to SiegeVille.exe v7.5.0</li>
+                    <li>78 operators, Auto-Op &amp; HUD overlay</li>
+                    <li>Auto R6 GameSettings.ini sync</li>
+                    <li class="muted">Makcu hardware not included</li>
+                </ul>
+                <div class="price-cta">
+                    <a href="https://discord.gg/RXXQgsUYQZ" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-price">Get 3-Day Key &rarr;</a>
+                </div>
+            </article>
+
+            <article class="price-card">
+                <div class="price-top">
+                    <span class="price-badge">Standard</span>
+                </div>
+                <h3>1 Month</h3>
+                <div class="price-amount-row">
+                    <span class="price-val">&euro;50</span>
+                    <span class="price-period">/ 30 days</span>
+                </div>
+                <ul class="price-list">
+                    <li>Full access to SiegeVille.exe v7.5.0</li>
+                    <li>Auto-Learn v3 Pro [F6] calibration</li>
+                    <li>All software input backends &amp; updates</li>
+                    <li class="muted">Makcu hardware not included</li>
+                </ul>
+                <div class="price-cta">
+                    <a href="https://discord.gg/RXXQgsUYQZ" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-price">Get 1-Month Key &rarr;</a>
+                </div>
+            </article>
+
+            <article class="price-card">
+                <div class="price-top">
+                    <span class="price-badge">Subject to Stock</span>
+                </div>
+                <h3>1 Year + Makcu</h3>
+                <div class="price-amount-row">
+                    <span class="price-val">&euro;100</span>
+                    <span class="price-period">/ 12 months</span>
+                </div>
+                <ul class="price-list">
+                    <li>12 months full SiegeVille Recoil access</li>
+                    <li>Includes Makcu unit (when in stock)</li>
+                    <li>Native Makcu 2-PC &amp; COM bridge support</li>
+                    <li>Priority Discord support</li>
+                </ul>
+                <div class="price-cta">
+                    <a href="https://discord.gg/RXXQgsUYQZ" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-price">Check Stock &amp; Order &rarr;</a>
+                </div>
+            </article>
+
+            <article class="price-card featured">
+                <div class="price-top">
+                    <span class="price-badge">Best Value</span>
+                </div>
+                <h3>Lifetime + Makcu</h3>
+                <div class="price-amount-row">
+                    <span class="price-val">&euro;200</span>
+                    <span class="price-period">/ lifetime</span>
+                </div>
+                <ul class="price-list">
+                    <li>Permanent lifetime license &amp; all updates</li>
+                    <li>Includes Makcu hardware unit</li>
+                    <li>2-PC Cloud Panel &amp; full multi-driver suite</li>
+                    <li>Direct priority support on Discord</li>
+                </ul>
+                <div class="price-cta">
+                    <a href="https://discord.gg/RXXQgsUYQZ" target="_blank" rel="noopener noreferrer" class="btn btn-main btn-price">Claim Lifetime Bundle &rarr;</a>
+                </div>
+            </article>
+        </section>
+        <p class="price-note">Makcu hardware bundles depend on current stock availability &mdash; confirm stock via Discord before ordering.</p>
+
+        <section class="steps-card">
+            <div class="step">
+                <div class="step-num">1</div>
+                <b>Download SiegeVille.exe</b>
+                <span>Click the download button above and save the standalone executable anywhere on your PC.</span>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <b>Activate your Token</b>
+                <span>Launch the app and paste the token purchased on Discord — it binds to your PC and remembers you automatically.</span>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <b>Set DPI &amp; Play</b>
+                <span>Your R6 sensitivity, multiplier, FOV and ADS sync automatically. Pick your operator and you're ready.</span>
+            </div>
+        </section>
+
+        <div class="hash-box">
+            <span>SHA-256 (SiegeVille.exe):</span>
+            <code>753a2080a4c1018a0728e45c02e92aa40b3e96a34bd8068d68ddf4c7ae8cc4c3</code>
+        </div>
+
+        <footer>
+            <span>&copy; SiegeVille &bull; siegeville.eu</span>
+            <span class="dev-pill"><i></i>Developed by <b>dxveblud</b></span>
+        </footer>
+    </main>
+    <script src="/nav.js?v=1.0.0" defer></script>
+</body>
+</html>

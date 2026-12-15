@@ -1,0 +1,2598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <script>(function(){try{var m=location.pathname.match(/^\/(it|ru|zh)(\/|$)/);var l=m?m[1]:localStorage.getItem('sv_lang');if(l==='it'||l==='ru'||l==='zh'){document.documentElement.className+=' sv-i18n-loading';}}catch(e){}})();</script>
+    <style>html.sv-i18n-loading body{opacity:0;animation:svI18nShow 0s 2.6s forwards}@keyframes svI18nShow{to{opacity:1}}</style>
+    <title>Clash Royale Tracker – Live Player Stats, Decks &amp; Clans | SiegeVille</title>
+    
+    <!-- Search Engine Optimization (SEO) -->
+    <meta name="description" content="Free Clash Royale tracker: look up any player tag for live trophies, Path of Legends rank, current deck, win rate, battle log, card levels and clan stats. Plus top players, meta decks and Path of Legends boosting.">
+    <meta name="keywords" content="clash royale boost, clash royale boosting, buy clash royale boost, path of legends boost, clash royale rank boost, clash royale global tournament boost, clash royale emote boost, cr boost, clash royale tracker, clash royale player stats, royale api, royaleapi, deck meta clash royale, clash royale leaderboard, siegeville">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="google-site-verification" content="3PWA9dl4N_pu37EYePmxdttrBtKmcAxm4vkDToR5qtA">
+    <link rel="canonical" href="https://siegeville.eu/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SiegeVille">
+    <meta property="og:url" content="https://siegeville.eu/">
+    <meta property="og:title" content="Clash Royale Tracker – Live Player Stats, Decks &amp; Clans | SiegeVille">
+    <meta property="og:description" content="Look up any Clash Royale player tag: trophies, Path of Legends rank, deck, win rate, battles and clan. Free and live.">
+    <meta property="og:image" content="https://siegeville.eu/icon-512.png">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://siegeville.eu/">
+    <meta name="twitter:title" content="Clash Royale Tracker – Live Player Stats, Decks &amp; Clans | SiegeVille">
+    <meta name="twitter:description" content="Look up any Clash Royale player tag: trophies, Path of Legends rank, deck, win rate, battles and clan. Free and live.">
+    <meta name="twitter:image" content="https://siegeville.eu/icon-512.png">
+
+    <!-- Structured Data (JSON-LD) for Google Rich Snippets -->
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "SiegeVille",
+        "url": "https://siegeville.eu/",
+        "alternateName": "SiegeVille Clash Royale Tracker",
+        "description": "Free Clash Royale tracker with live player stats, decks, battle logs, clan rosters and global rankings, plus Path of Legends boosting.",
+        "applicationCategory": "GameApplication",
+        "isAccessibleForFree": true,
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "EUR",
+          "lowPrice": "50",
+          "highPrice": "300"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Clash Royale boosting work on SiegeVille?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our verified top-tier global leaderboard players boost your account safely to your desired Path of Legends rank (Top 10K, Top 5K, Top 2K, Top 1K) or achieve Global Tournament finishes and exclusive emotes with 100% discretion and VPN protection."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Clash Royale boosting safe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, SiegeVille uses dedicated localized VPN encryption matching your country of residence to ensure maximum security for your Supercell ID."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I check my Clash Royale stats and upcoming chests?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Simply enter your player tag (e.g. #GQGLY0) in our search bar to see real-time win rates, recent battle logs, card levels, and chest cycles directly from official Supercell servers."
+            }
+          }
+        ]
+      }
+    ]
+    </script>
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#050505">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="SiegeVille">
+    <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css?v=8.1.6">
+    <style>
+        /* Instant Hero 3-Games Ultra-Compact Row & Subtle Cyber Glitch SiegeVille Title */
+        .hero-games-container {
+            width: 100%;
+            max-width: 580px;
+            margin: 2px auto 20px;
+            display: flex;
+            justify-content: center;
+            animation: heroFadeSlideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .hero-games-bar {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            width: 100%;
+        }
+        .h-game-pill {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            text-decoration: none;
+            color: #fff !important;
+            transition: all 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            overflow: hidden;
+            box-sizing: border-box;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        }
+        .h-game-pill:hover {
+            background: rgba(255, 255, 255, 0.11);
+            border-color: rgba(255, 255, 255, 0.38);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(255, 255, 255, 0.12);
+            color: #fff !important;
+        }
+        .h-game-pill.is-active {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.65);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 215, 0, 0.22);
+            cursor: default;
+        }
+        .h-game-logo-box {
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: auto;
+            margin: 0;
+        }
+        .h-game-logo {
+            max-height: 22px;
+            max-width: 44px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+            transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+        .h-game-pill:hover .h-game-logo {
+            transform: scale(1.08);
+        }
+        .h-game-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            min-width: 0;
+            flex: 1;
+            gap: 0;
+        }
+        .h-game-title {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #fff;
+            margin: 0;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        .h-game-tag {
+            display: none;
+        }
+        .h-game-badge {
+            font-size: 0.52rem;
+            font-weight: 800;
+            padding: 2px 5px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            white-space: nowrap;
+            line-height: 1;
+        }
+        .h-game-badge.is-active {
+            background: rgba(255, 215, 0, 0.22);
+            color: #ffd700;
+            border: 1px solid rgba(255, 215, 0, 0.55);
+        }
+        .h-game-badge.is-live {
+            background: rgba(239, 68, 68, 0.22);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.55);
+        }
+        .h-game-pill.is-soon { cursor: default; opacity: .6; }
+        .h-game-pill.is-soon:hover { transform: none; }
+        .h-game-badge.is-soon {
+            background: rgba(147, 51, 234, 0.22);
+            color: #d8b4fe;
+            border: 1px solid rgba(147, 51, 234, 0.55);
+        }
+
+        /* 3X MASSIVE SIEGEVILLE WITH SMOOTH ENTRANCE & SLEEK GLITCH */
+        .hero-sv-title-box {
+            position: relative;
+            text-align: center;
+            margin: 6px auto 16px;
+            max-width: 1100px;
+            animation: heroTitleEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+        }
+
+        @keyframes heroFadeSlideDown {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes heroTitleEntrance {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(18px);
+                filter: blur(10px);
+            }
+            70% {
+                filter: blur(0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .hero-sv-headline {
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-display, inherit);
+            font-size: clamp(4.6rem, 15vw, 10.5rem) !important;
+            font-weight: 900 !important;
+            line-height: 0.88 !important;
+            letter-spacing: -0.055em !important;
+            margin: 0 !important;
+            padding: 0 0.05em 0.08em;
+            text-transform: none;
+            display: inline-block;
+            color: #ffffff;
+            text-shadow: 0 4px 30px rgba(255, 255, 255, 0.25), 0 12px 40px rgba(0, 0, 0, 0.85);
+            /* Periodic cyber glitch every 3.8s */
+            animation: svGlitchMain 3.8s infinite ease-in-out;
+        }
+
+        /* Glitch RGB Chromatic Aberration & Slice Layers */
+        .hero-sv-headline::before,
+        .hero-sv-headline::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .hero-sv-headline::before {
+            color: #00f0ff;
+            z-index: -1;
+            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+            animation: svGlitchCyan 3.8s infinite ease-in-out;
+        }
+
+        .hero-sv-headline::after {
+            color: #ff0055;
+            z-index: -2;
+            clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+            animation: svGlitchMagenta 3.8s infinite ease-in-out;
+        }
+
+        /* Punchy, visible, and frequent cyber glitch keyframes */
+        @keyframes svGlitchMain {
+            0%, 72%, 78%, 92%, 100% {
+                transform: translate(0, 0) skew(0deg);
+                text-shadow: 0 4px 30px rgba(255, 255, 255, 0.25), 0 12px 40px rgba(0, 0, 0, 0.85);
+            }
+            73% {
+                transform: translate(-4px, 1px) skew(-1.2deg);
+                text-shadow: -3px 0 #00f0ff, 3px 0 #ff0055, 0 12px 35px rgba(0, 0, 0, 0.8);
+            }
+            74% {
+                transform: translate(4px, -2px) skew(1deg);
+                text-shadow: 3px 0 #00f0ff, -3px 0 #ff0055, 0 12px 35px rgba(0, 0, 0, 0.8);
+            }
+            75% {
+                transform: translate(-2px, 2px) skew(-0.5deg);
+                text-shadow: -2px 0 #00f0ff, 2px 0 #ff0055;
+            }
+            76% {
+                transform: translate(0, 0) skew(0deg);
+            }
+            93% {
+                transform: translate(3px, -1px) skew(0.8deg);
+                text-shadow: 3px 0 #00f0ff, -2px 0 #ff0055;
+            }
+            94% {
+                transform: translate(-3px, 1px) skew(-0.8deg);
+                text-shadow: -3px 0 #00f0ff, 2px 0 #ff0055;
+            }
+            95% {
+                transform: translate(0, 0) skew(0deg);
+            }
+        }
+
+        @keyframes svGlitchCyan {
+            0%, 72%, 78%, 92%, 100% {
+                opacity: 0;
+                transform: translate(0, 0);
+            }
+            73% {
+                opacity: 0.95;
+                transform: translate(-6px, -2px);
+                clip-path: polygon(0 15%, 100% 15%, 100% 55%, 0 55%);
+            }
+            74% {
+                opacity: 0.85;
+                transform: translate(5px, 2px);
+                clip-path: polygon(0 30%, 100% 30%, 100% 70%, 0 70%);
+            }
+            75% {
+                opacity: 0.9;
+                transform: translate(-3px, 1px);
+                clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%);
+            }
+            76% {
+                opacity: 0;
+                transform: translate(0, 0);
+            }
+            93% {
+                opacity: 0.9;
+                transform: translate(5px, -1px);
+                clip-path: polygon(0 20%, 100% 20%, 100% 60%, 0 60%);
+            }
+            94% {
+                opacity: 0.8;
+                transform: translate(-4px, 2px);
+                clip-path: polygon(0 50%, 100% 50%, 100% 85%, 0 85%);
+            }
+            95% {
+                opacity: 0;
+                transform: translate(0, 0);
+            }
+        }
+
+        @keyframes svGlitchMagenta {
+            0%, 72%, 78%, 92%, 100% {
+                opacity: 0;
+                transform: translate(0, 0);
+            }
+            73% {
+                opacity: 0.95;
+                transform: translate(6px, 2px);
+                clip-path: polygon(0 45%, 100% 45%, 100% 90%, 0 90%);
+            }
+            74% {
+                opacity: 0.85;
+                transform: translate(-5px, -2px);
+                clip-path: polygon(0 10%, 100% 10%, 100% 45%, 0 45%);
+            }
+            75% {
+                opacity: 0.9;
+                transform: translate(3px, -1px);
+                clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+            }
+            76% {
+                opacity: 0;
+                transform: translate(0, 0);
+            }
+            93% {
+                opacity: 0.9;
+                transform: translate(-5px, 2px);
+                clip-path: polygon(0 40%, 100% 40%, 100% 80%, 0 80%);
+            }
+            94% {
+                opacity: 0.8;
+                transform: translate(4px, -1px);
+                clip-path: polygon(0 15%, 100% 15%, 100% 50%, 0 50%);
+            }
+            95% {
+                opacity: 0;
+                transform: translate(0, 0);
+            }
+        }
+
+        .hero-sv-sub-tagline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 6px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.65);
+        }
+        .hero-sv-sub-tagline::before,
+        .hero-sv-sub-tagline::after {
+            content: "";
+            width: 36px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45));
+        }
+        .hero-sv-sub-tagline::after {
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.45), transparent);
+        }
+        .m-drawer-user-lead {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .m-nav-hub-avatar-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .m-nav-hub-avatar-wrap.hidden {
+            display: none !important;
+        }
+        .m-nav-user-avatar-img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+            display: block;
+        }
+        @media (max-width: 640px) {
+            .hero-games-container {
+                max-width: 100%;
+                padding: 0 4px;
+            }
+            .hero-games-bar {
+                gap: 5px;
+            }
+            .h-game-pill {
+                padding: 6px 8px;
+                gap: 6px;
+            }
+            .h-game-logo-box {
+                height: 18px;
+            }
+            .h-game-logo {
+                max-height: 18px;
+                max-width: 32px;
+            }
+            .h-game-title {
+                font-size: 0.72rem;
+            }
+            .h-game-badge {
+                display: none;
+            }
+            .hero-sv-headline {
+                font-size: clamp(3.6rem, 16vw, 5.8rem) !important;
+                letter-spacing: -0.04em !important;
+            }
+            .hero-sv-sub-tagline {
+                font-size: 0.72rem;
+                letter-spacing: 0.2em;
+            }
+        }
+    </style>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+    <style>
+        /* bigger game pills */
+        .hero-games-container { max-width: 760px; }
+        .hero-games-bar { gap: 12px; }
+        .h-game-pill { padding: 13px 18px; gap: 12px; }
+        .h-game-logo-box { height: 36px; }
+        .h-game-logo { max-height: 34px; max-width: 68px; }
+        .h-game-title { font-size: 1.02rem; }
+        .h-game-badge { font-size: .62rem; padding: 3px 7px; }
+        @media (max-width: 640px) {
+            .hero-games-bar { gap: 6px; }
+            .h-game-pill { padding: 10px 8px; gap: 7px; flex-direction: column; border-radius: 18px; }
+            .h-game-logo-box { height: 28px; }
+            .h-game-logo { max-height: 28px; max-width: 52px; }
+            .h-game-meta { align-items: center; text-align: center; }
+            .h-game-title { font-size: .8rem; }
+        }
+    </style>
+</head>
+<body>
+    <script>(function(){var t=/^\/tracker\/?$/.test(location.pathname);if(t){document.documentElement.classList.add('sv-on-tracker');}document.addEventListener('click',function(e){if(!document.documentElement.classList.contains('sv-on-tracker'))return;var b=e.target.closest&&e.target.closest('#brand-home');if(b){e.preventDefault();e.stopImmediatePropagation();location.href='/';}},true);})();</script>
+    <div class="ambient-glow"></div>
+    <div class="side-graphic-overlay" aria-hidden="true"></div>
+
+    <!-- Top Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-inner">
+            <div class="nav-brand" id="brand-home" title="Go to SiegeVille Home" style="cursor: pointer;">
+                <img src="/side_emblem_transparent.png" alt="SiegeVille Logo" class="nav-logo-img">
+                <span class="nav-title" translate="no">Siege<strong>Ville</strong></span>
+            </div>
+            <!-- Desktop Nav Links (centered) -->
+            <div class="nav-links">
+                <a href="/tools" class="nav-link-btn"><span>Tools</span></a>
+                <a href="/hardware" class="nav-link-btn"><span>Hardware</span></a>
+                <a href="/services" class="nav-link-btn"><span>Services</span></a>
+            </div>
+
+            <button type="button" id="nav-hub-btn" class="nav-link-btn nav-hub-highlight">
+                <span id="nav-hub-avatar" class="nav-hub-avatar-wrap hidden"></span>
+                <span id="nav-hub-text">Player Hub</span>
+            </button>
+
+            <!-- Social icons (always visible in the header) -->
+            <div class="nav-socials">
+                <a href="https://www.tiktok.com/@siegeville" target="_blank" rel="noopener noreferrer" class="nav-social-link" aria-label="TikTok" title="TikTok">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/pvvrq_" target="_blank" rel="noopener noreferrer" class="nav-social-link" aria-label="Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+                </a>
+                <a href="https://discord.gg/RXXQgsUYQZ" target="_blank" rel="noopener noreferrer" class="nav-social-link" aria-label="Discord" title="Discord">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Toggle Button -->
+            <button type="button" id="nav-burger-btn" class="nav-burger-btn" aria-label="Open menu" aria-expanded="false">
+                <span class="burger-bar"></span>
+                <span class="burger-bar"></span>
+                <span class="burger-bar"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Overlay & Menu -->
+        <div id="mobile-nav-drawer" class="mobile-nav-drawer hidden">
+            <div class="m-drawer-inner">
+                <div class="m-drawer-header">
+                    <span class="m-drawer-title">Menu</span>
+                    <button type="button" id="m-drawer-close" class="m-drawer-close-btn" aria-label="Close menu">✕</button>
+                </div>
+                <div class="m-drawer-links">
+                    <button type="button" id="m-nav-hub-btn" class="m-drawer-link-btn m-drawer-hub-btn">
+                        <div class="m-drawer-user-lead">
+                            <span id="m-nav-hub-avatar" class="m-nav-hub-avatar-wrap hidden"></span>
+                            <span id="m-nav-hub-text">My Player Hub</span>
+                        </div>
+                        <span class="m-link-arrow">→</span>
+                    </button>
+                    <a href="/admin" id="m-nav-admin-link" class="m-drawer-link-btn hidden" style="text-decoration:none;">
+                        <span>Admin Panel</span>
+                        <span class="m-link-arrow">→</span>
+                    </a>
+                    <div class="m-drawer-group">SiegeVille</div>
+                    <button type="button" id="m-nav-boosting-btn" class="m-drawer-link-btn">
+                        <span>Boosting</span>
+                        <span class="m-link-arrow">→</span>
+                    </button>
+                    <button type="button" id="m-nav-services-btn" class="m-drawer-link-btn">
+                        <span>Services</span>
+                        <span class="m-link-arrow">→</span>
+                    </button>
+                    <button type="button" id="m-nav-reviews-btn" class="m-drawer-link-btn">
+                        <span>Reviews</span>
+                        <span class="m-link-arrow">→</span>
+                    </button>
+                    <div class="m-drawer-group">Tools &amp; Hardware</div>
+                    <a href="/remote" class="m-drawer-link-btn m-drawer-app" style="text-decoration:none;">
+                        <span class="m-drawer-app-lead"><img src="/icon-192.png" alt="" width="34" height="34"><span>Remote Control<small>Android app · from €20</small></span></span>
+                        <span class="m-link-arrow">→</span>
+                    </a>
+                    <a href="/recoil" class="m-drawer-link-btn m-drawer-app" style="text-decoration:none;">
+                        <span class="m-drawer-app-lead"><img src="/side_emblem_transparent.png" alt="" width="34" height="34" style="object-fit:contain;border-radius:9px;background:#07070c;border:1px solid rgba(168,85,247,.5);padding:3px;"><span>SiegeVille Recoil<small>R6 Windows app · standalone</small></span></span>
+                        <span class="m-link-arrow">→</span>
+                    </a>
+                    <a href="/rush" class="m-drawer-link-btn m-drawer-app" style="display:none!important;text-decoration:none;" hidden>
+                        <span class="m-drawer-app-lead"><span aria-hidden="true" style="display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg,#2a0d3d,#07030f);border:1px solid rgba(255,200,61,.5);font-size:18px">👑</span><span>Crown Rush<small>Free game · win a key</small></span></span>
+                        <span class="m-link-arrow">→</span>
+                    </a>
+                    <a href="/hardware" class="m-drawer-link-btn m-drawer-app" style="text-decoration:none;">
+                        <span class="m-drawer-app-lead"><img src="/hardware/makcu.webp" alt="" width="34" height="34" style="object-fit:contain;border-radius:9px;background:#111;border:1px solid #2a2a2a"><span>Hardware<small>MAKCU · DMA 75T · coming soon</small></span></span>
+                        <span class="m-link-arrow">→</span>
+                    </a>
+                    <div class="m-drawer-group" style="display:none!important" hidden>Tools</div>
+                    <a href="/tracker" class="m-drawer-link-btn" style="display:none!important;text-decoration:none;" hidden>
+                        <span>Clash Royale tracker</span>
+                        <span class="m-link-arrow">→</span>
+                    </a>
+                    <a href="/compare" class="m-drawer-link-btn" style="display:none!important;text-decoration:none;" hidden>
+                        <span>Compare players</span>
+                        <span class="m-link-arrow">→</span>
+                    </a>
+                </div>
+                <div class="m-drawer-footer">
+                    <div class="m-drawer-socials">
+                        <a href="https://www.tiktok.com/@siegeville" target="_blank" rel="noopener noreferrer" class="m-drawer-social-link" aria-label="TikTok" title="TikTok">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/pvvrq_" target="_blank" rel="noopener noreferrer" class="m-drawer-social-link" aria-label="Instagram" title="Instagram">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+                        </a>
+                        <a href="https://discord.gg/RXXQgsUYQZ" target="_blank" rel="noopener noreferrer" class="m-drawer-social-link" aria-label="Discord" title="Discord">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                        </a>
+                    </div>
+                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="m-drawer-discord-btn">
+                        <span>Discord ticket</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Cyber / OLED Radar Search Loader -->
+        <div id="loader" class="state-pane hidden">
+            <div class="search-loader-card">
+                <!-- Rotating Radar Pulse -->
+                <div class="radar-scope">
+                    <div class="radar-ring r1"></div>
+                    <div class="radar-ring r2"></div>
+                    <div class="radar-sweep"></div>
+                    <div class="radar-center-dot">
+                        <img src="/side_emblem_transparent.png" alt="Emblem" class="radar-emblem">
+                    </div>
+                </div>
+
+                <div class="search-loader-meta">
+                    <div class="search-tag-badge">
+                        <span class="pulse-indicator"></span>
+                        <span id="search-active-tag">Fetching profile</span>
+                    </div>
+                    <h3 class="search-loader-title">Scanning Supercell servers</h3>
+                    <div class="search-progress-bar">
+                        <div class="search-progress-fill"></div>
+                    </div>
+                    <div class="search-steps-row">
+                        <span class="step-pill active">Stats</span>
+                        <span class="step-divider">•</span>
+                        <span class="step-pill">Battles</span>
+                        <span class="step-divider">•</span>
+                        <span class="step-pill">Chests</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Notification -->
+        <div id="error-message" class="error-toast hidden">
+            <span id="error-text">Unable to locate player.</span>
+        </div>
+
+        <!-- Dynamic Homepage Hub with Big Hero -->
+        <div id="welcome-state" class="welcome-hub">
+            <!-- Full Minimalist Hero Showcase (Centered on CR Boosting & Intelligence) -->
+            <section class="epic-hero-stage">
+
+                <!-- 3X Massive SiegeVille Hero Headline with Ambient Aura -->
+                <div class="hero-sv-title-box">
+                    <h1 class="hero-sv-headline" data-text="SiegeVille" translate="no">SiegeVille</h1>
+                    <div class="hero-sv-sub-tagline">Tools · Hardware · Services</div>
+                </div>
+
+                <!-- Quick Action Buttons: Equal-Size Shop Sections -->
+                <div class="hero-action-buttons-row sv-hero-cats-equal">
+                    <a href="/tools" class="sv-hero-cat-btn">Tools</a>
+                    <a href="/hardware" class="sv-hero-cat-btn">Hardware</a>
+                    <a href="/services" class="sv-hero-cat-btn">Services</a>
+                </div>
+            </section>
+
+            <!-- 1:1 Interactive SiegeVille Recoil Preview + Caruso-Style 3D Scroll Showcase + Download It -->
+            <section id="sv-demo-stage" class="sv-demo-section sv-home-demo" aria-label="SiegeVille Recoil Interactive Preview">
+                <div class="sv-demo-ambient-glow" aria-hidden="true">
+                    <span class="sv-glow-halo"></span>
+                    <span class="sv-glow-mid"></span>
+                    <span class="sv-glow-core"></span>
+                </div>
+                <div class="sv-demo-header sv-scroll-reveal">
+                    <div>
+                        <span class="sv-demo-kicker">Interactive Live Preview</span>
+                        <h2 class="sv-demo-title">SiegeVille Recoil</h2>
+                    </div>
+                    <div class="sv-demo-zoom-bar" aria-label="Zoom controls">
+                        <button type="button" class="sv-zoom-btn" data-zoom="out" aria-label="Zoom out">−</button>
+                        <button type="button" class="sv-zoom-btn" data-zoom="fit">Fit</button>
+                        <button type="button" class="sv-zoom-btn" data-zoom="100">100%</button>
+                        <button type="button" class="sv-zoom-btn" data-zoom="in" aria-label="Zoom in">+</button>
+                    </div>
+                </div>
+                <div id="sv-demo-frame-wrap" class="sv-demo-frame-wrap sv-demo-3d">
+                    <div class="sv-demo-rim-glow" aria-hidden="true"></div>
+                    <iframe
+                        id="sv-demo-iframe"
+                        src="/recoil-demo.html?v=5"
+                        title="SiegeVille Recoil Interactive Simulation"
+                        class="sv-demo-frame"
+                        loading="lazy"
+                        allow="clipboard-write"
+                    ></iframe>
+                </div>
+
+                <div class="sv-demo-download-wrap sv-scroll-reveal">
+                    <a href="/downloads/SiegeVille.exe" download="SiegeVille.exe" class="sv-demo-download-btn">Download Free</a>
+                </div>
+            </section>
+            <script src="/home-scroll.js?v=4" defer></script>
+
+            <!-- Tracker di Clash Royale: fuori dalla home, si apre solo da /tracker (menu) -->
+            <div id="sv-tracker-block" class="sv-tracker-block">
+            <div class="sv-tracker-head">
+                <span>Clash Royale tracker</span>
+                <p>Live data from Supercell: top players, clans and the decks they play.</p>
+            </div>
+
+            <div class="sv-tracker-search">
+                <!-- Floating Search Bar Directly Integrated In The Hero Base -->
+                <div class="hero-floating-dock">
+                    <div class="hero-dock-label">Search a player</div>
+                    <form id="search-form" class="center-search-form">
+                        <div class="hero-search-box">
+                            <span class="hero-hash">#</span>
+                            <input type="text" id="player-tag" placeholder="Player tag or name" autocomplete="off" spellcheck="false" required>
+                            <button type="button" id="clear-btn" class="clear-btn hidden">&times;</button>
+                        </div>
+                        <button type="submit" id="search-btn" class="hero-cta-btn">
+                            <span>Search</span>
+                        </button>
+                    </form>
+                    <div class="quick-tags-strip">
+                        <span class="quick-lbl">Popular:</span>
+                        <button type="button" class="quick-tag-pill" onclick="searchPlayer('GQGLY0')">#GQGLY0</button>
+                        <button type="button" class="quick-tag-pill" onclick="searchPlayer('2092LPC020')">#2092LPC020</button>
+                        <button type="button" class="quick-tag-pill" onclick="searchPlayer('808R2YQR')">#808R2YQR</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seamless World Leaderboards -->
+            <div class="hub-grid">
+                <!-- Top 8 Global Players -->
+                <div class="seamless-hub-col">
+                    <div class="col-header-bar">
+                        <div class="col-title-group">
+                            <div>
+                                <h3>Top players</h3>
+                                <p class="col-sub">Path of Legends, global</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hub-player-list" id="hub-top-players">
+                        <div class="list-placeholder">Loading top players...</div>
+                    </div>
+                </div>
+
+                <!-- Top Global Clans -->
+                <div class="seamless-hub-col">
+                    <div class="col-header-bar">
+                        <div class="col-title-group">
+                            <div>
+                                <h3>Top clans</h3>
+                                <p class="col-sub">By clan score, global</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hub-clan-list" id="hub-top-clans">
+                        <div class="list-placeholder">Querying top clans...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard & Meta Decks Section with Dual View -->
+            <section class="seamless-decks-section">
+                <div class="col-header-bar decks-header-bar">
+                    <div class="col-title-group">
+                        <div>
+                            <h3 id="decks-section-title">Decks of the top players</h3>
+                            <p class="col-sub" id="decks-section-sub">What the Path of Legends leaders are playing right now</p>
+                        </div>
+                    </div>
+                    <div class="decks-tab-switcher" role="tablist">
+                        <button type="button" class="deck-tab-btn active" id="tab-leaderboard-decks" data-view="leaderboard">
+                            <span>Top players</span>
+                        </button>
+                        <button type="button" class="deck-tab-btn" id="tab-meta-decks" data-view="meta">
+                            <span>Meta</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="leaderboard-decks-grid" id="meta-decks-container">
+                    <div class="list-placeholder">Loading decks...</div>
+                </div>
+            </section>
+            </div>
+        </div>
+
+        <!-- Player Results Dashboard -->
+        <div id="results" class="dashboard hidden">
+            <!-- Back Navigation Bar -->
+            <div class="page-nav-bar">
+                <button type="button" id="results-back-btn" class="btn-back">
+                    <span class="back-arrow">←</span>
+                    <span>Back to Home</span>
+                </button>
+            </div>
+
+            <!-- Header Identity Card -->
+            <section class="glass-card hero-card sv-profile" id="player-hero-card">
+                <div class="hero-left">
+                    <div class="king-avatar" id="player-level" title="King Tower Level">
+                        <span id="player-level-text">15</span>
+                        <img id="player-custom-avatar-img" class="player-custom-avatar-img hidden" src="" alt="Custom Profile Picture">
+                        <span class="sv-lvl-chip" id="sv-lvl-chip" title="King Tower Level"></span>
+                    </div>
+                    <div class="hero-meta">
+                        <div class="name-row">
+                            <h2 id="player-name">Player Name</h2>
+                            <button type="button" id="player-verified-badge" class="player-verified-badge hidden" title="Verified owner" aria-label="Verified owner"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+                        </div>
+                        <div class="sv-subline">
+                            <button type="button" class="mono-tag" id="player-tag-display" title="Copy Tag">#00000000</button>
+                            <span class="arena-tag" id="arena-name">Arena</span>
+                        </div>
+
+                        <!-- Verified owner: bio and contacts (filled by app.js) -->
+                        <div id="player-owner-contact-bar" class="player-owner-profile-card hidden">
+                            <div class="popc-bio-row hidden" id="poc-bio-item">
+                                <p class="popc-bio-text" id="poc-bio-text"></p>
+                            </div>
+                            <div class="popc-socials-row">
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="poc-discord-pill" id="poc-discord-link" title="Discord">
+                                    <svg class="poc-icon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                                    <strong id="poc-discord-name">@user</strong>
+                                </a>
+                                <button type="button" id="poc-copy-discord-btn" class="poc-copy-btn" title="Copy Discord Username" aria-label="Copy Discord Username"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="poc-social-pill hidden" id="poc-website-link" title="Website" aria-label="Website">
+                                <svg class="poc-soc-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                <span class="poc-val" id="poc-website-val"></span>
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="poc-social-pill hidden" id="poc-twitter-link" title="X / Twitter" aria-label="X / Twitter">
+                                <svg class="poc-soc-svg" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                                <span class="poc-val" id="poc-twitter-val"></span>
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="poc-social-pill hidden" id="poc-tiktok-link" title="TikTok" aria-label="TikTok">
+                                <svg class="poc-soc-svg" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.47 6.27 6.27 0 0 0 1.84-4.47V8.71a8.18 8.18 0 0 0 4.93 1.63v-3.45a4.85 4.85 0 0 1-1-.2z"/></svg>
+                                <span class="poc-val" id="poc-tiktok-val"></span>
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="poc-social-pill hidden" id="poc-instagram-link" title="Instagram" aria-label="Instagram">
+                                <svg class="poc-soc-svg" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                                <span class="poc-val" id="poc-instagram-val"></span>
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="poc-social-pill hidden" id="poc-youtube-link" title="YouTube" aria-label="YouTube">
+                                <svg class="poc-soc-svg" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                <span class="poc-val" id="poc-youtube-val"></span>
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="poc-social-pill hidden" id="poc-twitch-link" title="Twitch" aria-label="Twitch">
+                                <svg class="poc-soc-svg" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0h1.714v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+                                <span class="poc-val" id="poc-twitch-val"></span>
+                            </a>
+                            </div>
+                        </div>
+
+                        <div class="tag-actions">
+                            <button type="button" id="copy-tag-btn" class="pill-btn sv-hidden-btn">Copy Tag</button>
+                            <button type="button" id="share-profile-btn" class="pill-btn sv-icon-btn" title="Share this player profile" aria-label="Share this player profile"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/></svg><span>Share</span></button>
+                            <button type="button" id="poc-edit-btn" class="pill-btn sv-icon-btn poc-edit-btn hidden" title="Edit Owner Details &amp; Socials"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit profile</span></button>
+                            <button type="button" id="claim-profile-btn" class="claim-profile-btn">
+                                <span>Is this you? Verify</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Clan Cell -->
+                <div class="clan-cell" id="clan-card" title="Click to view full clan roster">
+                    <div class="clan-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/></svg></div>
+                    <div class="clan-text">
+                        <span class="caption">Affiliated Clan</span>
+                        <span class="clan-title" id="clan-name">No Clan</span>
+                        <span class="clan-role-label" id="clan-role">Solo</span>
+                    </div>
+                    <span class="clan-chevron" id="clan-arrow">➔</span>
+                </div>
+            </section>
+
+            <!-- Metrics Row -->
+            <section class="metrics-row">
+                <div class="glass-card metric-box">
+                    <span class="metric-label">Trophies</span>
+                    <span class="metric-number accent-gold" id="current-trophies">0</span>
+                </div>
+                <div class="glass-card metric-box">
+                    <span class="metric-label">Highest</span>
+                    <span class="metric-number" id="best-trophies">0</span>
+                </div>
+                <div class="glass-card metric-box">
+                    <span class="metric-label">Victories</span>
+                    <span class="metric-number accent-green" id="wins">0</span>
+                    <span class="metric-sub" id="win-rate-text">0% Winrate</span>
+                </div>
+                <div class="glass-card metric-box">
+                    <span class="metric-label">3 Crowns</span>
+                    <span class="metric-number" id="three-crowns">0</span>
+                </div>
+                <div class="glass-card metric-box">
+                    <span class="metric-label">Losses</span>
+                    <span class="metric-number accent-red" id="losses">0</span>
+                </div>
+                <div class="glass-card metric-box">
+                    <span class="metric-label">Battles</span>
+                    <span class="metric-number" id="total-battles">0</span>
+                </div>
+            </section>
+
+            <!-- Player Dashboard Section Navigation Tabs -->
+            <div class="player-nav-tabs-bar" id="player-nav-tabs">
+                <button type="button" class="player-nav-tab active" data-tab="all">
+                    <span>⚡ Overview</span>
+                </button>
+                <button type="button" class="player-nav-tab" data-tab="deck">
+                    <span>🃏 Battle Deck</span>
+                </button>
+                <button type="button" class="player-nav-tab" data-tab="battles">
+                    <span>⚔️ Battles</span>
+                </button>
+                <button type="button" class="player-nav-tab" data-tab="collection">
+                    <span>🎴 Cards (<span id="tab-collection-count">0</span>)</span>
+                </button>
+            </div>
+
+            <!-- Current Deck -->
+            <section class="glass-card deck-card player-tab-panel" id="player-section-deck">
+                <div class="card-head">
+                    <div class="head-title-wrap">
+                        <span class="section-emoji">🃏</span>
+                        <h3>Active Battle Deck</h3>
+                    </div>
+                    <div class="elixir-pill">Average <strong id="avg-elixir-val">0.0</strong> 💧</div>
+                </div>
+                <div class="deck-row" id="deck-cards"></div>
+            </section>
+
+            <!-- Recent Battles -->
+            <section class="glass-card full-panel player-tab-panel" id="player-section-battles">
+                <div class="card-head">
+                    <div class="head-title-wrap">
+                        <h3>Recent Battles</h3>
+                    </div>
+                </div>
+                <div class="battle-list" id="battle-list-container"></div>
+            </section>
+
+            <!-- Full Player Card Collection -->
+            <section class="glass-card collection-section player-tab-panel" id="player-section-collection">
+                <div class="card-head collection-head">
+                    <div class="head-title-wrap">
+                        <span class="section-emoji">🎴</span>
+                        <div>
+                            <h3>Card Collection (<span id="collection-count">0</span>)</h3>
+                            <p class="collection-sub">All unlocked cards & levels</p>
+                        </div>
+                    </div>
+                    <div class="collection-controls">
+                        <input type="text" id="card-filter-search" class="card-search-input" placeholder="Search card...">
+                        
+                        <select id="card-level-filter" class="card-sort-dropdown">
+                            <option value="all">All Levels</option>
+                            <option value="16">Level 16 (Elite)</option>
+                            <option value="15">Level 15</option>
+                            <option value="14">Level 14</option>
+                            <option value="13">Level 13</option>
+                            <option value="12">Level 12</option>
+                            <option value="11">Level 11</option>
+                            <option value="10">Level 10</option>
+                            <option value="9">Level 9 & under</option>
+                        </select>
+
+                        <select id="card-sort-select" class="card-sort-dropdown">
+                            <option value="level-desc">Level (High → Low)</option>
+                            <option value="level-asc">Level (Low → High)</option>
+                            <option value="elixir-asc">Elixir (Low → High)</option>
+                            <option value="elixir-desc">Elixir (High → Low)</option>
+                            <option value="name">Name (A → Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Quick Level Filter Pills Strip -->
+                <div class="level-pills-strip" id="level-pills-bar">
+                    <button type="button" class="level-pill active" data-lvl="all">All</button>
+                    <button type="button" class="level-pill" data-lvl="16">Lv. 16</button>
+                    <button type="button" class="level-pill" data-lvl="15">Lv. 15</button>
+                    <button type="button" class="level-pill" data-lvl="14">Lv. 14</button>
+                    <button type="button" class="level-pill" data-lvl="13">Lv. 13</button>
+                    <button type="button" class="level-pill" data-lvl="12">Lv. 12</button>
+                    <button type="button" class="level-pill" data-lvl="11">Lv. 11</button>
+                    <button type="button" class="level-pill" data-lvl="10">Lv. 10</button>
+                </div>
+
+                <!-- RoyaleAPI Style Grouped Container -->
+                <div class="collection-groups" id="collection-groups-container">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </section>
+        </div>
+        <!-- Dedicated Clan View Page (No annoying popup/modal) -->
+        <div id="clan-view" class="clan-page hidden">
+            <!-- Back navigation button -->
+            <div class="page-nav-bar">
+                <button type="button" id="clan-back-btn" class="btn-back">
+                    <span class="back-arrow">←</span>
+                    <span id="clan-back-text">Back</span>
+                </button>
+            </div>
+
+            <!-- Clan Header Hero Card -->
+            <section class="glass-card clan-hero-banner">
+                <div class="clan-hero-top">
+                    <div class="clan-emblem-wrap">🛡️</div>
+                    <div class="clan-titles">
+                        <div class="clan-title-badge-row">
+                            <h2 id="clan-page-name">Clan Name</h2>
+                            <span class="clan-type-tag" id="clan-page-type">Clan</span>
+                        </div>
+                        <span class="mono-tag" id="clan-page-tag">#00000000</span>
+                    </div>
+                </div>
+                <p class="clan-description" id="clan-page-desc">Clan description</p>
+
+                <div class="clan-stats-grid">
+                    <div class="clan-stat-tile">
+                        <span class="c-stat-lbl">Members</span>
+                        <strong class="c-stat-val" id="clan-page-members">0/50</strong>
+                    </div>
+                    <div class="clan-stat-tile">
+                        <span class="c-stat-lbl">Clan Score</span>
+                        <strong class="c-stat-val accent-gold" id="clan-page-score">0</strong>
+                    </div>
+                    <div class="clan-stat-tile">
+                        <span class="c-stat-lbl">Donations / Wk</span>
+                        <strong class="c-stat-val" id="clan-page-donations">0</strong>
+                    </div>
+                    <div class="clan-stat-tile">
+                        <span class="c-stat-lbl">Required Trophies</span>
+                        <strong class="c-stat-val" id="clan-page-req">0</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Clan Member Roster Section -->
+            <section class="clan-roster-section">
+                <div class="col-header-bar">
+                    <div class="col-title-group">
+                        <span class="col-icon">👥</span>
+                        <div>
+                            <h3>Clan Roster (<span id="roster-count-txt">50</span>)</h3>
+                            <p class="col-sub">Tap any player to inspect their live profile</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="clan-roster-cards" id="clan-roster-cards-container">
+                    <!-- Cards will be populated by JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Dedicated Boosting Price List View -->
+        <div id="boosting-view" class="boosting-page hidden">
+            <div class="page-nav-bar">
+                <button type="button" id="boosting-back-btn" class="btn-back">
+                    <span class="back-arrow">←</span>
+                    <span>Back</span>
+                </button>
+            </div>
+
+            <div class="price-list-interactive-wrap">
+                <!-- Header -->
+                <div class="boosting-header text-center">
+                    <h2 class="boosting-title">Boosting prices</h2>
+                    <p class="boosting-subtitle">Path of Legends, Global Tournaments, trophies and exclusive emotes. Prices in euro, paid through a Discord ticket.</p>
+                </div>
+
+                <!-- 2x2 Main Services Grid -->
+                <div class="boosting-grid-modern">
+                    <!-- 01 Path of Legends -->
+                    <div class="modern-boost-card">
+                        <div class="mbc-top">
+                            <div>
+                                <h4 class="mbc-title">Path of Legends</h4>
+                                <span class="mbc-sub">Global Path of Legends</span>
+                            </div>
+                        </div>
+                        <ul class="mbc-list">
+                            <li>
+                                <span class="mbc-tier">Top 10K</span>
+                                <strong class="mbc-price">75€</strong>
+                            </li>
+                            <li>
+                                <span class="mbc-tier">Top 5K</span>
+                                <strong class="mbc-price">150€</strong>
+                            </li>
+                            <li>
+                                <span class="mbc-tier">Top 2K</span>
+                                <strong class="mbc-price">200€</strong>
+                            </li>
+                            <li class="mbc-highlight">
+                                <span class="mbc-tier">Top 1K</span>
+                                <strong class="mbc-price">250€</strong>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 02 Global Tournament -->
+                    <div class="modern-boost-card">
+                        <div class="mbc-top">
+                            <div>
+                                <h4 class="mbc-title">Global Tournament</h4>
+                                <span class="mbc-sub">Tournament Finish</span>
+                            </div>
+                        </div>
+                        <ul class="mbc-list">
+                            <li>
+                                <span class="mbc-tier">Top 10K</span>
+                                <strong class="mbc-price">50€</strong>
+                            </li>
+                            <li>
+                                <span class="mbc-tier">Top 5K</span>
+                                <strong class="mbc-price">80€</strong>
+                            </li>
+                            <li class="mbc-highlight">
+                                <span class="mbc-tier">Top 1K</span>
+                                <strong class="mbc-price">150€</strong>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 03 Ranked league -->
+                    <div class="modern-boost-card">
+                        <div class="mbc-top">
+                            <div>
+                                <h4 class="mbc-title">Ranked league</h4>
+                                <span class="mbc-sub">Ladder Progression</span>
+                            </div>
+                        </div>
+                        <div class="mbc-big-price-box">
+                            <span class="mbc-tier-desc">League 1 → Ultimate Champion</span>
+                            <div class="mbc-hero-price">
+                                <strong>40€</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 04 TROPHIES -->
+                    <div class="modern-boost-card">
+                        <div class="mbc-top">
+                            <div>
+                                <h4 class="mbc-title">Trophy road</h4>
+                                <span class="mbc-sub">Trophy Road Climbing</span>
+                            </div>
+                        </div>
+                        <div class="mbc-big-price-box">
+                            <span class="mbc-tier-desc">+1,000 Trophies</span>
+                            <div class="mbc-hero-price">
+                                <strong>10€</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Emotes Row (3 Cards with real Emotes) -->
+                <div class="boosting-emotes-row">
+                    <!-- 05 20-win challenge -->
+                    <div class="modern-emote-card">
+                        <div class="mec-top">
+                            <span class="mbc-badge">Emote</span>
+                            <h4 class="mec-title">20-win challenge</h4>
+                        </div>
+                        <div class="mec-bottom">
+                            <strong class="mec-price">200€</strong>
+                            <div class="mec-emote-wrap" title="20 Win Challenge Exclusive Emote">
+                                <img src="/emote_20win.png" alt="20 Win Challenge Emote" class="cr-real-emote" loading="eager">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 06 TOP 100 GLOBAL TOURNAMENT -->
+                    <div class="modern-emote-card highlight-emote">
+                        <div class="mec-top">
+                            <span class="mbc-badge">Emote</span>
+                            <h4 class="mec-title">Top 100 Global Tournament</h4>
+                        </div>
+                        <div class="mec-bottom">
+                            <strong class="mec-price">300€</strong>
+                            <div class="mec-emote-wrap" title="Top 100 Global Tournament Trophy King Emote">
+                                <img src="/emote_top100_gt.png" alt="Top 100 Global Tournament Emote" class="cr-real-emote" loading="eager">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 07 New creators TOURNAMENT -->
+                    <div class="modern-emote-card">
+                        <div class="mec-top">
+                            <span class="mbc-badge">Emote</span>
+                            <h4 class="mec-title">New creators</h4>
+                        </div>
+                        <div class="mec-bottom">
+                            <strong class="mec-price">100€</strong>
+                            <div class="mec-emote-wrap" title="New Creators Tournament Emote">
+                                <img src="/emote_creators.png" alt="New Creators Tournament Emote" class="cr-real-emote" loading="eager">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to action button -->
+                <div class="price-list-action">
+                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="boost-ticket-btn">
+                        <span>Order on Discord</span>
+                        <span class="ticket-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dedicated Services View (Currency & Subscriptions Switcher) -->
+        <div id="services-view" class="boosting-page hidden">
+            <div class="page-nav-bar">
+                <button type="button" id="services-back-btn" class="btn-back">
+                    <span class="back-arrow">←</span>
+                    <span>Back</span>
+                </button>
+            </div>
+
+            <div class="price-list-interactive-wrap">
+                <!-- Header -->
+                <div class="boosting-header text-center">
+                    <h2 class="boosting-title">Services</h2>
+                    <p class="boosting-subtitle">Digital upgrades & in-game top-ups · instant Discord ticket delivery</p>
+                </div>
+
+                <!-- Internal Segment / Tab Buttons to split Currency & Subscriptions -->
+                <div class="services-tab-switcher">
+                    <button type="button" id="tab-currency-btn" class="services-tab-btn active">
+                        <span>Currency</span>
+                    </button>
+                    <button type="button" id="tab-subscriptions-btn" class="services-tab-btn">
+                        <span>Subscriptions</span>
+                    </button>
+                </div>
+
+                <!-- Tab Pane 1: Currency (with sub-selectors for games) -->
+                <div id="pane-currency" class="services-pane">
+                    <!-- Sub-category selector (Games) -->
+                    <div class="services-subcat-bar">
+                        <button type="button" id="subcat-fortnite-btn" class="subcat-btn active">
+                            <span class="subcat-dot"></span>
+                            <span>Fortnite</span>
+                        </button>
+                        <button type="button" id="subcat-roblox-btn" class="subcat-btn">
+                            <span class="subcat-dot"></span>
+                            <span>Roblox</span>
+                        </button>
+                    </div>
+
+                    <!-- Fortnite Section Content -->
+                    <div id="subpane-fortnite" class="services-subpane">
+                        <!-- Fortnite Delivery & Instructions Box -->
+                        <div class="roblox-delivery-banner">
+                            <div class="rdb-header">
+                                <div class="rdb-title-wrap">
+                                    <span class="rdb-icon">⚡</span>
+                                    <div>
+                                        <h4 class="rdb-title">Direct V-Bucks top-up · fast delivery</h4>
+                                        <p class="rdb-sub">Fast loading within 10 - 30 minutes • Discord ticket processing</p>
+                                    </div>
+                                </div>
+                                <span class="rdb-badge">100% safe</span>
+                            </div>
+
+                            <div class="rdb-grid">
+                                <div class="rdb-card">
+                                    <div class="rdb-card-icon">🔑</div>
+                                    <div class="rdb-card-body">
+                                        <h5>Account Credentials Only</h5>
+                                        <p>You only need to provide your <strong>Epic Games login credentials</strong> in the private Discord ticket for direct top-up.</p>
+                                    </div>
+                                </div>
+
+                                <div class="rdb-card">
+                                    <div class="rdb-card-icon">🌍</div>
+                                    <div class="rdb-card-body">
+                                        <h5>Region Change Available</h5>
+                                        <p>Your Epic Games account <strong>must have region change available</strong> (not locked to a recent region swap) to apply the top-up rate.</p>
+                                    </div>
+                                </div>
+
+                                <div class="rdb-card">
+                                    <div class="rdb-card-icon">🛡️</div>
+                                    <div class="rdb-card-body">
+                                        <h5>100% Safe & Legitimate</h5>
+                                        <p>Clean top-ups loaded directly through official regional stores. All V-Bucks are permanent and ready to spend immediately.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="rdb-footer">
+                                <span>💬 Open a ticket on Discord, send your credentials, and our staff will complete your order securely!</span>
+                            </div>
+                        </div>
+
+                        <div class="store-topup-grid">
+                            <!-- 4,500 V-Bucks -->
+                            <div class="store-item-card highlight-pass">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-best-value">Popular</span>
+                                    <span class="sic-discount-pill">-54% OFF</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Fortnite · top-up</div>
+                                    <h3 class="sic-title">4,500 V-Bucks</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">36.99€ in-game</span>
+                                        <strong class="sic-price">17.20€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 9,000 V-Bucks -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">Hot deal</span>
+                                    <span class="sic-discount-pill">-52% OFF</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Fortnite · top-up</div>
+                                    <h3 class="sic-title">9,000 V-Bucks</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">73.98€ in-game</span>
+                                        <strong class="sic-price">35.40€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 12,500 V-Bucks -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">Pro pack</span>
+                                    <span class="sic-discount-pill">-54% OFF</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Fortnite · top-up</div>
+                                    <h3 class="sic-title">12,500 V-Bucks</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">89.99€ in-game</span>
+                                        <strong class="sic-price">41.10€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 25,000 V-Bucks -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">Elite</span>
+                                    <span class="sic-discount-pill">-55% OFF</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Fortnite · top-up</div>
+                                    <h3 class="sic-title">25,000 V-Bucks</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">179.98€ in-game</span>
+                                        <strong class="sic-price">80.50€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 50,000 V-Bucks -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">Mega vault</span>
+                                    <span class="sic-discount-pill">-56% OFF</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Fortnite · top-up</div>
+                                    <h3 class="sic-title">50,000 V-Bucks</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">359.96€ in-game</span>
+                                        <strong class="sic-price">159.80€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 62,500 V-Bucks -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">Ultra vault</span>
+                                    <span class="sic-discount-pill">-56% OFF</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Fortnite · top-up</div>
+                                    <h3 class="sic-title">62,500 V-Bucks</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">449.95€ in-game</span>
+                                        <strong class="sic-price">198.10€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 125,000 V-Bucks -->
+                            <div class="store-item-card highlight-mountain">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-best-value">Best value</span>
+                                    <span class="sic-discount-pill">-56% OFF</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Supreme tier</div>
+                                    <h3 class="sic-title">125,000 V-Bucks</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">899.90€ in-game</span>
+                                        <strong class="sic-price">395.10€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Roblox Section Content -->
+                    <div id="subpane-roblox" class="services-subpane hidden">
+                        <!-- Delivery & Instructions Box -->
+                        <div class="roblox-delivery-banner">
+                            <div class="rdb-header">
+                                <div class="rdb-title-wrap">
+                                    <span class="rdb-icon">⚡</span>
+                                    <div>
+                                        <h4 class="rdb-title">Instant Robux top-up · global region</h4>
+                                        <p class="rdb-sub">Fast delivery in 4 - 20 minutes • No password required</p>
+                                    </div>
+                                </div>
+                                <span class="rdb-badge">100% secure</span>
+                            </div>
+
+                            <div class="rdb-grid">
+                                <div class="rdb-card">
+                                    <div class="rdb-card-icon">🚀</div>
+                                    <div class="rdb-card-body">
+                                        <h5>No Passwords Required</h5>
+                                        <p>100% secure delivery via your <strong>Roblox Username</strong> only. No passwords! No Roblox Plus subscription needed to purchase.</p>
+                                    </div>
+                                </div>
+
+                                <div class="rdb-card">
+                                    <div class="rdb-card-icon">🛡️</div>
+                                    <div class="rdb-card-body">
+                                        <h5>Age 16 and Up</h5>
+                                        <p>You just need a completed <strong>Age Check</strong> on your account for instant automated delivery.</p>
+                                    </div>
+                                </div>
+
+                                <div class="rdb-card">
+                                    <div class="rdb-card-icon">👨‍👩‍👦</div>
+                                    <div class="rdb-card-body">
+                                        <h5>Under 16 (Parental Controls)</h5>
+                                        <p>Parental controls <strong>MUST be active</strong>! We send the Robux, and your parent simply clicks <strong>Accept</strong> for instant delivery.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="rdb-footer">
+                                <span>💬 Drop your <strong>exact Roblox username</strong> in the Discord ticket after ordering and enjoy!</span>
+                            </div>
+                        </div>
+
+                        <!-- Robux Products Grid -->
+                        <div class="store-topup-grid">
+                            <!-- 400 Robux -->
+                            <div class="store-item-card highlight-pass">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-best-value">Popular</span>
+                                    <span class="sic-discount-pill">-32% vs In-Game</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Roblox · top-up</div>
+                                    <h3 class="sic-title">400 Robux</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">5.99€ in-game</span>
+                                        <strong class="sic-price">4.10€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 800 Robux -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">Hot deal</span>
+                                    <span class="sic-discount-pill">-31% vs In-Game</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Roblox · top-up</div>
+                                    <h3 class="sic-title">800 Robux</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">11.99€ in-game</span>
+                                        <strong class="sic-price">8.25€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 1,700 Robux -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">Super value</span>
+                                    <span class="sic-discount-pill">-15% vs In-Game</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Roblox · top-up</div>
+                                    <h3 class="sic-title">1,700 Robux</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">19.99€ in-game</span>
+                                        <strong class="sic-price">16.90€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 2,000 Robux -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">Pro pack</span>
+                                    <span class="sic-discount-pill">-21% vs In-Game</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Roblox · top-up</div>
+                                    <h3 class="sic-title">2,000 Robux</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">23.99€ in-game</span>
+                                        <strong class="sic-price">19.00€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 4,500 Robux -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">Hot deal</span>
+                                    <span class="sic-discount-pill">-27% vs In-Game</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Roblox · top-up</div>
+                                    <h3 class="sic-title">4,500 Robux</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">59.99€ in-game</span>
+                                        <strong class="sic-price">43.95€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 10,000 Robux -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">Elite pack</span>
+                                    <span class="sic-discount-pill">-22% vs In-Game</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Roblox · top-up</div>
+                                    <h3 class="sic-title">10,000 Robux</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">119.99€ in-game</span>
+                                        <strong class="sic-price">93.00€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 22,500 Robux -->
+                            <div class="store-item-card highlight-mountain">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-best-value">Best value</span>
+                                    <span class="sic-discount-pill">-23% vs In-Game</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Vault tier</div>
+                                    <h3 class="sic-title">22,500 Robux</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">239.99€ in-game</span>
+                                        <strong class="sic-price">183.70€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 45,000 Robux -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">Titan vault</span>
+                                    <span class="sic-discount-pill">-22% vs In-Game</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Titan tier</div>
+                                    <h3 class="sic-title">45,000 Robux</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">479.98€ in-game</span>
+                                        <strong class="sic-price">372.10€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 67,500 Robux -->
+                            <div class="store-item-card highlight-pass">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-best-value">Supreme vault</span>
+                                    <span class="sic-discount-pill">-23% vs In-Game</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Supreme tier</div>
+                                    <h3 class="sic-title">67,500 Robux</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">719.97€ in-game</span>
+                                        <strong class="sic-price">552.90€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Roblox Basic Plus -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">Subscription</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Roblox Plus</div>
+                                    <h3 class="sic-title">Roblox Basic Plus</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">Global Access</span>
+                                        <strong class="sic-price">9.50€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Roblox Plus - 500 -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">Subscription</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Roblox Plus</div>
+                                    <h3 class="sic-title">Roblox Plus - 500</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">+500 Robux / M</span>
+                                        <strong class="sic-price">12.70€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Roblox Plus - 2000 -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">Subscription</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Roblox Plus</div>
+                                    <h3 class="sic-title">Roblox Plus - 2000</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">+2,000 Robux / M</span>
+                                        <strong class="sic-price">27.50€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Pane 2: Subscriptions (with sub-selectors for plans) -->
+                <div id="pane-subscriptions" class="services-pane hidden">
+                    <!-- Sub-category selector (Services) -->
+                    <div class="services-subcat-bar">
+                        <button type="button" id="subcat-spotify-btn" class="subcat-btn active">
+                            <span class="subcat-dot"></span>
+                            <span>Spotify</span>
+                        </button>
+                        <button type="button" id="subcat-discord-btn" class="subcat-btn">
+                            <span class="subcat-dot"></span>
+                            <span>Discord</span>
+                        </button>
+                        <button type="button" id="subcat-crunchyroll-btn" class="subcat-btn">
+                            <span class="subcat-dot"></span>
+                            <span>Crunchyroll</span>
+                        </button>
+                        <button type="button" id="subcat-prime-btn" class="subcat-btn">
+                            <span class="subcat-dot"></span>
+                            <span>Prime Video</span>
+                        </button>
+                    </div>
+
+                    <!-- Spotify Section Content -->
+                    <div id="subpane-spotify" class="services-subpane">
+                        <div class="store-topup-grid">
+                            <!-- Spotify 1 Year -->
+                            <div class="store-item-card highlight-pass">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-best-value">Hot deal</span>
+                                    <span class="sic-discount-pill">-77% OFF</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Spotify premium · 1 year</div>
+                                    <h3 class="sic-title">Spotify Premium (12 Months)</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">131.88€ official (10.99€/mo)</span>
+                                        <strong class="sic-price">30.00€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Discord Section Content -->
+                    <div id="subpane-discord" class="services-subpane hidden">
+                        <div class="store-topup-grid">
+                            <!-- 14x Server Boosts (Level 3 Server) -->
+                            <div class="store-item-card highlight-pass">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-best-value">Level 3 server</span>
+                                    <span class="sic-discount-pill">-86% OFF</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Discord · server boosting</div>
+                                    <h3 class="sic-title">14x Server Boosts</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">69.86€ retail</span>
+                                        <strong class="sic-price">10.00€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Crunchyroll Section Content -->
+                    <div id="subpane-crunchyroll" class="services-subpane hidden">
+                        <div class="store-topup-grid">
+                            <!-- Crunchyroll 1 Year -->
+                            <div class="store-item-card highlight-pass">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-best-value">Mega fan</span>
+                                    <span class="sic-discount-pill">-71% OFF</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Crunchyroll · 1 year</div>
+                                    <h3 class="sic-title">Crunchyroll Premium (12 Months)</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">69.99€ official</span>
+                                        <strong class="sic-price">20.00€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prime Video Section Content -->
+                    <div id="subpane-prime" class="services-subpane hidden">
+                        <div class="store-topup-grid">
+                            <!-- Prime 1 Month -->
+                            <div class="store-item-card">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-popular-tag">1 month</span>
+                                    <span class="sic-discount-pill">-40% OFF</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Prime Video · monthly</div>
+                                    <h3 class="sic-title">Prime Video (1 Month)</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">4.99€ official</span>
+                                        <strong class="sic-price">3.00€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Prime 1 Year -->
+                            <div class="store-item-card highlight-pass">
+                                <div class="sic-badge-strip">
+                                    <span class="sic-best-value">Best value</span>
+                                    <span class="sic-discount-pill">-60% OFF</span>
+                                </div>
+                                <div class="sic-info">
+                                    <div class="sic-item-code">Prime Video · 1 year</div>
+                                    <h3 class="sic-title">Prime Video (12 Months)</h3>
+                                </div>
+                                <div class="sic-price-row">
+                                    <div class="sic-pricing">
+                                        <span class="sic-old-price">49.90€ official</span>
+                                        <strong class="sic-price">20.00€</strong>
+                                    </div>
+                                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="sic-buy-btn">
+                                        <span>Order</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom CTA -->
+                <div class="price-list-action">
+                    <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="boost-ticket-btn">
+                        <span>Open ticket on Discord to purchase</span>
+                        <span class="ticket-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dedicated Reviews Page View -->
+        <div id="reviews-view" class="boosting-page hidden">
+            <div class="page-nav-bar">
+                <button type="button" id="reviews-back-btn" class="btn-back">
+                    <span class="back-arrow">←</span>
+                    <span>Back</span>
+                </button>
+            </div>
+
+            <div class="price-list-interactive-wrap">
+                <!-- Header: Direct & Concise (max 2 lines) -->
+                <div class="boosting-header text-center" style="margin-bottom: 24px;">
+                    <h2 class="boosting-title">Customer reviews</h2>
+                    <p class="boosting-subtitle" style="max-width: 650px; margin: 8px auto 0 auto; line-height: 1.5;">
+                        Log in with Discord to submit a review.<br>
+                        You must have the <strong>@Customer</strong> role on our Discord server to post.
+                    </p>
+                </div>
+
+                <!-- Review Submission Block (Clean & Direct) -->
+                <div class="vouch-submit-card" id="vouch-submit-section">
+                    <div id="vouch-auth-guest" style="text-align: center;">
+                        <a href="/api/auth/discord" class="discord-login-btn">
+                            <svg class="discord-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                            </svg>
+                            <span>Log in with Discord to review</span>
+                        </a>
+                    </div>
+
+                    <!-- Logged in State -->
+                    <div id="vouch-auth-user" class="hidden">
+                        <div class="vouch-user-bar">
+                            <div class="vouch-user-meta">
+                                <img id="vouch-user-avatar" src="/side_emblem_transparent.png" alt="Avatar" class="vouch-avatar-img">
+                                <div>
+                                    <span id="vouch-user-name" class="vouch-username-txt">User</span>
+                                    <span id="vouch-role-status" class="vouch-status-tag">Checking permissions...</span>
+                                </div>
+                            </div>
+                            <button type="button" id="vouch-logout-btn" class="vouch-logout-btn">Log Out</button>
+                        </div>
+
+                        <!-- Allowed Form -->
+                        <form id="vouch-submit-form" class="vouch-form-box hidden">
+                            <div class="vouch-form-row">
+                                <div class="form-group flex-1">
+                                    <label for="vouch-category">Service Purchased</label>
+                                    <select id="vouch-category" class="vouch-select">
+                                        <option value="Fortnite V-Bucks">Fortnite V-Bucks</option>
+                                        <option value="Clash Royale Boosting">Clash Royale Boosting</option>
+                                        <option value="Spotify Premium">Spotify Premium</option>
+                                        <option value="Discord Boosts">Discord 14x Boosts</option>
+                                        <option value="Crunchyroll Premium">Crunchyroll Premium</option>
+                                        <option value="Prime Video">Prime Video</option>
+                                        <option value="General Service">Other Service</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Rating</label>
+                                    <input type="hidden" id="vouch-stars" value="5">
+                                    <div class="star-rating-picker" id="star-rating-picker" role="radiogroup" aria-label="Select star rating">
+                                        <button type="button" class="star-btn active" data-rating="1" title="1 Star" aria-label="1 star">★</button>
+                                        <button type="button" class="star-btn active" data-rating="2" title="2 Stars" aria-label="2 stars">★</button>
+                                        <button type="button" class="star-btn active" data-rating="3" title="3 Stars" aria-label="3 stars">★</button>
+                                        <button type="button" class="star-btn active" data-rating="4" title="4 Stars" aria-label="4 stars">★</button>
+                                        <button type="button" class="star-btn active" data-rating="5" title="5 Stars" aria-label="5 stars">★</button>
+                                        <span class="star-rating-label" id="star-rating-label">5/5</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="vouch-text">Your review (optional)</label>
+                                <textarea id="vouch-text" class="vouch-textarea" rows="3" placeholder="Share your experience (delivery speed, customer support, quality)..."></textarea>
+                            </div>
+                            <button type="submit" id="vouch-submit-btn" class="vouch-send-btn">
+                                <span>Publish review</span>
+                            </button>
+                            <div id="vouch-form-msg" class="vouch-msg hidden"></div>
+                        </form>
+
+                        <!-- Denied Form (User lacks customer role) -->
+                        <div id="vouch-role-denied" class="vouch-denied-box hidden">
+                            <div class="vouch-denied-icon">🚫</div>
+                            <h4>Customer Role Required</h4>
+                            <p>Your Discord account does not currently hold the verified buyer role. Once you complete an order on our Discord server via ticket, the role will be granted and you can post your review.</p>
+                            <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="boost-ticket-btn" style="margin-top: 10px;">
+                                <span>Join Discord / open a ticket</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Published Customer Reviews Section -->
+                <div class="reviews-feed-header">
+                    <h3 class="reviews-feed-title">Community reviews (<span id="reviews-count-badge">0</span>)</h3>
+                    <button type="button" id="reviews-refresh-btn" class="reviews-refresh-btn" title="Refresh reviews">↻ Refresh</button>
+                </div>
+
+                <div class="reviews-masonry-grid" id="live-reviews-grid">
+                    <div class="list-placeholder">Loading customer reviews...</div>
+                </div>
+
+                <!-- Bottom CTA: Direct Channel Link -->
+                <div class="price-list-action" style="margin-top: 20px;">
+                    <a href="https://discord.com/channels/1271633715390451824/1292615225727778919" target="_blank" rel="noopener noreferrer" class="boost-ticket-btn">
+                        <span>View #vouches channel on Discord</span>
+                        <span class="ticket-arrow">↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dedicated Player Hub View (#hub) -->
+        <div id="hub-view" class="boosting-page hidden">
+            <!-- Back Navigation Bar -->
+            <div class="page-nav-bar">
+                <button type="button" id="hub-back-btn" class="btn-back">
+                    <span class="back-arrow">←</span>
+                    <span>Back to Home</span>
+                </button>
+            </div>
+
+            <div class="price-list-interactive-wrap">
+                <!-- Header -->
+                <div class="boosting-header text-center" style="margin-bottom: 24px;">
+                    <div class="boosting-badge">Player control center</div>
+                    <h2 class="boosting-title">My gamer hub</h2>
+                    <p class="boosting-subtitle" style="max-width: 650px; margin: 8px auto 0 auto; line-height: 1.5;">
+                        Manage your connected Clash Royale accounts, customize your public profile banner, avatar, socials, and privacy.
+                    </p>
+                </div>
+
+                <!-- Guest State (Not Logged In) -->
+                <div id="hub-guest-box" class="glass-card text-center" style="padding: 36px 24px; border-radius: 20px; max-width: 580px; margin: 0 auto;">
+                    <div style="font-size: 3rem; margin-bottom: 12px;">🛡️</div>
+                    <h3 style="font-family: var(--font-display); font-size: 1.4rem; color: #ffffff; margin-bottom: 8px;">Log In with Discord</h3>
+                    <p style="font-size: 0.88rem; color: #bdbdbd; max-width: 440px; margin: 0 auto 20px; line-height: 1.5;">
+                        Connect your Discord to claim your Clash Royale profile, customize your page theme, cover banner, custom avatar, and multi-social links.
+                    </p>
+                    <a href="/api/auth/discord?dest=hub" class="discord-login-btn" style="display: inline-flex; justify-content: center; width: auto; padding: 12px 28px; margin: 0 auto;">
+                        <svg class="discord-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                        <span>Connect Discord</span>
+                    </a>
+                </div>
+
+                <!-- Logged In Dashboard View -->
+                <div id="hub-logged-box" class="hidden" style="display: flex; flex-direction: column; gap: 20px;">
+                    <!-- User Identity Capsule -->
+                    <div class="glass-card" style="padding: 20px 24px; border-radius: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+                        <div style="display: flex; align-items: center; gap: 14px;">
+                            <img id="hub-user-avatar" src="/side_emblem_transparent.png" alt="Discord Avatar" style="width: 52px; height: 52px; border-radius: 50%; border: 2px solid #d9d9d9;">
+                            <div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <h3 id="hub-user-name" style="font-family: var(--font-display); font-size: 1.2rem; color: #ffffff; margin: 0;">Discord User</h3>
+                                    <span class="player-verified-badge" style="font-size: 0.65rem;">Connected</span>
+                                </div>
+                                <span id="hub-user-discord-id" style="font-family: var(--font-mono); font-size: 0.72rem; color: #bdbdbd;">ID: 00000000</span>
+                            </div>
+                        </div>
+                        <button type="button" id="hub-logout-btn" class="ep-cancel-btn" style="background: transparent; border: 1px solid #2a2a2a; color: #bdbdbd; border-radius: 999px; padding: 6px 16px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; cursor: pointer;">
+                            Log Out
+                        </button>
+                    </div>
+
+                    <!-- My Subscriptions: Matrix keys linked to this Discord account -->
+                    <div class="glass-card" style="padding: 24px; border-radius: 20px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+                            <div>
+                                <h3 style="font-family: var(--font-display); font-size: 1.15rem; color: #ffffff; margin: 0;">🔑 My Subscriptions</h3>
+                                <p style="font-size: 0.76rem; color: #bdbdbd; margin: 4px 0 0 0;">Your keys and their status: active, expired, devices in use.</p>
+                            </div>
+                            <button type="button" id="hub-subs-refresh" class="pill-btn" style="padding: 7px 16px;">↻ Refresh</button>
+                        </div>
+                        <div id="hub-subs-grid" class="hub-subs-grid">
+                            <div class="list-placeholder">Loading your subscriptions...</div>
+                        </div>
+                    </div>
+
+                    <!-- Linked Accounts Section: Clash Royale -->
+                    <div class="glass-card" style="padding: 24px; border-radius: 20px; margin-bottom: 20px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+                            <div>
+                                <h3 style="font-family: var(--font-display); font-size: 1.15rem; color: #ffffff; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                    <span>👑 Clash Royale Accounts</span>
+                                </h3>
+                                <p style="font-size: 0.76rem; color: #bdbdbd; margin: 4px 0 0 0;">Profiles you officially own and can customize.</p>
+                            </div>
+                            <button type="button" id="hub-claim-new-btn" class="pill-btn" style="background: #ffffff; color: #050505; font-weight: 900; padding: 7px 16px;">
+                                + Claim / Verify CR Profile
+                            </button>
+                        </div>
+
+                        <!-- Grid of Linked Clash Royale Profiles -->
+                        <div id="hub-profiles-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px;">
+                            <div class="list-placeholder">Loading your claimed profiles...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dedicated Refunds Policy View -->
+        <div id="refunds-view" class="boosting-page hidden">
+            <div class="page-nav-bar">
+                <button type="button" id="refunds-back-btn" class="btn-back">
+                    <span class="back-arrow">←</span>
+                    <span>Back</span>
+                </button>
+            </div>
+
+            <div class="price-list-interactive-wrap">
+                <!-- Header -->
+                <div class="boosting-header text-center">
+                    <h2 class="boosting-title">Refunds policy</h2>
+                    <p class="boosting-subtitle">Terms & conditions · all sales are final</p>
+                </div>
+
+                <div class="refunds-content-box">
+                    <div class="refund-badge-banner">
+                        <span class="refund-warning-icon">⚠️</span>
+                        <div class="refund-banner-text">
+                            <strong>Notice: all sales are final</strong>
+                            <p>All sales, digital top-ups, and boosting orders placed on SiegeVille are strictly final and non-refundable.</p>
+                        </div>
+                    </div>
+
+                    <div class="refund-policy-grid">
+                        <div class="refund-card">
+                            <div class="refund-card-num">01</div>
+                            <h3 class="refund-card-title">Strict No-Refund Policy</h3>
+                            <p class="refund-card-desc">
+                                Due to the digital and instant nature of our products (including in-game boosting services, digital currency top-ups, and subscription activations), once an order has been confirmed, processed, or initiated via Discord ticket, <strong>no refunds, cancellations, or returns can be granted</strong> under any circumstances.
+                            </p>
+                        </div>
+
+                        <div class="refund-card">
+                            <div class="refund-card-num">02</div>
+                            <h3 class="refund-card-title">All Sales Are Final</h3>
+                            <p class="refund-card-desc">
+                                By completing an order through our official Discord channels, you expressly acknowledge and agree that <strong>all transactions are final</strong>. Please double-check all details of your purchase (exact package, player tags, credentials, or recipient information) before making payment.
+                            </p>
+                        </div>
+
+                        <div class="refund-card">
+                            <div class="refund-card-num">03</div>
+                            <h3 class="refund-card-title">Dedicated Support & Delivery Guarantee</h3>
+                            <p class="refund-card-desc">
+                                In the rare event of technical delivery issues or redemption errors outside of your control, our staff is available 24/7 on Discord to investigate, troubleshoot, and ensure that your purchased service is successfully completed.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bottom CTA to Discord for questions -->
+                    <div class="price-list-action">
+                        <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="boost-ticket-btn">
+                            <span>Have questions? Open a ticket on Discord</span>
+                            <span class="ticket-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dedicated Privacy Policy View -->
+        <div id="privacy-view" class="boosting-page hidden">
+            <div class="page-nav-bar">
+                <button type="button" id="privacy-back-btn" class="btn-back">
+                    <span class="back-arrow">←</span>
+                    <span>Back</span>
+                </button>
+            </div>
+
+            <div class="price-list-interactive-wrap">
+                <div class="boosting-header text-center">
+                    <h2 class="boosting-title">PRIVACY &amp; COOKIES POLICY</h2>
+                    <p class="boosting-subtitle">Data protection · cookie usage · GDPR compliance</p>
+                </div>
+
+                <div class="refunds-content-box">
+                    <div class="refund-badge-banner">
+                        <span class="refund-warning-icon">🛡️</span>
+                        <div class="refund-banner-text">
+                            <strong>Your privacy is respected</strong>
+                            <p>SiegeVille uses essential cookies for your Discord login and, only with your consent, first-party analytics. We never sell your data.</p>
+                        </div>
+                    </div>
+
+                    <div class="refund-policy-grid">
+                        <div class="refund-card">
+                            <div class="refund-card-num">01</div>
+                            <h3 class="refund-card-title">What Data We Collect</h3>
+                            <p class="refund-card-desc">
+                                When you authenticate with Discord, we receive your public Discord ID, username, and avatar to verify customer role permissions and associate your claimed Clash Royale tags. We only query public Supercell API data (trophies, battle logs, cards) for player statistics.
+                            </p>
+                        </div>
+
+                        <div class="refund-card">
+                            <div class="refund-card-num">02</div>
+                            <h3 class="refund-card-title">How We Use Cookies</h3>
+                            <p class="refund-card-desc">
+                                We utilize strictly necessary session cookies (<code>sv_session</code>) to maintain your login status across browser sessions, and local storage (<code>cookie_consent</code>) to remember your privacy banner choice. Only if you accept the cookie banner, we also collect first-party analytics: a shortened IP address (the last part is removed before saving); country and internet provider derived from the IP; device type and model, operating system and browser with versions; screen and window size, number of processor cores and memory, timezone and languages; the page you came from and campaign links; sections visited, clicks, scroll depth, page load time and time on site; and your Discord username if you are logged in. We do not create a device fingerprint and do not record your city. We use this to measure traffic, detect abuse and improve the service. This data is never sold or shared and is automatically deleted after 30 days. If you decline, none of it is collected. No third-party ad tracking or cross-site profiling cookies are used.
+                            </p>
+                        </div>
+
+                        <div class="refund-card">
+                            <div class="refund-card-num">03</div>
+                            <h3 class="refund-card-title">Your Rights &amp; Data Control</h3>
+                            <p class="refund-card-desc">
+                                You have the full right to unlink your Clash Royale profiles at any time via your Player Hub (<code>#hub</code>), log out to destroy your active session token, or request total removal of your verified information by reaching out to our administration team on Discord.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="price-list-action">
+                        <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="boost-ticket-btn">
+                            <span>Contact privacy officer on Discord</span>
+                            <span class="ticket-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dedicated Terms of Service View -->
+        <div id="terms-view" class="boosting-page hidden">
+            <div class="page-nav-bar">
+                <button type="button" id="terms-back-btn" class="btn-back">
+                    <span class="back-arrow">←</span>
+                    <span>Back</span>
+                </button>
+            </div>
+
+            <div class="price-list-interactive-wrap">
+                <div class="boosting-header text-center">
+                    <h2 class="boosting-title">Terms of service</h2>
+                    <p class="boosting-subtitle">User agreement · digital services · disclaimers</p>
+                </div>
+
+                <div class="refunds-content-box">
+                    <div class="refund-badge-banner">
+                        <span class="refund-warning-icon">⚖️</span>
+                        <div class="refund-banner-text">
+                            <strong>TERMS OF SERVICE &amp; CONDITIONS</strong>
+                            <p>By using SiegeVille.eu and ordering services through our platform or official Discord, you agree to the following terms.</p>
+                        </div>
+                    </div>
+
+                    <div class="refund-policy-grid">
+                        <div class="refund-card">
+                            <div class="refund-card-num">01</div>
+                            <h3 class="refund-card-title">Supercell Disclaimer</h3>
+                            <p class="refund-card-desc">
+                                SiegeVille is not affiliated with, endorsed, sponsored, or specifically approved by Supercell. Supercell is not responsible for the operation of this service. Player data is pulled via the official public Supercell API under fair use guidelines.
+                            </p>
+                        </div>
+
+                        <div class="refund-card">
+                            <div class="refund-card-num">02</div>
+                            <h3 class="refund-card-title">Account Ownership &amp; Verifications</h3>
+                            <p class="refund-card-desc">
+                                Users verifying profile ownership agree to only claim accounts that genuinely belong to them using our in-game card verification challenges. Impersonation, unauthorized claiming, or malicious harassment may result in profile unlinking and Discord ban.
+                            </p>
+                        </div>
+
+                        <div class="refund-card">
+                            <div class="refund-card-num">03</div>
+                            <h3 class="refund-card-title">Digital Deliveries &amp; Final Sale</h3>
+                            <p class="refund-card-desc">
+                                All digital packages, in-game boosts, and subscription services arranged through our verified Discord channels are final upon order processing. Delivery guarantees and 24/7 support are provided through our official ticket system.
+                            </p>
+                        </div>
+
+                        <div class="refund-card">
+                            <div class="refund-card-num">04</div>
+                            <h3 class="refund-card-title">Analytics &amp; Device Data</h3>
+                            <p class="refund-card-desc">
+                                If you accept the cookie banner, SiegeVille records how the site is used: a shortened IP address, your country and internet provider, device, operating system, browser, screen, hardware details, timezone, languages, the pages you visit, clicks, scroll depth and time on site, and your Discord username when logged in. No device fingerprint is created. Data is kept for 30 days and never sold. You can decline in the banner, or withdraw consent at any time by clearing this site's data in your browser. Full details are in the Privacy Policy.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="price-list-action">
+                        <a href="https://discord.gg/2TJQVz6Zk" target="_blank" rel="noopener noreferrer" class="boost-ticket-btn">
+                            <span>Questions about our terms? Open a ticket</span>
+                            <span class="ticket-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Global Dark Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <img src="/side_emblem_transparent.png" alt="SiegeVille Logo" class="footer-logo-img">
+                    <span class="footer-title" translate="no">Siege<strong>Ville</strong></span>
+                </div>
+                <p class="footer-tagline">SiegeVille is a free Clash Royale tracker: search any player tag to see live trophies, Path of Legends rank, current deck, win rate, battle log, card levels and clan roster, straight from the official Supercell API.</p>
+                <div class="footer-socials">
+                    <a href="https://www.tiktok.com/@siegeville" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="TikTok" title="TikTok">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/pvvrq_" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram" title="Instagram">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+                    </a>
+                    <a href="https://discord.gg/RXXQgsUYQZ" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Discord" title="Discord">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-links-row">
+                <a href="#reviews" id="footer-reviews-link" class="footer-link">Reviews</a>
+                <span class="footer-dot">•</span>
+                <a href="#refunds" id="footer-refunds-link" class="footer-link">Refunds</a>
+                <span class="footer-dot">•</span>
+                <a href="#privacy" id="footer-privacy-link" class="footer-link">Privacy</a>
+                <span class="footer-dot">•</span>
+                <a href="#terms" id="footer-terms-link" class="footer-link">Terms</a>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copy">© 2026 SiegeVille. All sales are final.</p>
+                <p class="footer-developer">
+                    developed by <a href="https://dxveblud.dev" target="_blank" rel="noopener" class="dev-credit-link">dxveblud</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Player Ownership Verification Modal (Cryptographic In-Game Deck Challenge) -->
+    <div id="verify-modal" class="verify-modal-overlay hidden">
+        <div class="verify-modal-box">
+            <button type="button" id="verify-modal-close" class="verify-modal-close" aria-label="Close modal">✕</button>
+            
+            <div class="vm-badge">Official ownership verification</div>
+            <h3 class="vm-title">Fast ownership verification</h3>
+            <p class="vm-desc">
+                Choose either of the two instant methods below to verify your account:
+            </p>
+
+            <!-- Dual Option Selector -->
+            <div class="vm-dual-grid">
+                <!-- Method 1: Instant Clan Join (RECOMMENDED 3 SECONDS) -->
+                <div class="vm-option-card" style="border-color:#ffffff; background:rgba(255, 255, 255, 0.05);">
+                    <span class="vmo-badge" style="background:#ffffff; color:#050505;">⚡ Recommended · 3 seconds</span>
+                    <div class="vmo-code-box" style="margin: 8px auto; max-width: 220px;">
+                        <span class="vmo-code-label">Join clan:</span>
+                        <strong class="vmo-code-val" id="vm-clan-name" style="font-size: 1.25rem;">SiegeVille</strong>
+                        <span id="vm-clan-tag" style="font-family: var(--font-mono); font-size: 0.8rem; color: #ffffff; font-weight:800;">#J222YVGG</span>
+                    </div>
+                    <p class="vmo-note">
+                        Join our clan for just <strong>2 seconds</strong>, click Check, and leave! Zero matches required.
+                    </p>
+                </div>
+
+                <!-- Method 2: 1 Card + Match -->
+                <div class="vm-option-card">
+                    <span class="vmo-badge">Alternative · 1 card</span>
+                    <div class="vm-card-slot" id="vm-card-slot-1" style="margin: 8px auto;">
+                        <img id="vm-card-img-1" src="" alt="Challenge Card" class="vm-card-img">
+                        <strong id="vm-card-name-1" class="vm-card-name">Card</strong>
+                    </div>
+                    <p class="vmo-note">
+                        Equip this card &amp; surrender <strong>1 quick match</strong> so Supercell updates your battlelog.
+                    </p>
+                </div>
+            </div>
+
+            <div class="vm-timer-bar" style="margin-top: 12px; margin-bottom: 14px;">
+                <span>⏱ Session expires in: <strong id="vm-timer-countdown">15:00</strong></span>
+                <button type="button" id="vm-refresh-challenge-btn" class="vm-refresh-btn" title="Get new card/code">↻ Refresh</button>
+            </div>
+
+            <form id="verify-account-form" class="vm-form">
+                <div class="form-group">
+                    <label for="vm-player-tag">Player Tag to Verify (#)</label>
+                    <input type="text" id="vm-player-tag" class="vm-input" placeholder="e.g. #GQGLY0 or #U288LGU2R" required>
+                    <span class="vm-hint">Enter your player tag found in your Clash Royale profile.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="vm-discord-username">Your Discord Username (Optional)</label>
+                    <input type="text" id="vm-discord-username" class="vm-input" placeholder="e.g. dxveblud (displayed on profile)">
+                    <span class="vm-hint">Allows other players and clan leaders to contact and challenge you.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="vm-player-bio">Player Bio / Status (Optional)</label>
+                    <input type="text" id="vm-player-bio" class="vm-input" placeholder="e.g. Top 1K Ladder / dxveblud.dev" maxlength="120">
+                </div>
+
+                <!-- Automatic Real-Time Live Checking Status -->
+                <div class="vm-auto-check-box" style="background:#050505; border:1px solid #161616; border-radius:12px; padding:12px 16px; margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span class="vm-pulse-dot" style="width:10px; height:10px; background:#ffffff; border-radius:50%; display:inline-block; box-shadow:0 0 10px #ffffff; animation:pulseDot 1.5s infinite;"></span>
+                        <div style="display:flex; flex-direction:column;">
+                            <strong style="font-family:var(--font-mono); font-size:0.8rem; color:#ffffff; letter-spacing:0.5px;">Waiting for detection...</strong>
+                            <span style="font-size:0.72rem; color:#bdbdbd;">Checking Supercell every 3s automatically. No click needed!</span>
+                        </div>
+                    </div>
+                    <button type="button" id="vm-cancel-btn" class="ep-cancel-btn" style="background:transparent; border:1px solid #2a2a2a; color:#bdbdbd; border-radius:999px; padding:8px 16px; font-family:var(--font-mono); font-size:0.75rem; font-weight:800; cursor:pointer;" title="Close modal">
+                        Close ✕
+                    </button>
+                </div>
+
+                <div id="vm-msg-box" class="vm-msg hidden"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Profile & Socials Modal -->
+    <div id="edit-profile-modal" class="verify-modal-overlay hidden">
+        <div class="verify-modal-box">
+            <button type="button" id="edit-profile-modal-close" class="verify-modal-close" aria-label="Close modal">✕</button>
+            
+            <div class="vm-badge">Owner profile settings</div>
+            <h3 class="vm-title">EDIT PROFILE &amp; SOCIALS</h3>
+            <p class="vm-desc">
+                Customize how your verified profile appears on SiegeVille. Leave fields empty to hide them.
+            </p>
+
+            <form id="edit-profile-form" class="vm-form">
+                <input type="hidden" id="ep-player-tag">
+
+                <div class="form-group">
+                    <label for="ep-discord-username">Discord Username</label>
+                    <input type="text" id="ep-discord-username" class="vm-input" placeholder="e.g. dxveblud">
+                </div>
+
+                <div class="form-group">
+                    <label for="ep-player-bio">Bio / Motto</label>
+                    <input type="text" id="ep-player-bio" class="vm-input" placeholder="e.g. Top 200 Ladder | Clan Recruiter" maxlength="120">
+                </div>
+
+                <div class="form-group">
+                    <label for="ep-website">Website URL (Optional)</label>
+                    <input type="text" id="ep-website" class="vm-input" placeholder="e.g. https://dxveblud.dev">
+                </div>
+
+                <div class="form-group">
+                    <label for="ep-twitter">X / Twitter (Optional)</label>
+                    <input type="text" id="ep-twitter" class="vm-input" placeholder="e.g. dxveblud">
+                </div>
+
+                <div class="form-group">
+                    <label for="ep-twitch">Twitch (Optional)</label>
+                    <input type="text" id="ep-twitch" class="vm-input" placeholder="e.g. dxveblud">
+                </div>
+
+                <div class="form-group">
+                    <label for="ep-youtube">YouTube (Optional)</label>
+                    <input type="text" id="ep-youtube" class="vm-input" placeholder="e.g. @dxveblud or channel link">
+                </div>
+
+                <div class="form-group">
+                    <label for="ep-instagram">Instagram (Optional)</label>
+                    <input type="text" id="ep-instagram" class="vm-input" placeholder="e.g. dxveblud">
+                </div>
+
+                <div class="form-group">
+                    <label for="ep-tiktok">TikTok (Optional)</label>
+                    <input type="text" id="ep-tiktok" class="vm-input" placeholder="Paste your TikTok profile link (best) or username">
+                    <span class="vm-hint" style="display:block;color:#9a9a9a;font-size:0.78rem;margin-top:6px;line-height:1.4;">In TikTok: Profile → Share profile → Copy link. That link opens your profile in the app.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="ep-custom-avatar">Custom Profile Picture URL (Optional)</label>
+                    <input type="url" id="ep-custom-avatar" class="vm-input" placeholder="e.g. Discord avatar, Imgur or direct image link" maxlength="300">
+                    <span style="font-size: 0.68rem; color: #bdbdbd; margin-top: 4px; display: block;">Displays your custom photo instead of the King Tower level number.</span>
+                </div>
+
+                <!-- Privacy & Visibility Switches -->
+                <div class="form-group-section-divider" style="margin: 18px 0 12px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08);">
+                    <div style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 900; color: #ffffff; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px;">
+                        👁️ Privacy &amp; Visibility Controls
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;">
+                    <label style="display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; color: #ececec; cursor: pointer; background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 8px;">
+                        <span>Show Discord badge publicly</span>
+                        <input type="checkbox" id="ep-show-discord" checked style="accent-color: #ffffff; width: 16px; height: 16px; cursor: pointer;">
+                    </label>
+                    <label style="display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; color: #ececec; cursor: pointer; background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 8px;">
+                        <span>Show social links (TikTok, X, YouTube, etc.)</span>
+                        <input type="checkbox" id="ep-show-socials" checked style="accent-color: #ffffff; width: 16px; height: 16px; cursor: pointer;">
+                    </label>
+                    <label style="display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; color: #ececec; cursor: pointer; background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 8px;">
+                        <span>Show bio / status quote</span>
+                        <input type="checkbox" id="ep-show-bio" checked style="accent-color: #ffffff; width: 16px; height: 16px; cursor: pointer;">
+                    </label>
+                </div>
+
+                <div class="ep-actions-row" style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+                    <button type="submit" id="ep-save-btn" class="vm-submit-btn" style="flex:2; min-width:140px;">
+                        <span>Save changes</span>
+                    </button>
+                    <button type="button" id="ep-cancel-btn" class="ep-cancel-btn" style="background:transparent; border:1px solid #2a2a2a; color:#bdbdbd; border-radius:999px; padding:10px 18px; font-family:var(--font-mono); font-size:0.75rem; font-weight:800; cursor:pointer;" title="Close without saving">
+                        Cancel ✕
+                    </button>
+                    <button type="button" id="ep-unlink-btn" class="ep-unlink-btn" style="background:#161616; border:1px solid #8a8a8a; color:#8a8a8a; border-radius:999px; padding:10px 18px; font-family:var(--font-mono); font-size:0.75rem; font-weight:800; cursor:pointer;" title="Disconnect ownership from this profile">
+                        Disconnect 🗑
+                    </button>
+                </div>
+
+                <div id="ep-msg-box" class="vm-msg hidden"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Privacy & Cookie Consent Banner -->
+    <div id="cookie-banner" class="cookie-banner hidden" role="dialog" aria-label="Privacy & Cookie Preferences">
+        <div class="cookie-banner-inner">
+            <div class="cookie-banner-content">
+                <div class="cookie-icon-wrap">🍪</div>
+                <div class="cookie-text-wrap">
+                    <strong class="cookie-title">COOKIE &amp; PRIVACY NOTICE</strong>
+                    <p class="cookie-desc">
+                        We use essential cookies to keep you signed in with Discord. If you accept, we also collect analytics (shortened IP address, country and internet provider, device, browser and hardware details, pages visited, clicks and time on site), kept for 30 days. No device fingerprint, advertising or third-party tracking. Learn more in our 
+                        <a href="#privacy" id="cb-privacy-link" class="cookie-inline-link">Privacy Policy</a> and 
+                        <a href="#terms" id="cb-terms-link" class="cookie-inline-link">Terms</a>.
+                    </p>
+                </div>
+            </div>
+            <div class="cookie-actions">
+                <button type="button" id="cookie-accept-btn" class="cookie-accept-btn">Accept</button>
+                <button type="button" id="cookie-decline-btn" class="cookie-decline-btn">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cloudflare Turnstile security check (shown only when enabled on the server) -->
+    <div id="human-check-overlay" class="human-check-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="human-check-title">
+        <div class="human-check-box">
+            <img src="/side_emblem_transparent.png" alt="" class="human-check-logo">
+            <h2 id="human-check-title">Security check</h2>
+            <p>Verifying you are human before entering SiegeVille.</p>
+            <div id="human-check-widget"></div>
+            <p id="human-check-error" class="human-check-error hidden"></p>
+        </div>
+    </div>
+
+    <script src="/i18n.js?v=7.7.0"></script>
+    <script src="/app.js?v=7.4.2"></script>
+    <script src="/features.js?v=6.1.0"></script>
+    <script src="/matchup.js?v=1.0.0"></script>
+    <script src="/effects.js?v=6.1.0" defer></script>
+</body>
+</html>

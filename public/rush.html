@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Crown Rush · SiegeVille</title>
+    <meta name="description" content="Crown Rush: a free neon runner on SiegeVille. Collect 30 crowns in one run to open the chest and win discounts or a Remote Control key.">
+    <link rel="canonical" href="https://siegeville.eu/rush">
+    <meta name="theme-color" content="#07030f">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+    <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face { font-family: 'Bricolage Grotesque'; font-display: swap; font-weight: 200 800; src: url('/fonts/bricolage-grotesque.woff2') format('woff2'); }
+        @font-face { font-family: 'Manrope'; font-display: swap; font-weight: 200 800; src: url('/fonts/manrope.woff2') format('woff2'); }
+        @font-face { font-family: 'JetBrains Mono'; font-display: swap; font-weight: 100 800; src: url('/fonts/jetbrains-mono.woff2') format('woff2'); }
+        :root {
+            --night: #07030f; --surface: #110a1f; --line: #2b2140; --line-soft: rgba(255,255,255,.09);
+            --ink: #fff; --ink-2: #d5cfe6; --ink-3: #9a92b3;
+            --gold: #ffc83d; --red: #ff2a5f; --cyan: #2ae8ff;
+            --common: #9ca3af; --uncommon: #2ae8ff; --rare: #4f7cff; --epic: #b05cff; --legend: #ff2a5f; --jackpot: #ffc83d;
+            --display: 'Bricolage Grotesque', system-ui, sans-serif; --main: 'Manrope', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html { background: var(--night); }
+        body { color: var(--ink); font-family: var(--main); background: var(--night); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        a { color: inherit; }
+        button { font: inherit; color: inherit; }
+        :focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 6px; }
+        .hidden { display: none !important; }
+        .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+        /* ---------- Game stage: the whole phone screen ---------- */
+        .stage { position: relative; height: 100vh; height: 100dvh; min-height: 520px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; background: var(--night); }
+        canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        .hud { position: absolute; left: 0; right: 0; top: 0; padding: max(12px, env(safe-area-inset-top)) 14px 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; pointer-events: none; z-index: 2; }
+        .hud a, .hud button { pointer-events: auto; }
+        .chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 14px; background: rgba(10,5,20,.55); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-weight: 800; font-size: .9rem; text-decoration: none; }
+        .chip img { width: 22px; height: 22px; }
+        .iconbtn { width: 40px; justify-content: center; padding: 0; cursor: pointer; }
+        .crowns { flex: 1; max-width: 260px; pointer-events: none; }
+        .crowns-top { display: flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--display); font-size: 1.25rem; font-weight: 800; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+        .crowns-top svg { filter: drop-shadow(0 0 8px rgba(255,200,61,.8)); }
+        .bar { margin-top: 6px; height: 8px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+        .bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #ff9d2a, var(--gold)); box-shadow: 0 0 12px var(--gold); transition: width .2s ease; }
+        .score { margin-top: 6px; text-align: center; color: rgba(255,255,255,.75); font-family: var(--mono); font-size: .8rem; }
+
+        .overlay { position: absolute; inset: 0; z-index: 3; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); text-align: center; background: radial-gradient(ellipse at 50% 40%, rgba(7,3,15,.35), rgba(7,3,15,.85)); }
+        .logo { font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 15vw, 5.4rem); line-height: .86; letter-spacing: -.05em; }
+        .logo span { display: block; background: linear-gradient(180deg, #fff2c2, var(--gold) 55%, #ff8a1f); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 24px rgba(255,200,61,.45)); }
+        .logo em { font-style: normal; display: block; color: #fff; text-shadow: 3px 0 0 rgba(255,42,95,.8), -3px 0 0 rgba(42,232,255,.8); }
+        .tagline { margin-top: 16px; color: var(--ink-2); line-height: 1.5; max-width: 22em; }
+        .tagline b { color: var(--gold); }
+        .play { margin-top: 26px; min-width: 220px; min-height: 62px; padding: 0 30px; border: 0; border-radius: 20px; background: linear-gradient(180deg, #fff, #e9e3ff); color: #120a22; font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -.01em; cursor: pointer; box-shadow: 0 12px 40px rgba(255,255,255,.25), inset 0 -4px 0 rgba(0,0,0,.12); animation: breathe 2.2s ease-in-out infinite; }
+        .play:active { transform: scale(.97); }
+        @keyframes breathe { 50% { box-shadow: 0 12px 60px rgba(255,200,61,.45), inset 0 -4px 0 rgba(0,0,0,.12); } }
+        .howto { display: flex; gap: 10px; margin-top: 22px; color: var(--ink-3); font-size: .82rem; font-weight: 700; }
+        .howto span { padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+        .sub { margin-top: 16px; color: var(--ink-3); font-size: .85rem; line-height: 1.5; max-width: 24em; }
+        .sub a { color: #fff; font-weight: 800; }
+        .discord { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 11px 16px; border-radius: 14px; background: #5865f2; color: #fff; font-weight: 800; text-decoration: none; font-size: .92rem; }
+        .over-title { font-family: var(--display); font-weight: 800; font-size: clamp(2.4rem, 11vw, 3.6rem); letter-spacing: -.04em; line-height: 1; }
+        .over-title.red { color: var(--red); text-shadow: 0 0 30px rgba(255,42,95,.5); }
+        .stats-row { display: flex; gap: 10px; margin-top: 18px; }
+        .stat { min-width: 92px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+        .stat span { display: block; color: var(--ink-3); font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+        .stat b { display: block; margin-top: 4px; font-family: var(--display); font-size: 1.6rem; }
+        .ghost { margin-top: 12px; background: none; border: 0; color: var(--ink-3); font-weight: 700; text-decoration: underline; cursor: pointer; }
+        .scroll-hint { position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); color: var(--ink-3); font-size: .78rem; font-weight: 700; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+
+        /* Chest */
+        .chest-wrap { position: relative; width: 170px; height: 150px; margin: 6px auto 0; }
+        .chest-wrap::before { content: ""; position: absolute; inset: -40px; border-radius: 50%; background: radial-gradient(closest-side, var(--c, var(--gold)), transparent); opacity: .35; animation: glow 1.6s ease-in-out infinite; }
+        @keyframes glow { 50% { opacity: .6; transform: scale(1.08); } }
+        .chest { position: relative; width: 100%; height: 100%; cursor: pointer; animation: wobble 1.1s ease-in-out infinite; }
+        .chest.open { animation: none; }
+        .chest:focus { outline: none; }
+        .chest:focus-visible { filter: drop-shadow(0 0 14px rgba(255,255,255,.7)); }
+        @keyframes wobble { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-5deg) scale(1.03); } 40% { transform: rotate(5deg) scale(1.03); } 60% { transform: rotate(-3deg); } }
+        .chest .lid { transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+        .chest.open .lid { transform: translateY(-26px) rotate(-14deg); }
+        .tap-open { margin-top: 18px; color: var(--gold); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; animation: blink 1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: .35; } }
+        .prize { margin-top: 8px; animation: pop .45s cubic-bezier(.2,1.5,.4,1); }
+        @keyframes pop { from { transform: scale(.7); opacity: 0; } }
+        .prize .tier { color: var(--c); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+        .prize h3 { margin-top: 6px; font-family: var(--display); font-size: clamp(2rem, 10vw, 2.8rem); letter-spacing: -.03em; line-height: 1; text-shadow: 0 0 30px var(--c); }
+        .prize p { margin: 10px auto 0; max-width: 22em; color: var(--ink-2); line-height: 1.5; font-size: .92rem; }
+        /* In-game confirm popup (replaces the browser's ugly confirm/alert) */
+        .ask { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(7,3,15,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: askFade .18s ease; }
+        @keyframes askFade { from { opacity: 0; } }
+        .ask-card { width: min(360px, 100%); padding: 26px 22px 20px; border-radius: 26px; text-align: center; background: linear-gradient(180deg, #1d0d33, #0f0720); border: 1px solid rgba(255,200,61,.35); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(176,92,255,.18); animation: pop .3s cubic-bezier(.2,1.5,.4,1); }
+        .ask-icon { width: 64px; height: 64px; margin: 0 auto; display: grid; place-items: center; border-radius: 20px; font-size: 32px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+        .ask-card h4 { margin-top: 14px; font-family: var(--display); font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+        .ask-card p { margin-top: 8px; color: var(--ink-2); line-height: 1.5; font-size: .95rem; }
+        .ask-card p b { color: var(--gold); }
+        .ask-btns { display: grid; gap: 10px; margin-top: 20px; }
+        .ask-ok { min-height: 52px; border: 0; border-radius: 16px; background: linear-gradient(180deg, #fff2c2, #ffc83d); color: #1a0830; font-family: var(--display); font-weight: 800; font-size: 1.08rem; cursor: pointer; box-shadow: 0 8px 26px rgba(255,200,61,.3); }
+        .ask-ok.danger { background: linear-gradient(180deg, #ff6a8a, #ff2a5f); color: #fff; box-shadow: 0 8px 26px rgba(255,42,95,.3); }
+        .ask-no { min-height: 46px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--ink-2); font-weight: 800; cursor: pointer; }
+        .ask-ok:active, .ask-no:active { transform: scale(.97); }
+
+        /* Prize showcase on the start screen */
+        .showcase { width: min(520px, calc(100vw - 24px)); margin-top: 18px; }
+        .showcase-title { color: var(--ink-3); font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+        .showcase-row { display: flex; gap: 8px; margin-top: 8px; padding: 4px 2px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+        .showcase-row::-webkit-scrollbar { display: none; }
+        .pz { position: relative; flex: none; width: 84px; padding: 10px 6px 8px; border-radius: 16px; scroll-snap-align: start; text-align: center; background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.1); border-bottom: 3px solid var(--c); }
+        .pz i { display: block; font-style: normal; font-size: 28px; line-height: 1.1; filter: drop-shadow(0 0 10px var(--c)); }
+        .pz b { display: block; margin-top: 6px; font-size: .68rem; line-height: 1.2; font-weight: 800; color: #fff; }
+        .pz small { display: block; margin-top: 3px; font-size: .58rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+        .pz.gone { opacity: .4; }
+        .pz.gone::after { content: "WON"; position: absolute; top: 6px; right: -4px; padding: 2px 6px; border-radius: 6px; background: var(--red); color: #fff; font-size: .56rem; font-weight: 800; transform: rotate(12deg); }
+        .code-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: min(320px, 100%); margin: 16px auto 0; padding: 10px 12px; border-radius: 14px; border: 1px dashed var(--c); background: rgba(255,255,255,.04); }
+        .code-box code { font-family: var(--mono); font-size: 1.05rem; letter-spacing: .06em; }
+        .btn-sm { min-height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.06); font-weight: 800; font-size: .85rem; cursor: pointer; }
+        .t-common { --c: var(--common); } .t-uncommon { --c: var(--uncommon); } .t-rare { --c: var(--rare); }
+        .t-epic { --c: var(--epic); } .t-legend { --c: var(--legend); } .t-jackpot { --c: var(--jackpot); }
+
+        /* ---------- Info below the game ---------- */
+        .info { max-width: 980px; margin: 0 auto; padding: 36px 16px 64px; }
+        .info h2 { font-family: var(--display); font-weight: 800; font-size: 1.4rem; letter-spacing: -.02em; }
+        .grid2 { display: grid; gap: 16px; }
+        .panel { padding: 20px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); }
+        .odds, .codes { margin-top: 14px; display: grid; gap: 8px; }
+        .odd { display: grid; grid-template-columns: 12px 1fr auto; gap: 12px; align-items: center; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.02); font-size: .93rem; }
+        .odd i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+        .odd span { color: var(--ink-3); font-family: var(--mono); font-size: .8rem; }
+        .mycode { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line-soft); border-left: 3px solid var(--c); background: rgba(255,255,255,.02); }
+        .mycode small { display: block; color: var(--ink-3); font-size: .78rem; margin-top: 2px; }
+        .mycode code { font-family: var(--mono); }
+        .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 800; border: 1px solid var(--line); color: var(--ink-3); }
+        .rules { margin-top: 14px; display: grid; gap: 9px; list-style: none; }
+        .rules li { color: var(--ink-2); line-height: 1.5; font-size: .92rem; padding-left: 16px; position: relative; }
+        .rules li::before { content: "•"; position: absolute; left: 3px; color: var(--gold); }
+        .empty { padding: 14px; text-align: center; color: var(--ink-3); font-size: .92rem; }
+        .admin-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .admin-row input { flex: 1; min-width: 170px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: #fff; font-family: var(--mono); text-transform: uppercase; }
+        .lookup { margin-top: 12px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); font-size: .9rem; line-height: 1.6; }
+        footer { margin-top: 36px; text-align: center; color: var(--ink-3); font-size: .85rem; }
+        footer a { color: #fff; font-weight: 800; text-decoration: none; }
+        @media (min-width: 860px) { .grid2 { grid-template-columns: 1fr 1fr; align-items: start; } }
+        @media (prefers-reduced-motion: reduce) { .play, .chest, .chest-wrap::before, .tap-open { animation: none; } }
+    </style>
+</head>
+<body>
+    <section class="stage" id="stage">
+        <canvas id="cv" aria-label="Crown Rush game"></canvas>
+
+        <div class="hud">
+            <a class="chip" href="/" aria-label="SiegeVille home"><img src="/side_emblem_transparent.png" alt=""></a>
+            <div class="crowns" id="hud-crowns">
+                <div class="crowns-top"><svg width="22" height="18" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 6l5 4 5-8 5 8 5-4-2 12H4z" fill="#ffc83d" stroke="#fff3c4" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="num" id="c-count">0</span><span style="opacity:.6;font-size:.95rem" class="num">/ 30</span></div>
+                <div class="bar"><i id="c-bar"></i></div>
+                <div class="score" id="c-score">0 m</div>
+            </div>
+            <button class="chip iconbtn" type="button" id="mute" aria-label="Sound on/off">🔊</button>
+        </div>
+
+        <!-- Start -->
+        <div class="overlay" id="ov-start" style="justify-content:safe center">
+            <div class="logo"><span>CROWN</span><em>RUSH</em></div>
+            <p class="tagline">Dodge the red walls, grab the crowns.<br><b>30 crowns in one run</b> open the chest: discounts, V-Bucks, Remote keys and more, up to a <b>Princess emote</b>.</p>
+            <button class="play" type="button" id="play">Play</button>
+            <div class="howto"><span>👆 Hold &amp; drag ← →</span><span>🖱 Mouse: click &amp; drag</span></div>
+            <p class="sub" id="start-sub"></p>
+            <div class="showcase hidden" id="showcase">
+                <div class="showcase-title">In the chest</div>
+                <div class="showcase-row" id="showcase-row"></div>
+            </div>
+            <a class="scroll-hint" href="#info">Prizes &amp; rules<span>⌄</span></a>
+        </div>
+
+        <!-- Game over -->
+        <div class="overlay hidden" id="ov-over">
+            <div class="over-title red">CRASHED</div>
+            <div class="stats-row">
+                <div class="stat"><span>Crowns</span><b class="num" id="o-crowns">0</b></div>
+                <div class="stat"><span>Distance</span><b class="num" id="o-dist">0</b></div>
+                <div class="stat"><span>Best</span><b class="num" id="o-best">0</b></div>
+            </div>
+            <p class="sub" id="o-msg"></p>
+            <button class="play" type="button" id="again">Play again</button>
+        </div>
+
+        <!-- Chest -->
+        <div class="overlay hidden" id="ov-chest">
+            <div class="over-title" style="color:var(--gold);text-shadow:0 0 30px rgba(255,200,61,.5)">30 CROWNS!</div>
+            <div class="chest-wrap" id="chest-wrap">
+                <svg class="chest" id="chest" viewBox="0 0 170 150" role="button" aria-label="Open the chest" tabindex="0">
+                    <defs>
+                        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#3b1477"/></linearGradient>
+                        <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c2"/><stop offset=".5" stop-color="#ffc83d"/><stop offset="1" stop-color="#c77a10"/></linearGradient>
+                    </defs>
+                    <rect x="22" y="70" width="126" height="68" rx="10" fill="url(#wood)" stroke="#1d0a3d" stroke-width="3"/>
+                    <rect x="22" y="70" width="126" height="12" fill="url(#metal)"/>
+                    <rect x="40" y="70" width="12" height="68" fill="url(#metal)"/>
+                    <rect x="118" y="70" width="12" height="68" fill="url(#metal)"/>
+                    <g class="lid">
+                        <path d="M22 72 V52 Q22 22 85 22 Q148 22 148 52 V72 Z" fill="url(#wood)" stroke="#1d0a3d" stroke-width="3"/>
+                        <path d="M40 72 V38 Q46 28 52 26 V72 Z" fill="url(#metal)"/>
+                        <path d="M118 26 Q124 28 130 38 V72 H118 Z" fill="url(#metal)"/>
+                        <rect x="20" y="64" width="130" height="10" rx="3" fill="url(#metal)"/>
+                    </g>
+                    <rect x="73" y="60" width="24" height="28" rx="5" fill="url(#metal)" stroke="#7a4a05" stroke-width="2"/>
+                    <circle cx="85" cy="72" r="4" fill="#3b1477"/>
+                </svg>
+            </div>
+            <div class="tap-open" id="tap-open">Tap to open</div>
+            <div class="prize hidden" id="prize"></div>
+            <button class="play hidden" type="button" id="after-prize" style="margin-top:20px">Play again</button>
+        </div>
+    </section>
+
+    <div class="info" id="info">
+        <div class="grid2">
+            <div class="panel">
+                <h2>What's in the chest</h2>
+                <div class="odds" id="odds"></div>
+            </div>
+            <div class="panel">
+                <h2>Your codes</h2>
+                <div class="codes" id="codes"><div class="empty">Log in with Discord to win and keep your codes.</div></div>
+                <h2 style="margin-top:22px">Rules</h2>
+                <ul class="rules">
+                    <li>Free to play, as much as you want. No purchase needed.</li>
+                    <li>Every day you can open up to 3 chests. After each chest, keep the prize or give it up and play again for a better one. The 3rd chest of the day is final.</li>
+                    <li>Once you keep a prize (or open the 3rd chest), you can still play for your best score until the next day.</li>
+                    <li>To win you must be logged in with Discord when the run starts. Your account must be at least 30 days old.</li>
+                    <li>Every prize is a one-use code, valid 30 days, only for the account that won it. Open a ticket on our Discord and paste it.</li>
+                    <li>Discounts apply to purchases made directly from SiegeVille (not resellers) and cannot be combined.</li>
+                    <li>Multiple accounts, bots or cheats void every code.</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="panel hidden" id="admin" style="margin-top:16px">
+            <h2>Staff: check a code</h2>
+            <div class="admin-row">
+                <input type="text" id="a-code" placeholder="SV-XXXX-XXXX" maxlength="20" aria-label="Code">
+                <button class="btn-sm" type="button" id="a-check">Check</button>
+                <button class="btn-sm" type="button" id="a-redeem" style="background:#fff;color:#120a22">Mark as used</button>
+            </div>
+            <div id="a-out"></div>
+            <h2 style="margin-top:22px">Latest big wins</h2>
+            <div class="codes" id="a-recent"></div>
+        </section>
+        <footer><a href="/remote">SiegeVille Remote Control</a> · <a href="/">SiegeVille</a></footer>
+    </div>
+
+    <script src="/rush-core.js"></script>
+    <script>
+    (function () {
+        'use strict';
+        var $ = function (id) { return document.getElementById(id); };
+        var GOAL = 30;
+        var TIER_NAME = { common: 'Common', uncommon: 'Uncommon', rare: 'Rare', epic: 'Epic', legend: 'Legendary', jackpot: 'Jackpot' };
+        var net = { prizes: [], me: null, runId: null };
+        var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+        function date(ms) { return new Date(ms).toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' }); }
+        function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (_) { return null; } }
+        async function api(url, body) {
+            var res = await fetch(url, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) } : { credentials: 'same-origin' });
+            var data = {}; try { data = await res.json(); } catch (_) {}
+            if (!res.ok) { var e = new Error(data.error || ('Error ' + res.status)); e.status = res.status; e.data = data; throw e; }
+            return data;
+        }
+        function canWinNow() { var m = net.me; return Boolean(m && !m.tooNew && m.day && !m.day.done); }
+
+        // ---------------- Sound (tiny synth, no files) ----------------
+        var muted = store('cr_mute') === '1', actx = null;
+        function syncMute() { $('mute').textContent = muted ? '🔇' : '🔊'; }
+        syncMute();
+        $('mute').onclick = function (e) { e.stopPropagation(); muted = !muted; store('cr_mute', muted ? '1' : '0'); syncMute(); };
+        function tone(freq, dur, type, vol, slide) {
+            if (muted) return;
+            try {
+                actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+                var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+                o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
+                if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
+                g.gain.setValueAtTime(vol || .12, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+                o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur);
+            } catch (_) {}
+        }
+        var sfx = {
+            coin: function (n) { tone(880 + Math.min(n, 12) * 40, .12, 'triangle', .1); setTimeout(function () { tone(1320 + Math.min(n, 12) * 40, .1, 'triangle', .08); }, 50); },
+            move: function () { tone(300, .06, 'sine', .05, 420); },
+            crash: function () { tone(160, .5, 'sawtooth', .16, 40); tone(90, .6, 'square', .08, 30); },
+            win: function () { [523, 659, 784, 1047].forEach(function (f, i) { setTimeout(function () { tone(f, .25, 'triangle', .12); }, i * 110); }); },
+            open: function () { [784, 988, 1175, 1568, 1976].forEach(function (f, i) { setTimeout(function () { tone(f, .3, 'triangle', .1); }, i * 70); }); },
+        };
+        function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (_) {} }
+
+        // ---------------- Canvas & world ----------------
+        var cv = $('cv'), ctx = cv.getContext('2d');
+        var W = 0, H = 0, DPR = 1, HOR = 0, BOT = 0, LANE = 0;
+        function resize() {
+            DPR = Math.min(window.devicePixelRatio || 1, 2);
+            W = cv.clientWidth; H = cv.clientHeight;
+            cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+            ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+            HOR = H * .34; BOT = H * .86;
+            LANE = Math.min(W * .3, 170);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        var FAR = 14;               // furthest depth drawn (same as RushCore.FAR)
+        function proj(d) { return 1 / (1 + d * .55); }
+        function sy(d) { var p = proj(d); return HOR + (BOT - HOR) * p; }
+        function sx(x, d) { return W / 2 + x * LANE * proj(d); }
+
+        var stars = [];
+        for (var i = 0; i < 90; i++) stars.push({ x: Math.random(), y: Math.random() * .34, r: Math.random() * 1.4 + .3, t: Math.random() * 6 });
+
+        // ---------------- Game state ----------------
+        // The rules live in /rush-core.js (shared with the server). Here: input, effects, drawing.
+        var C = window.RushCore;
+        var EDGE = C.EDGE, PMAX = C.PMAX;
+        var G = null;
+        function newGame(state, seed) {
+            return {
+                state: state, w: C.newWorld(seed == null ? (Math.random() * 4294967296) >>> 0 : seed, state === 'idle'),
+                vt: 0, acc: 0, target: 0, applied: 0, samples: [], lastPx: 0, vel: 0, tilt: 0,
+                combo: 0, comboT: 0, parts: [], pops: [], shake: 0, flash: 0, grid: 0, goalHit: false,
+            };
+        }
+        G = newGame('idle');
+
+        function burst(x, y, color, n, power) {
+            for (var i = 0; i < n; i++) {
+                var a = Math.random() * Math.PI * 2, s = (Math.random() * .8 + .4) * power;
+                G.parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - power * .3, life: 1, color: color, r: Math.random() * 3 + 1.5 });
+            }
+        }
+
+        function steer(x) {
+            if (G.state !== 'play') return;
+            G.target = Math.max(-PMAX, Math.min(PMAX, x));
+        }
+
+        function onCrown(x) {
+            G.combo = G.comboT > 0 ? G.combo + 1 : 1; G.comboT = 1.1;
+            sfx.coin(G.combo); buzz(8);
+            var cx = sx(x, 0), cy = sy(0) - 34;
+            burst(cx, cy, '#ffc83d', 16, 5);
+            G.pops.push({ x: cx, y: cy - 20, text: G.combo > 2 ? 'x' + G.combo : '+1', life: 1 });
+            hud();
+        }
+
+        // ---------------- Update ----------------
+        function update(dt) {
+            G.vt += dt;
+            stars.forEach(function (s) { s.t += dt; });
+            var running = G.state === 'play' || G.state === 'idle';
+            if (G.state === 'play' && (keys.l || keys.r)) steer(G.target + ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * dt * 3.2);
+            if (running) {
+                // Fixed 120 Hz steps, exactly like the server replay.
+                G.acc += dt;
+                var n = 0;
+                while (G.acc >= C.TICK && n < 12) {
+                    G.acc -= C.TICK; n++;
+                    if (G.state === 'play' && G.w.tick % C.INPUT_EVERY === 0) {
+                        G.applied = Math.round(G.target * 100);
+                        G.samples.push(G.applied);
+                    }
+                    var ev = C.step(G.w, G.state === 'play' ? G.applied / 100 : 0);
+                    for (var c = 0; c < ev.crown.length; c++) onCrown(ev.crown[c]);
+                    if (ev.win) { G.goalHit = true; win(); break; }
+                    if (ev.crash) { crash(); break; }
+                }
+                if (n >= 12) G.acc = 0;
+                G.grid = (G.grid + G.w.speed * dt) % 1.6;
+                G.w.objs.forEach(function (o) { if (o.spin != null) o.spin += dt * 4; });
+            } else {
+                G.grid = (G.grid + dt * .6) % 1.6;
+            }
+            if (G.comboT > 0) G.comboT -= dt;
+            // Lean into the turn
+            G.vel = (G.w.px - G.lastPx) / Math.max(dt, .001); G.lastPx = G.w.px;
+            G.tilt += (Math.max(-1, Math.min(1, G.vel / 4)) - G.tilt) * Math.min(1, dt * 10);
+            G.shake *= Math.pow(.003, dt);
+            G.flash = Math.max(0, G.flash - dt * 2.5);
+            G.parts.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy += .25; p.life -= dt * 1.6; });
+            G.parts = G.parts.filter(function (p) { return p.life > 0; });
+            G.pops.forEach(function (p) { p.y -= 40 * dt; p.life -= dt * 1.3; });
+            G.pops = G.pops.filter(function (p) { return p.life > 0; });
+        }
+
+        // ---------------- Draw ----------------
+        function draw() {
+            ctx.save();
+            if (G.shake > .5 && !still) ctx.translate((Math.random() - .5) * G.shake, (Math.random() - .5) * G.shake);
+            // Sky
+            var sky = ctx.createLinearGradient(0, 0, 0, HOR);
+            sky.addColorStop(0, '#07030f'); sky.addColorStop(1, '#2a0d3d');
+            ctx.fillStyle = sky; ctx.fillRect(-20, -20, W + 40, HOR + 20);
+            stars.forEach(function (s) {
+                ctx.globalAlpha = .35 + .35 * Math.sin(s.t * 1.5);
+                ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, 7); ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+            // Sun with stripes
+            var sunR = Math.min(W, H) * .22, sunY = HOR - sunR * .15;
+            var sun = ctx.createLinearGradient(0, sunY - sunR, 0, sunY + sunR);
+            sun.addColorStop(0, '#ffe08a'); sun.addColorStop(.5, '#ff7a3d'); sun.addColorStop(1, '#ff2a5f');
+            ctx.save(); ctx.beginPath(); ctx.arc(W / 2, sunY, sunR, Math.PI, 0); ctx.closePath(); ctx.clip();
+            ctx.shadowColor = '#ff6a3d'; ctx.shadowBlur = 40; ctx.fillStyle = sun; ctx.fillRect(W / 2 - sunR, sunY - sunR, sunR * 2, sunR * 2);
+            ctx.shadowBlur = 0; ctx.fillStyle = '#2a0d3d';
+            for (var k = 0; k < 6; k++) { var yy = sunY - sunR * .5 + k * sunR * .1 + k * k * 1.2; ctx.fillRect(W / 2 - sunR, yy, sunR * 2, 2 + k * 1.3); }
+            ctx.restore();
+            // Distant castle skyline (our own SiegeVille towers)
+            ctx.fillStyle = '#12061f';
+            var base = HOR, tw = W / 9;
+            for (var c = 0; c < 9; c++) {
+                var h = (c % 3 === 1 ? 46 : 26) + (c * 37 % 18);
+                var x0 = c * tw;
+                ctx.fillRect(x0 + tw * .2, base - h, tw * .6, h);
+                for (var m = 0; m < 3; m++) ctx.fillRect(x0 + tw * .2 + m * tw * .24, base - h - 7, tw * .12, 7);
+            }
+            // Ground
+            var gr = ctx.createLinearGradient(0, HOR, 0, H);
+            gr.addColorStop(0, '#1a0830'); gr.addColorStop(1, '#07030f');
+            ctx.fillStyle = gr; ctx.fillRect(-20, HOR, W + 40, H - HOR + 20);
+            // Road
+            var roadL0 = sx(-1.55, FAR), roadR0 = sx(1.55, FAR), roadL1 = sx(-1.55, -0.9), roadR1 = sx(1.55, -0.9);
+            ctx.fillStyle = 'rgba(42,232,255,.05)';
+            ctx.beginPath(); ctx.moveTo(roadL0, sy(FAR)); ctx.lineTo(roadR0, sy(FAR)); ctx.lineTo(roadR1, sy(-0.9)); ctx.lineTo(roadL1, sy(-0.9)); ctx.closePath(); ctx.fill();
+            // Moving grid lines
+            ctx.strokeStyle = 'rgba(176,92,255,.55)'; ctx.lineWidth = 1.5;
+            for (var gd = 1.6 - G.grid; gd < FAR; gd += 1.6) {
+                ctx.globalAlpha = Math.min(1, proj(gd) * 1.6);
+                ctx.beginPath(); ctx.moveTo(sx(-1.55, gd), sy(gd)); ctx.lineTo(sx(1.55, gd), sy(gd)); ctx.stroke();
+            }
+            ctx.globalAlpha = 1;
+            // Lane separators and edges (neon)
+            [[-1.55, '#ff2a5f'], [-.5, 'rgba(255,255,255,.18)'], [.5, 'rgba(255,255,255,.18)'], [1.55, '#2ae8ff']].forEach(function (e) {
+                ctx.strokeStyle = e[1]; ctx.lineWidth = Math.abs(e[0]) > 1 ? 3 : 1.5;
+                if (Math.abs(e[0]) > 1) { ctx.shadowColor = e[1]; ctx.shadowBlur = 14; }
+                ctx.beginPath(); ctx.moveTo(sx(e[0], FAR), sy(FAR)); ctx.lineTo(sx(e[0], -0.9), sy(-0.9)); ctx.stroke();
+                ctx.shadowBlur = 0;
+            });
+            // Horizon glow
+            var hg = ctx.createLinearGradient(0, HOR - 30, 0, HOR + 40);
+            hg.addColorStop(0, 'rgba(255,42,95,0)'); hg.addColorStop(.45, 'rgba(255,42,95,.35)'); hg.addColorStop(1, 'rgba(255,42,95,0)');
+            ctx.fillStyle = hg; ctx.fillRect(0, HOR - 30, W, 70);
+
+            // Objects, far first
+            var objs = G.w.objs.slice().sort(function (a, b) { return b.d - a.d; });
+            objs.forEach(function (o) { if (o.d > FAR || o.d < -1) return; if (o.type === 'wall') drawWall(o); else drawCrown(o); });
+
+            drawPlayer();
+
+            // Particles & popups
+            G.parts.forEach(function (p) {
+                ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r * p.life + .5, 0, 7); ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+            ctx.textAlign = 'center'; ctx.font = '800 22px "Bricolage Grotesque", system-ui';
+            G.pops.forEach(function (p) {
+                ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = '#ffe9a6'; ctx.shadowColor = '#ffc83d'; ctx.shadowBlur = 12;
+                ctx.fillText(p.text, p.x, p.y);
+            });
+            ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+
+            // Speed lines at high speed
+            if (G.state === 'play' && G.w.speed > 11 && !still) {
+                ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1;
+                for (var s = 0; s < 6; s++) {
+                    var ang = Math.random() * Math.PI * 2, r0 = Math.max(W, H) * .35, r1 = r0 + 60 + Math.random() * 80;
+                    ctx.beginPath(); ctx.moveTo(W / 2 + Math.cos(ang) * r0, HOR + Math.sin(ang) * r0); ctx.lineTo(W / 2 + Math.cos(ang) * r1, HOR + Math.sin(ang) * r1); ctx.stroke();
+                }
+            }
+            ctx.restore();
+            if (G.flash > 0) { ctx.fillStyle = 'rgba(255,42,95,' + (G.flash * .45) + ')'; ctx.fillRect(0, 0, W, H); }
+        }
+
+        function drawWall(o) {
+            var d0 = Math.max(o.d, -.9), d1 = o.d + .5, hgt = o.pillar ? 1.1 : .9;
+            if (d1 <= d0) return;
+            var x = (o.x0 + o.x1) / 2;
+            var p0 = proj(d0), p1 = proj(d1);
+            var fl = sx(o.x0, d0), fr = sx(o.x1, d0), fb = sy(d0), ft = fb - hgt * LANE * p0;
+            var bl = sx(o.x0, d1), br = sx(o.x1, d1), bb = sy(d1), bt = bb - hgt * LANE * p1;
+            var a = Math.min(1, (FAR - o.d) / 3);
+            ctx.globalAlpha = a;
+            // top
+            ctx.fillStyle = '#ff7a9a';
+            ctx.beginPath(); ctx.moveTo(fl, ft); ctx.lineTo(fr, ft); ctx.lineTo(br, bt); ctx.lineTo(bl, bt); ctx.closePath(); ctx.fill();
+            // sides
+            ctx.fillStyle = '#8a0f33';
+            // inner side faces, the ones facing the hole (seen from the center of the road)
+            if (o.x1 < EDGE - .01 && o.x1 < 0 + (o.pillar ? 1 : 0) * 9) { ctx.beginPath(); ctx.moveTo(fr, ft); ctx.lineTo(br, bt); ctx.lineTo(br, bb); ctx.lineTo(fr, fb); ctx.closePath(); ctx.fill(); }
+            if (o.x0 > -EDGE + .01 && o.x0 > 0 - (o.pillar ? 1 : 0) * 9) { ctx.beginPath(); ctx.moveTo(fl, ft); ctx.lineTo(bl, bt); ctx.lineTo(bl, bb); ctx.lineTo(fl, fb); ctx.closePath(); ctx.fill(); }
+            // front
+            var fg = ctx.createLinearGradient(0, ft, 0, fb);
+            fg.addColorStop(0, '#ff2a5f'); fg.addColorStop(1, '#b0123f');
+            ctx.fillStyle = fg; ctx.shadowColor = '#ff2a5f'; ctx.shadowBlur = 22 * p0;
+            ctx.fillRect(fl, ft, fr - fl, fb - ft);
+            ctx.shadowBlur = 0;
+            // danger stripes
+            ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = Math.max(1, 3 * p0);
+            ctx.strokeRect(fl + 3 * p0, ft + 3 * p0, fr - fl - 6 * p0, fb - ft - 6 * p0);
+            ctx.globalAlpha = 1;
+        }
+
+        function crownPath(cx, cy, s) {
+            ctx.beginPath();
+            ctx.moveTo(cx - s, cy + s * .55);
+            ctx.lineTo(cx - s * 1.05, cy - s * .45);
+            ctx.lineTo(cx - s * .5, cy);
+            ctx.lineTo(cx, cy - s * .8);
+            ctx.lineTo(cx + s * .5, cy);
+            ctx.lineTo(cx + s * 1.05, cy - s * .45);
+            ctx.lineTo(cx + s, cy + s * .55);
+            ctx.closePath();
+        }
+        function drawCrown(o) {
+            var p = proj(o.d), s = 26 * p * (LANE / 140);
+            var cx = sx(o.x, o.d), cy = sy(o.d) - 40 * p * (LANE / 140) + Math.sin(o.spin * 1.3) * 4 * p;
+            var squash = Math.abs(Math.cos(o.spin * .5)) * .55 + .45;
+            ctx.save(); ctx.translate(cx, cy); ctx.scale(squash, 1);
+            ctx.globalAlpha = Math.min(1, (FAR - o.d) / 3);
+            ctx.shadowColor = '#ffc83d'; ctx.shadowBlur = 24 * p;
+            var g = ctx.createLinearGradient(0, -s, 0, s);
+            g.addColorStop(0, '#fff2c2'); g.addColorStop(.5, '#ffc83d'); g.addColorStop(1, '#e08a10');
+            ctx.fillStyle = g; crownPath(0, 0, s); ctx.fill();
+            ctx.shadowBlur = 0; ctx.strokeStyle = '#fff6d6'; ctx.lineWidth = Math.max(1, 2 * p); ctx.stroke();
+            ctx.fillStyle = '#ff2a5f'; ctx.beginPath(); ctx.arc(0, s * .18, s * .16, 0, 7); ctx.fill();
+            ctx.restore(); ctx.globalAlpha = 1;
+            // floor shadow
+            ctx.fillStyle = 'rgba(255,200,61,.18)';
+            ctx.beginPath(); ctx.ellipse(cx, sy(o.d), s * .9, s * .25, 0, 0, 7); ctx.fill();
+        }
+
+        function drawPlayer() {
+            if (G.state === 'over' && G.vt % .2 < .1) return;
+            var x = sx(G.w.px, 0), y = sy(0) - 18, s = Math.min(LANE / 140, 1.25);
+            // trail
+            for (var i = 1; i <= 6; i++) {
+                ctx.globalAlpha = .12 * (7 - i) / 6;
+                ctx.fillStyle = '#2ae8ff';
+                ctx.beginPath(); ctx.ellipse(x, y + i * 7 * s, (20 - i) * s, (6 - i * .6) * s, 0, 0, 7); ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+            ctx.save(); ctx.translate(x, y + Math.sin(G.vt * 8) * 2); ctx.rotate(G.tilt * .35);
+            // glow
+            var glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 60 * s);
+            glow.addColorStop(0, 'rgba(42,232,255,.45)'); glow.addColorStop(1, 'rgba(42,232,255,0)');
+            ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, 0, 60 * s, 0, 7); ctx.fill();
+            // hover board
+            ctx.fillStyle = '#0c1b2e'; ctx.strokeStyle = '#2ae8ff'; ctx.lineWidth = 2.5 * s; ctx.shadowColor = '#2ae8ff'; ctx.shadowBlur = 16;
+            ctx.beginPath(); ctx.moveTo(-34 * s, 8 * s); ctx.lineTo(34 * s, 8 * s); ctx.lineTo(24 * s, 18 * s); ctx.lineTo(-24 * s, 18 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.shadowBlur = 0;
+            // rider: a little knight with our emblem colors
+            ctx.fillStyle = '#e9e3ff';
+            ctx.beginPath(); ctx.moveTo(-12 * s, 8 * s); ctx.lineTo(-8 * s, -18 * s); ctx.lineTo(8 * s, -18 * s); ctx.lineTo(12 * s, 8 * s); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#ff2a5f'; ctx.fillRect(-8 * s, -6 * s, 16 * s, 5 * s);
+            ctx.fillStyle = '#cfd6e6'; ctx.beginPath(); ctx.arc(0, -26 * s, 11 * s, 0, 7); ctx.fill();
+            ctx.fillStyle = '#0c1b2e'; ctx.fillRect(-8 * s, -28 * s, 16 * s, 4 * s);
+            ctx.fillStyle = '#2ae8ff'; ctx.fillRect(-6 * s, -27.5 * s, 12 * s, 2 * s);
+            ctx.fillStyle = '#ffc83d'; crownPath(0, -39 * s, 8 * s); ctx.fill();
+            ctx.restore();
+        }
+
+        // ---------------- HUD & flow ----------------
+        function hud() {
+            $('c-count').textContent = G.w.crowns;
+            $('c-bar').style.width = Math.min(100, G.w.crowns / GOAL * 100) + '%';
+            $('c-score').textContent = Math.floor(G.w.dist) + ' m';
+        }
+        function show(id) { ['ov-start', 'ov-over', 'ov-chest'].forEach(function (o) { $(o).classList.toggle('hidden', o !== id); }); }
+
+        // A run that can win a prize is generated from a seed the server picks; the server
+        // replays the recorded input on the same seed before giving anything.
+        function prefetch() {
+            if (!canWinNow() || net.ticket || net.fetching) return Promise.resolve();
+            net.fetching = true;
+            return api('/api/game/start', {}).then(function (r) { net.ticket = r; })
+                .catch(function () {}).then(function () { net.fetching = false; });
+        }
+        var starting = false;
+        async function start() {
+            if (starting) return;
+            starting = true;
+            if (actx && actx.state === 'suspended') actx.resume();
+            if (canWinNow() && !net.ticket) await prefetch();
+            var t = canWinNow() ? net.ticket : null;
+            net.ticket = null;
+            net.runId = t ? t.runId : null;
+            G = newGame('play', t ? t.seed : null);
+            hud(); show(null);
+            starting = false;
+        }
+        function crash() {
+            G.state = 'over'; G.shake = 22; G.flash = 1; G.vt = 0;
+            sfx.crash(); buzz([40, 30, 80]);
+            burst(sx(G.w.px, 0), sy(0) - 20, '#ff2a5f', 40, 7);
+            burst(sx(G.w.px, 0), sy(0) - 20, '#2ae8ff', 20, 5);
+            var best = Math.max(Number(store('cr_best') || 0), Math.floor(G.w.dist));
+            store('cr_best', best);
+            var bestC = Math.max(Number(store('cr_bestc') || 0), G.w.crowns);
+            store('cr_bestc', bestC);
+            $('o-crowns').textContent = G.w.crowns; $('o-dist').textContent = Math.floor(G.w.dist); $('o-best').textContent = best;
+            var left = GOAL - G.w.crowns;
+            $('o-msg').textContent = left <= 5 ? 'So close! Only ' + left + ' crowns from the chest.' : 'Best: ' + bestC + ' crowns. ' + GOAL + ' open the chest.';
+            net.runId = null;
+            setTimeout(function () { show('ov-over'); $('again').focus(); prefetch(); }, 1100);
+        }
+        function win() {
+            G.state = 'won'; sfx.win(); buzz([30, 40, 30, 40, 120]);
+            for (var k = 0; k < 4; k++) burst(W / 2 + (Math.random() - .5) * W * .6, H * .45, k % 2 ? '#ffc83d' : '#fff2c2', 30, 8);
+            store('cr_bestc', Math.max(Number(store('cr_bestc') || 0), G.w.crowns));
+            $('chest').classList.remove('open'); $('chest-wrap').style.removeProperty('--c');
+            $('prize').classList.add('hidden'); $('after-prize').classList.add('hidden'); $('after-prize').textContent = 'Play again'; $('tap-open').classList.remove('hidden');
+            setTimeout(function () { show('ov-chest'); $('chest').focus(); }, 500);
+        }
+        var opening = false;
+        async function openChest() {
+            if (opening || $('chest').classList.contains('open')) return;
+            opening = true;
+            $('tap-open').classList.add('hidden');
+            sfx.open(); buzz(60);
+            var out = null, msg = null;
+            if (!net.me) msg = { title: 'Nice run!', text: 'Log in with Discord before your next run to win a real prize from this chest.', login: true };
+            else if (net.me.tooNew) msg = { title: 'Nice run!', text: 'Your Discord account must be at least 30 days old to win prizes.' };
+            else if (!canWinNow()) msg = { title: 'No chests left today', text: 'You used today\'s 3 chests. Come back in ' + timeLeft(net.me.day.nextAt) + ' for 3 new ones.' };
+            else if (!net.runId) msg = { title: 'Nice run!', text: 'This run was not linked to your account. Start a new run to win the prize.' };
+            else {
+                try { out = await api('/api/spin', { runId: net.runId, inputs: C.encodeInputs(G.samples) }); }
+                catch (e) { msg = { title: 'Oops', text: e.message }; if (e.data && e.data.day) net.me.day = e.data.day; }
+            }
+            net.runId = null;
+            $('chest').classList.add('open');
+            if (out) {
+                net.me.day = out.day;
+                if (out.code) { net.me.codes.unshift(out.code); renderCodes(); }
+                showPrize(out.prize, out.code, out.final);
+                var t = out.prize.tier;
+                if (t === 'jackpot' || t === 'legend') for (var k = 0; k < 6; k++) setTimeout(function () { burst(W / 2, H * .4, '#ffc83d', 40, 9); }, k * 180);
+            } else {
+                var box = $('prize');
+                box.className = 'prize t-common';
+                box.innerHTML = '<h3 style="font-size:1.8rem">' + esc(msg.title) + '</h3><p>' + esc(msg.text) + '</p>' +
+                    (msg.login ? '<a class="discord" href="/api/auth/discord?dest=rush">Log in with Discord</a>' : '');
+                box.classList.remove('hidden');
+                $('after-prize').textContent = 'Play again'; $('after-prize').classList.remove('hidden');
+            }
+            startSub();
+            opening = false;
+            prefetch();
+        }
+
+        // Nice in-game popup instead of the browser's confirm()/alert(). Resolves true on OK.
+        function ask(o) {
+            return new Promise(function (resolve) {
+                var wrap = document.createElement('div');
+                wrap.className = 'ask'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true');
+                wrap.innerHTML = '<div class="ask-card">' + (o.icon ? '<div class="ask-icon">' + o.icon + '</div>' : '') +
+                    '<h4>' + esc(o.title) + '</h4>' + (o.html ? '<p>' + o.html + '</p>' : '') +
+                    '<div class="ask-btns"><button type="button" class="ask-ok' + (o.danger ? ' danger' : '') + '">' + esc(o.ok || 'OK') + '</button>' +
+                    (o.cancel === false ? '' : '<button type="button" class="ask-no">' + esc(o.cancel || 'Cancel') + '</button>') + '</div></div>';
+                function done(v) { document.removeEventListener('keydown', onKey); wrap.remove(); resolve(v); }
+                function onKey(e) { if (e.key === 'Escape') done(false); }
+                wrap.querySelector('.ask-ok').onclick = function () { done(true); };
+                var no = wrap.querySelector('.ask-no'); if (no) no.onclick = function () { done(false); };
+                wrap.addEventListener('click', function (e) { if (e.target === wrap) done(false); });
+                document.addEventListener('keydown', onKey);
+                document.body.appendChild(wrap);
+                wrap.querySelector(o.cancel === false ? '.ask-ok' : '.ask-no').focus();
+            });
+        }
+        function prizeInfo(id) { return net.prizes.find(function (p) { return p.id === id; }) || {}; }
+        function howToClaim(p) {
+            var kind = p.kind || prizeInfo(p.id).kind;
+            if (kind === 'discount') return 'Paste this code in a Discord ticket when you buy. Valid 30 days.';
+            if (kind === 'key') return 'Open a ticket on our Discord with this code and we send you the key.';
+            return 'Open a ticket on our Discord with this code and we deliver your prize.';
+        }
+
+        // After a chest: keep the prize, or give it up and play for a better one (3 chests a day).
+        function showPrize(p, code, final) {
+            var box = $('prize'), day = net.me.day, icon = p.icon || prizeInfo(p.id).icon || '🎁';
+            box.className = 'prize t-' + p.tier;
+            $('chest-wrap').style.setProperty('--c', getComputedStyle(document.documentElement).getPropertyValue('--' + p.tier));
+            var head = '<div class="tier">' + esc(TIER_NAME[p.tier]) + ' · chest ' + day.used + ' of ' + day.max + '</div>' +
+                '<div style="font-size:46px;line-height:1;margin-top:8px;filter:drop-shadow(0 0 16px var(--c))">' + icon + '</div><h3>' + esc(p.label) + '</h3>';
+            if (code) {
+                box.innerHTML = head +
+                    '<p>' + (final && !day.pending ? (day.used >= day.max ? 'That was your last chest today, the prize is yours. ' : 'The prize is yours. ') : '') +
+                    esc(howToClaim(p)) + '</p>' +
+                    '<div class="code-box"><code>' + esc(code.code) + '</code><button class="btn-sm" type="button" data-copy="' + esc(code.code) + '">Copy</button></div>' +
+                    '<a class="discord" href="https://discord.gg/g4sawHVRAH" target="_blank" rel="noopener">Redeem on Discord</a>';
+                $('after-prize').textContent = 'Play for fun';
+                $('after-prize').classList.remove('hidden');
+            } else {
+                box.innerHTML = head +
+                    '<p>Keep it, or give it up and play again for a better one. ' +
+                    '<b style="color:#fff">' + day.left + (day.left === 1 ? ' chest' : ' chests') + ' left today</b>' + (day.left === 1 ? ', and the last one is final.' : '.') + '</p>' +
+                    '<div style="display:grid;gap:10px;margin:18px auto 0;width:min(320px,100%)">' +
+                    '<button class="play" type="button" id="keep-btn" style="margin:0;min-width:0;width:100%;animation:none">Keep ' + esc(p.short || p.label) + '</button>' +
+                    '<button class="btn-sm" type="button" id="reroll-btn" style="min-height:50px;font-size:1rem">Play again for a better prize</button></div>';
+                $('after-prize').classList.add('hidden');
+                $('keep-btn').onclick = keepPrize;
+                $('reroll-btn').onclick = async function () {
+                    var go = await ask({
+                        icon: '🎲', title: 'Try for a better prize?',
+                        html: 'You give up <b>' + esc(p.label) + '</b> and play again.<br>' + day.left + (day.left === 1 ? ' chest' : ' chests') + ' left today' + (day.left === 1 ? ': the next one is final.' : '.'),
+                        ok: 'Play again', cancel: 'Back',
+                    });
+                    if (go) start();
+                };
+            }
+            box.classList.remove('hidden');
+        }
+        async function keepPrize() {
+            var btn = $('keep-btn'); if (btn) btn.disabled = true;
+            try {
+                var r = await api('/api/spin/keep', {});
+                net.me.day = r.day; net.me.codes.unshift(r.code); renderCodes(); startSub();
+                show('ov-chest'); $('chest').classList.add('open'); $('tap-open').classList.add('hidden');
+                showPrize({ id: r.code.prize, label: r.code.label, tier: r.code.tier, icon: r.code.icon, kind: r.code.kind }, r.code, true);
+                sfx.win(); buzz(40);
+            } catch (e) { await ask({ icon: '⚠️', title: 'Something went wrong', html: esc(e.message), ok: 'OK', cancel: false }); if (btn) btn.disabled = false; }
+        }
+
+        // The 10 prizes on the start screen (names and rarity only, never the odds).
+        function renderShowcase() {
+            if (!net.prizes.length) return;
+            $('showcase-row').innerHTML = net.prizes.map(function (p) {
+                return '<div class="pz t-' + esc(p.tier) + (p.gone ? ' gone' : '') + '" title="' + esc(p.label) + (p.gone ? ' (already won)' : '') + '">' +
+                    '<i>' + p.icon + '</i><b>' + esc(p.short) + '</b><small>' + esc(TIER_NAME[p.tier]) + '</small></div>';
+            }).join('');
+            $('showcase').classList.remove('hidden');
+        }        function timeLeft(ts) {
+            var l = Math.max(0, ts - Date.now()), h = Math.floor(l / 3600000), m = Math.floor(l % 3600000 / 60000);
+            return h + 'h ' + m + 'm';
+        }
+
+        // ---------------- Input ----------------
+        // Drag anywhere: the rider follows your finger (or the mouse while held) left and right.
+        // Relative drag, so the finger never covers the rider. Tapping does nothing.
+        var drag = null, keys = { l: false, r: false };
+        function dragUnit() { return Math.max(70, Math.min(W, 700) * .3); } // pixels per road unit
+        $('stage').addEventListener('pointerdown', function (e) {
+            if (G.state !== 'play' || e.target.closest('button, a')) return;
+            drag = { id: e.pointerId, x: e.clientX, from: G.target };
+            try { $('stage').setPointerCapture(e.pointerId); } catch (_) {}
+        });
+        $('stage').addEventListener('pointermove', function (e) {
+            if (!drag || e.pointerId !== drag.id || G.state !== 'play') return;
+            steer(drag.from + (e.clientX - drag.x) / dragUnit());
+            // Hit the edge of the road: re-anchor, so dragging back responds at once.
+            if (Math.abs(G.target) >= PMAX) { drag.x = e.clientX; drag.from = G.target; }
+        });
+        function endDrag(e) { if (drag && e.pointerId === drag.id) drag = null; }
+        $('stage').addEventListener('pointerup', endDrag);
+        $('stage').addEventListener('pointercancel', endDrag);
+        document.addEventListener('keyup', function (e) {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.l = false;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.r = false;
+        });
+        document.addEventListener('keydown', function (e) {
+            if (G.state === 'play') {
+                if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { keys.l = true; e.preventDefault(); }
+                if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { keys.r = true; e.preventDefault(); }
+            } else if ((e.key === ' ' || e.key === 'Enter') && !$('ov-chest').classList.contains('hidden') && !$('chest').classList.contains('open')) {
+                e.preventDefault(); openChest();
+            }
+        });
+        $('play').onclick = start;
+        $('again').onclick = start;
+        $('after-prize').onclick = start;
+        $('chest').addEventListener('click', openChest);
+        document.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-copy]'); if (!b) return;
+            navigator.clipboard.writeText(b.dataset.copy).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); });
+        });
+        // Pause when the tab is hidden: no unfair crashes.
+        document.addEventListener('visibilitychange', function () { last = performance.now(); });
+
+        // ---------------- Loop ----------------
+        var last = performance.now(), lastMeters = '';
+        // Local testing only: lets the dev harness jump to the chest.
+        if (location.hostname === 'localhost') window.__rush = { win: function () { G.w.crowns = GOAL; G.goalHit = true; hud(); win(); }, state: function () { return G; } };
+        function loop(now) {
+            var dt = Math.min(.05, (now - last) / 1000); last = now;
+            update(dt); draw();
+            if (G.state === 'play') { var m = Math.floor(G.w.dist) + ' m'; if (m !== lastMeters) { lastMeters = m; $('c-score').textContent = m; } }
+            requestAnimationFrame(loop);
+        }
+        for (var warm = 0; warm < 120 * 5; warm++) C.step(G.w, 0); // idle road already full of walls
+        requestAnimationFrame(loop);
+
+        // ---------------- Account, prizes, codes ----------------
+        function renderOdds() {
+            $('odds').innerHTML = net.prizes.map(function (p) {
+                return '<div class="odd t-' + p.tier + '"' + (p.gone ? ' style="opacity:.45"' : '') + '><i></i><b>' + p.icon + ' ' + esc(p.label) + (p.once ? (p.gone ? ' · already won' : ' · only one winner ever') : '') + '</b><span>' + esc(TIER_NAME[p.tier]) + '</span></div>';
+            }).join('');
+        }
+        function renderCodes() {
+            var codes = net.me ? net.me.codes : [];
+            $('codes').innerHTML = codes.length ? codes.map(function (c) {
+                var st = c.usedAt ? 'Used' : c.expired ? 'Expired' : 'Valid until ' + date(c.expiresAt);
+                return '<div class="mycode t-' + esc(c.tier) + '"><div><b>' + esc(c.label) + '</b><small><code>' + esc(c.code) + '</code> · ' + st + '</small></div>' +
+                    (!c.usedAt && !c.expired ? '<button class="btn-sm" type="button" data-copy="' + esc(c.code) + '">Copy</button>' : '<span class="pill">' + (c.usedAt ? 'Used' : 'Expired') + '</span>') + '</div>';
+            }).join('') : '<div class="empty">' + (net.me ? 'No codes yet: reach 30 crowns!' : 'Log in with Discord to win and keep your codes.') + '</div>';
+        }
+        function startSub() {
+            var el = $('start-sub'), m = net.me;
+            if (!m) { el.innerHTML = 'Playing is free. To win prizes: <a href="/api/auth/discord?dest=rush">log in with Discord</a>.'; return; }
+            var name = esc(m.user.globalName || m.user.username);
+            if (m.tooNew) el.innerHTML = 'Hi ' + name + '. Your Discord account must be 30 days old to win prizes.';
+            else if (m.day.pending) {
+                el.innerHTML = 'Hi ' + name + ', your <b style="color:var(--gold)">' + esc(m.day.pending.label) + '</b> is waiting. ' +
+                    '<button class="btn-sm" type="button" id="keep-waiting" style="margin-left:4px">Keep it</button><br>' +
+                    'or play again: ' + m.day.left + (m.day.left === 1 ? ' chest' : ' chests') + ' left today.';
+                $('keep-waiting').onclick = function () { keepPrize(); };
+            }
+            else if (canWinNow()) el.innerHTML = 'Hi ' + name + ', <b style="color:var(--gold)">' + m.day.left + ' of ' + m.day.max + ' chests</b> left today.';
+            else el.innerHTML = 'Hi ' + name + ', today\'s chests are done. New ones in ' + timeLeft(m.day.nextAt) + '.';
+        }
+        function codeLine(c) {
+            var st = c.usedAt ? '<b style="color:#f87171">USED</b> on ' + date(c.usedAt) + (c.usedBy ? ' by ' + esc(c.usedBy) : '') : c.expired ? '<b style="color:#f87171">EXPIRED</b>' : '<b style="color:#34d399">VALID</b> until ' + date(c.expiresAt);
+            return '<div class="lookup"><b>' + esc(c.label) + '</b> · <code>' + esc(c.code) + '</code><br>Won by <b>' + esc(c.username) + '</b> (Discord ID ' + esc(c.userId) + ') on ' + date(c.at) + '<br>' + st + '<br><span style="color:var(--ink-3)">Check that the ticket is opened by this same Discord account.</span></div>';
+        }
+        $('a-check').onclick = async function () {
+            try { var r = await api('/api/spin/admin/code?code=' + encodeURIComponent($('a-code').value.trim())); $('a-out').innerHTML = codeLine(r.code); }
+            catch (e) { $('a-out').innerHTML = '<div class="lookup">' + esc(e.message) + '</div>'; }
+        };
+        $('a-redeem').onclick = async function () {
+            var code = $('a-code').value.trim(); if (!code) return;
+            if (!(await ask({ icon: '✅', title: 'Mark ' + code + ' as used?', html: 'Do it only after giving the discount or the prize.', ok: 'Mark as used' }))) return;
+            try { await api('/api/spin/admin/redeem', { code: code }); $('a-check').click(); loadRecent(); }
+            catch (e) { $('a-out').innerHTML = '<div class="lookup">' + esc(e.message) + '</div>'; }
+        };
+        async function loadRecent() {
+            try {
+                var r = await api('/api/spin/admin/recent');
+                $('a-recent').innerHTML = r.wins.length ? r.wins.map(function (c) {
+                    return '<div class="mycode t-' + esc(c.tier) + '"><div><b>' + esc(c.label) + '</b> · ' + esc(c.username) + '<small><code>' + esc(c.code) + '</code> · ' + date(c.at) + (c.usedAt ? ' · used' : c.expired ? ' · expired' : '') + '</small></div></div>';
+                }).join('') : '<div class="empty">No big wins yet.</div>';
+            } catch (_) {}
+        }
+        (async function () {
+            try { net.prizes = (await api('/api/spin/prizes')).prizes; renderOdds(); renderShowcase(); } catch (_) {}
+            try { net.me = await api('/api/spin/me'); } catch (_) { net.me = null; }
+            renderCodes(); startSub(); prefetch();
+            if (net.me && net.me.isAdmin) { $('admin').classList.remove('hidden'); loadRecent(); }
+        })();
+    })();
+    </script>
+</body>
+</html>

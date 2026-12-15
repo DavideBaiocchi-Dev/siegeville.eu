@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>(function(){try{var m=location.pathname.match(/^\/(it|ru|zh)(\/|$)/);var l=m?m[1]:localStorage.getItem('sv_lang');if(l==='it'||l==='ru'||l==='zh'){document.documentElement.className+=' sv-i18n-loading';}}catch(e){}})();</script>
+    <style>html.sv-i18n-loading body{opacity:0;animation:svI18nShow 0s 2.6s forwards}@keyframes svI18nShow{to{opacity:1}}</style>
+    <title>Live opponent scout for Clash Royale | SiegeVille</title>
+    <meta name="description" content="See your Clash Royale opponent's deck during the loading screen: type their name and clan, get their deck, weak spots and a game plan.">
+    <link rel="canonical" href="https://siegeville.eu/live">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SiegeVille">
+    <meta property="og:url" content="https://siegeville.eu/live">
+    <meta property="og:title" content="Live opponent scout | SiegeVille">
+    <meta property="og:description" content="Type your opponent's name and clan, get their deck and a game plan.">
+    <meta property="og:image" content="https://siegeville.eu/icon-512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://siegeville.eu/live">
+    <meta name="twitter:title" content="Live opponent scout | SiegeVille">
+    <meta name="twitter:description" content="Type your opponent's name and clan, get their deck and a game plan.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+    <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face { font-family: 'Bricolage Grotesque'; font-display: swap; font-weight: 200 800; src: url('/fonts/bricolage-grotesque.woff2') format('woff2'); }
+        @font-face { font-family: 'Manrope'; font-display: swap; font-weight: 200 800; src: url('/fonts/manrope.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+        @font-face { font-family: 'Manrope'; font-display: swap; font-weight: 200 800; src: url('/fonts/manrope-cyrillic.woff2') format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+        @font-face { font-family: 'JetBrains Mono'; font-display: swap; font-weight: 100 800; src: url('/fonts/jetbrains-mono.woff2') format('woff2'); }
+        :root {
+            --night: #050505; --surface: #0f0f0f; --surface-2: #161616; --line: #2a2a2a; --line-soft: rgba(255,255,255,.09);
+            --ink: #fff; --ink-2: #cfcfcf; --ink-3: #9a9a9a;
+            --display: 'Bricolage Grotesque', system-ui, sans-serif; --main: 'Manrope', system-ui, sans-serif; --mono: 'JetBrains Mono', monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { background: var(--night); }
+        body {
+            min-height: 100vh; color: var(--ink); font-family: var(--main);
+            background: radial-gradient(1000px 560px at 50% -220px, rgba(255,255,255,.09), transparent 70%), var(--night);
+            -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 1;
+        }
+        a { color: inherit; }
+        :focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 6px; }
+        .top { position: sticky; top: 0; z-index: 10; background: rgba(5,5,5,.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line-soft); }
+        .top-in { max-width: 980px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
+        .brand img { width: 32px; height: 32px; }
+        .brand span { color: #bdbdbd; }
+        .back { color: var(--ink-2); text-decoration: none; font-weight: 700; font-size: .9rem; border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; }
+        main { max-width: 980px; margin: 0 auto; padding: 28px 16px 64px; }
+        h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 7vw, 3.4rem); letter-spacing: -.035em; line-height: 1; text-align: center; }
+        .lead { text-align: center; color: var(--ink-2); margin: 12px auto 24px; max-width: 32em; line-height: 1.55; }
+        .top-in { gap: 8px; }
+        .top-in .brand { margin-right: auto; }
+        .sv-lang { position: relative; }
+        .sv-lang-toggle { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--ink); font: 800 .8rem/1 var(--main); cursor: pointer; }
+        .sv-lang-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 20; min-width: 150px; padding: 6px; border-radius: 14px; background: #0f0f0f; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.6); display: flex; flex-direction: column; gap: 2px; }
+        .sv-lang-menu[hidden] { display: none; }
+        .sv-lang-menu button { text-align: left; padding: 10px 12px; border-radius: 10px; border: 0; background: transparent; color: var(--ink-2); font: 700 .92rem/1.2 var(--main); cursor: pointer; }
+        .sv-lang-menu button.active { background: #fff; color: #000; }
+
+        .lead { margin-bottom: 18px; }
+        .me-row { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--ink-3); font-size: .88rem; margin-bottom: 14px; flex-wrap: wrap; text-align: center; }
+        .me-row select { background: var(--surface); color: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: 700 .9rem var(--main); max-width: 60vw; }
+        .me-row a { color: #fff; }
+        form { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 8px; }
+        .field { display: flex; flex-direction: column; justify-content: center; padding: 6px 14px; background: var(--night); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+        .field:focus-within { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.12); }
+        .field span { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); font-weight: 700; }
+        input { width: 100%; -webkit-appearance: none; appearance: none; border-radius: 0; background: none; border: 0; outline: 0; color: var(--ink); font: 700 1.1rem var(--main); padding: 4px 0 6px; min-width: 0; }
+        input:focus, input:focus-visible { outline: none; }
+        input::placeholder { color: #5f5f5f; font-weight: 500; }
+        .go { background: linear-gradient(180deg, #fff, #cfcfcf); color: #000; border: 0; border-radius: 14px; padding: 0 22px; font: 800 1rem var(--main); cursor: pointer; min-height: 56px; }
+        .go:active { transform: scale(.98); }
+        .auto { margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px; }
+        .auto[hidden] { display: none; }
+        .auto-row { display: flex; align-items: center; gap: 14px; }
+        .auto-row[hidden] { display: none; }
+        .auto-btn { flex: none; display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #000; border: 0; border-radius: 12px; padding: 12px 16px; font: 800 .95rem var(--main); cursor: pointer; }
+        .auto-btn:active { transform: scale(.98); }
+        .auto-row p { color: var(--ink-3); font-size: .82rem; line-height: 1.45; }
+        .auto-live { display: flex; align-items: center; gap: 10px; color: var(--ink-2); font-size: .9rem; }
+        .auto-live[hidden] { display: none; }
+        .auto-live .dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgba(255,255,255,.6); animation: pulse 1.6s infinite; flex: none; }
+        @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+        .auto-live #auto-state { flex: 1; min-width: 0; }
+        .auto-diag { margin-top: 10px; display: flex; gap: 10px; align-items: flex-start; }
+        .auto-diag[hidden] { display: none; }
+        .auto-diag canvas { width: 150px; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #000; flex: none; }
+        .auto-diag code { font-size: .75rem; color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
+        .auto-live button { background: transparent; color: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: 700 .85rem var(--main); cursor: pointer; }
+        .hint { color: var(--ink-3); font-size: .82rem; text-align: center; margin-top: 10px; line-height: 1.5; }
+        .msg { text-align: center; color: var(--ink-2); margin-top: 22px; line-height: 1.5; }
+        .spin { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.2); border-top-color: #fff; animation: sp .8s linear infinite; vertical-align: -3px; margin-right: 8px; }
+        @keyframes sp { to { transform: rotate(360deg); } }
+        .cands { margin-top: 18px; display: flex; flex-direction: column; gap: 6px; }
+        .cand { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 12px; text-align: left; background: var(--surface); border: 1px solid var(--line-soft); border-radius: 14px; padding: 12px 14px; color: #fff; font: inherit; cursor: pointer; }
+        .cand:hover { border-color: #fff; }
+        .cand b { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .cand small { color: var(--ink-3); grid-column: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .cand em { grid-row: 1 / 3; grid-column: 2; align-self: center; font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; }
+        #result { scroll-margin-top: 76px; }
+        main > [hidden] { display: none !important; }
+        .pc-only-msg { padding-top: 40px; }
+        .card { margin-top: 18px; background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--line-soft); border-radius: 22px; padding: clamp(16px, 4vw, 24px); animation: rise .4s cubic-bezier(.2,.8,.2,1); }
+        @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        .who { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+        .who h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 6vw, 2.2rem); letter-spacing: -.03em; line-height: 1.05; overflow-wrap: anywhere; }
+        .who p { color: var(--ink-3); font-size: .88rem; margin-top: 4px; }
+        .who p a { color: var(--ink-2); font-family: var(--mono); text-decoration: none; }
+        .chance { flex: none; text-align: center; background: #fff; color: #000; border-radius: 18px; padding: 10px 14px; min-width: 92px; }
+        .chance strong { display: block; font-family: var(--display); font-size: 1.9rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+        .chance span { font-size: .72rem; font-weight: 700; }
+        h3 { font-family: var(--display); font-weight: 800; font-size: 1.05rem; margin: 20px 0 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+        h3 small { font-family: var(--main); color: var(--ink-3); font-weight: 600; font-size: .8rem; }
+        .deck { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+        .deck div { position: relative; }
+        .deck img { width: 100%; aspect-ratio: 5/6; object-fit: contain; display: block; }
+        .deck i { position: absolute; top: 2px; left: 2px; font-style: normal; background: #000; color: #fff; border: 1px solid #444; border-radius: 999px; font-size: .68rem; font-weight: 800; min-width: 20px; height: 20px; display: grid; place-items: center; }
+        .deck div.wc img { filter: drop-shadow(0 0 10px rgba(255,255,255,.45)); }
+        .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+        .stats div { background: rgba(255,255,255,.03); border: 1px solid var(--line-soft); border-radius: 14px; padding: 10px 12px; min-width: 0; }
+        .stats span { display: block; color: var(--ink-3); font-size: .75rem; }
+        .stats strong { font-family: var(--display); font-size: 1.15rem; font-weight: 800; white-space: nowrap; }
+        .tips { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .tips li { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; line-height: 1.45; }
+        .tips li::before { content: ""; width: 28px; height: 28px; border-radius: 9px; background: #fff; -webkit-mask: var(--ic) center/16px no-repeat; mask: var(--ic) center/16px no-repeat; }
+        .tips li.ok { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E"); }
+        .tips li.warn { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Cpath d='M12 4l9 16H3z'/%3E%3Cpath d='M12 10v4'/%3E%3C/svg%3E"); }
+        .tips li.info { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M12 8v5M12 16v.01'/%3E%3C/svg%3E"); }
+        .tips b { font-weight: 800; }
+        .tips small { display: block; color: var(--ink-3); font-size: .8rem; }
+        .tips small::first-letter { text-transform: uppercase; }
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chips span { border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: .85rem; color: var(--ink-2); }
+        .chips span.have { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
+        .actions { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+        .btn { background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--ink); border-radius: 12px; padding: 12px 16px; font: 700 .92rem var(--main); text-decoration: none; cursor: pointer; }
+        .btn.primary { background: #fff; color: #000; border-color: #fff; }
+        .how { margin-top: 34px; color: var(--ink-3); font-size: .85rem; line-height: 1.6; border-top: 1px solid var(--line-soft); padding-top: 18px; }
+        .how b { color: var(--ink-2); }
+        @media (max-width: 640px) {
+            form { grid-template-columns: 1fr 1fr; }
+            .go { grid-column: 1 / -1; }
+        }
+        @media (max-width: 380px) { form { grid-template-columns: 1fr; } }
+        @media (prefers-reduced-motion: reduce) { .card { animation: none; } .spin { animation: none; } }
+    </style>
+</head>
+<body>
+    <header class="top"><div class="top-in">
+        <a class="brand" href="/" translate="no"><img src="/side_emblem_transparent.png" alt=""><b>Siege<span>Ville</span></b></a>
+        <a class="back" href="/">Back to tracker</a>
+    </div></header>
+
+    <main>
+        <div class="pc-only-msg" id="pc-only" hidden>
+            <h1>Live scout</h1>
+            <p class="lead">Live scout is available on PC only. Open siegeville.eu/live from your computer.</p>
+            <p style="text-align:center"><a class="back" href="/">Back to tracker</a></p>
+        </div>
+        <h1>Live scout</h1>
+        <p class="lead">When the match loads, type your opponent's name and clan. You get their deck and how to beat it before the first card is played.</p>
+
+        <div class="me-row" id="me-row"></div>
+
+        <form id="scout-form" autocomplete="off">
+            <label class="field"><span>Opponent name</span><input id="op-name" placeholder="As in game" spellcheck="false" autocapitalize="off" enterkeyhint="next" required></label>
+            <label class="field"><span>Clan</span><input id="op-clan" placeholder="Optional" spellcheck="false" autocapitalize="off" enterkeyhint="search"></label>
+            <button class="go" type="submit">Find</button>
+        </form>
+        <div class="auto" id="auto" hidden>
+            <div class="auto-row" id="auto-start">
+                <button type="button" class="auto-btn" id="auto-btn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                    <span>Connect game window</span>
+                </button>
+                <p>On PC: pick the Clash Royale window (Google Play Games). SiegeVille reads your opponent's name and clan at every match and shows them here by itself.</p>
+            </div>
+            <div class="auto-row" id="auto-login" hidden>
+                <a class="auto-btn" href="/api/auth/discord?dest=live" style="text-decoration:none;">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.7.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7zM8.3 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
+                    <span>Log in with Discord</span>
+                </a>
+                <p>Auto mode on PC reads your opponent from the game window at every match. It's free for everyone logged in with Discord.</p>
+            </div>
+            <div class="auto-live" id="auto-live" hidden>
+                <span class="dot" aria-hidden="true"></span><span id="auto-state" role="status"></span>
+                <button type="button" id="auto-stop">Stop</button>
+            </div>
+            <div class="auto-diag" id="auto-diag" hidden>
+                <canvas id="auto-peek" width="300" height="60" aria-label="What the reader sees"></canvas>
+                <code id="auto-diag-text"></code>
+            </div>
+        </div>
+        <p class="hint">Tip: on phone, keep this page open in split screen or on a second device.</p>
+
+        <p class="msg" id="msg" role="status"></p>
+        <div class="cands" id="cands"></div>
+        <section id="result" aria-live="polite"></section>
+
+        <div class="how">
+            <b>How it works.</b> Supercell's API does not show matches in progress, so SiegeVille finds your opponent from what the loading screen shows: it searches clans with that name and looks for the player among their members, plus every player already seen on SiegeVille. The deck shown is the one they have equipped right now.
+        </div>
+    </main>
+
+    <script src="/i18n.js?v=7.7.0"></script>
+    <script>
+    (function () {
+        const $ = id => document.getElementById(id);
+        const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const t = s => (window.svT ? window.svT(s) : s);
+        const nf = new Intl.NumberFormat('en-US');
+        const store = {
+            get(k, f) { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch (_) { return f; } },
+            set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+        };
+
+        /* ----- your account ----- */
+        function accounts() {
+            const seen = new Set(), out = [];
+            [store.get('sv_my_account', null), ...store.get('sv_favorite_players', []), ...store.get('sv_recent_players', [])].forEach(p => {
+                if (p && p.tag && !seen.has(p.tag)) { seen.add(p.tag); out.push(p); }
+            });
+            return out;
+        }
+        function myTag() { const m = store.get('sv_my_account', null); return m ? m.tag : null; }
+        function renderMe() {
+            const list = accounts();
+            const mine = myTag();
+            if (!list.length) {
+                $('me-row').innerHTML = `${esc(t('Open your profile and press “This is me” to also get a game plan for your deck.'))} <a href="/">${esc(t('Find your profile'))}</a>`;
+                return;
+            }
+            $('me-row').innerHTML = `<span>${esc(t('You play as'))}</span><select id="me-sel" aria-label="${esc(t('Your account'))}">
+                <option value="">${esc(t('Nobody (deck only)'))}</option>
+                ${list.map(p => `<option value="${esc(p.tag)}" ${p.tag === mine ? 'selected' : ''}>${esc(p.name || '#' + p.tag)}</option>`).join('')}
+            </select>`;
+            $('me-sel').addEventListener('change', e => {
+                const p = list.find(x => x.tag === e.target.value);
+                store.set('sv_my_account', p ? { tag: p.tag, name: p.name } : null);
+                if (lastTag) openOpponent(lastTag);
+            });
+        }
+
+        /* ----- search ----- */
+        let lastTag = null, req = 0;
+        const say = (html) => { $('msg').innerHTML = html; };
+
+        $('op-name').addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !$('op-clan').value) { e.preventDefault(); $('op-clan').focus(); }
+        });
+
+        $('scout-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const name = $('op-name').value.trim();
+            const clan = $('op-clan').value.trim();
+            if (!name) return $('op-name').focus();
+            document.activeElement && document.activeElement.blur();
+            const id = ++req;
+            $('cands').innerHTML = ''; $('result').innerHTML = '';
+            say(`<span class="spin"></span>${esc(t(clan ? 'Looking in clans called that…' : 'Searching…'))}`);
+            try {
+                const r = await fetch(`/api/scout?name=${encodeURIComponent(name)}&clan=${encodeURIComponent(clan)}`);
+                const data = await r.json();
+                if (id !== req) return;
+                if (!r.ok) throw new Error(data.reason === 'turnstile_required' ? 'Open the SiegeVille homepage once to pass the security check, then come back.' : (data.error || 'Search failed.'));
+                const res = data.results || [];
+                const exact = res.filter(x => x.exact);
+                if (!res.length) {
+                    say(esc(t(clan ? 'Not found in clans with that name. Check the spelling (symbols too) or try without the clan.' : 'Not found. Add their clan: it lets SiegeVille find almost anyone.')));
+                    return;
+                }
+                if (exact.length === 1) { say(''); return openOpponent(exact[0].tag); }
+                say(esc(t('More than one player matches. Pick yours (check clan and trophies):')));
+                $('cands').innerHTML = res.map(c => `<button type="button" class="cand" data-tag="${esc(c.tag)}">
+                    <b translate="no">${esc(c.name)}</b>
+                    <small><span translate="no">${esc(c.clan || t('No clan'))}</span> · <span translate="no">#${esc(c.tag)}</span></small>
+                    <em>${c.trophies ? nf.format(c.trophies) + ' 🏆' : ''}</em></button>`).join('');
+            } catch (err) {
+                if (id === req) say(esc(t(err.message)));
+            }
+        });
+        $('cands').addEventListener('click', e => {
+            const b = e.target.closest('.cand');
+            if (b) { $('cands').innerHTML = ''; say(''); openOpponent(b.dataset.tag); }
+        });
+
+        /* ----- opponent card ----- */
+        function joinList(list, how) {
+            const items = (list || []).map(n => `<b translate="no">${esc(n)}</b>`);
+            if (items.length <= 1) return items.join('');
+            if (how === ',') return items.join(', ');
+            return items.slice(0, -1).join(', ') + ` ${esc(t(how === 'and' ? 'and' : 'or'))} ` + items[items.length - 1];
+        }
+        function tipHtml(tip) {
+            return esc(t(tip.tpl)).replace('{a}', joinList(tip.a, tip.aJoin)).replace('{b}', joinList(tip.b, tip.bJoin))
+                .replace('{x}', esc(tip.x ?? '')).replace('{y}', esc(tip.y ?? ''));
+        }
+
+        async function openOpponent(tag) {
+            lastTag = tag;
+            const id = ++req;
+            const me = myTag();
+            $('result').innerHTML = '';
+            say(`<span class="spin"></span>${esc(t('Loading their deck…'))}`);
+            try {
+                const r = await fetch(`/api/scout/${encodeURIComponent(tag)}${me ? `?me=${encodeURIComponent(me)}` : ''}`);
+                const d = await r.json();
+                if (id !== req) return;
+                if (!r.ok) throw new Error(d.error || 'Scout failed.');
+                say('');
+                render(d);
+            } catch (err) {
+                if (id === req) say(esc(t(err.message)));
+            }
+        }
+
+        function render(d) {
+            const s = d.scout, m = d.matchup;
+            const wcNames = new Set(s.winConditions.map(w => w.name));
+            const myNames = new Set(m ? m.myDeck.map(c => c.name) : []);
+            const streak = s.form.streak >= 3 && s.form.streakType !== 'D'
+                ? `${s.form.streak} ${t(s.form.streakType === 'W' ? 'wins in a row' : 'losses in a row')}` : '';
+            const tips = [];
+            if (m) m.tips.forEach(tip => tips.push(`<li class="${tip.kind === 'warning' ? 'warn' : 'ok'}"><div>${tipHtml(tip)}${tip.why ? `<small>${esc(t(tip.why))}</small>` : ''}</div></li>`));
+            else s.winConditions.forEach(w => tips.push(`<li class="info"><div>${esc(t('Win condition'))}: <b translate="no">${esc(w.name)}</b>. ${esc(t('Good answers'))}: ${joinList(w.answers.slice(0, 4), ',')}<small>${esc(t(w.why))}</small></div></li>`));
+            if (s.form.streakType === 'L' && s.form.streak >= 3) tips.push(`<li class="info"><div>${esc(t('They are on a losing streak: they may play impatiently. Defend well and counter-push.'))}</div></li>`);
+
+            $('result').innerHTML = `<article class="card">
+                <div class="who">
+                    <div>
+                        <h2 translate="no">${esc(d.them.name)}</h2>
+                        <p><span translate="no">${esc(d.them.clan || t('No clan'))}</span> · ${nf.format(d.them.trophies || 0)} 🏆 · <a href="/player/${esc(d.them.tag.replace('#', ''))}" translate="no">${esc(d.them.tag)}</a></p>
+                    </div>
+                    ${m ? `<div class="chance"><strong>${m.winChance}%</strong><span>${esc(t('to win'))}</span></div>` : ''}
+                </div>
+
+                <h3>${esc(t('Their deck'))} <small>${s.elixir ?? '–'} ${esc(t('avg. elixir'))}${s.deckGamesRecent ? ` · ${esc(t('used in'))} ${s.deckGamesRecent}/25 ${esc(t('recent games'))}` : ''}</small></h3>
+                <div class="deck">${s.deck.map(c => `<div class="${wcNames.has(c.name) ? 'wc' : ''}" title="${esc(c.name)}"><img src="${esc(c.icon)}" alt="${esc(c.name)}" onerror="this.style.visibility='hidden'"><i>${c.elixir ?? ''}</i></div>`).join('')}</div>
+
+                <div class="stats">
+                    <div><span>${esc(t('Recent form'))}</span><strong>${s.form.wins}–${s.form.losses}</strong></div>
+                    <div><span>${esc(t('Win rate'))}</span><strong>${s.form.rate}%</strong></div>
+                    <div><span>${esc(t('Streak'))}</span><strong>${esc(streak || '–')}</strong></div>
+                </div>
+
+                ${tips.length ? `<h3>${esc(t(m ? 'Game plan' : 'How to beat it'))}</h3><ul class="tips">${tips.join('')}</ul>` : ''}
+
+                ${s.weakSpots.length ? `<h3>${esc(t('What beats them lately'))}</h3>
+                    <div class="chips">${s.weakSpots.map(w => `<span class="${myNames.has(w.name) ? 'have' : ''}" translate="no">${esc(w.name)} ${w.count}×</span>`).join('')}</div>` : ''}
+
+                <div class="actions">
+                    <button type="button" class="btn primary" id="again">${esc(t('Next opponent'))}</button>
+                    <a class="btn" href="/player/${esc(d.them.tag.replace('#', ''))}">${esc(t('Full profile'))}</a>
+                </div>
+            </article>`;
+            $('again').addEventListener('click', () => {
+                $('result').innerHTML = ''; $('op-name').value = ''; $('op-clan').value = '';
+                lastTag = null; $('op-name').focus();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            $('result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        }
+
+        /* ----- PC auto mode: watch the game window, read name + clan (OCR in the browser) ----- */
+        let ocrWorker = null, ocrLoading = null;
+        const loadScript = src => new Promise((ok, ko) => { const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = ko; document.head.appendChild(el); });
+
+        async function getOcr() {
+            if (ocrWorker) return ocrWorker;
+            if (!ocrLoading) ocrLoading = (async () => {
+                if (!window.Tesseract) await loadScript('/vendor/ocr/tesseract.min.js');
+                const w = await Tesseract.createWorker('eng', 1, { workerPath: '/vendor/ocr/worker.min.js', corePath: '/vendor/ocr', langPath: '/vendor/ocr/lang', gzip: true });
+                await w.setParameters({ tessedit_pageseg_mode: '11', preserve_interword_spaces: '1' });
+                ocrWorker = w;
+                return w;
+            })();
+            return ocrLoading;
+        }
+
+        // In a match the opponent's name (coloured) and clan (white) are in the top-left corner;
+        // on the loading screen they are bigger, in the upper part.
+        // In battle the opponent's name, clan and trophies sit in this top-left box
+        const CORNER = { x: 0, y: 0, w: 0.45, h: 0.12, width: 700 };
+        const UPPER = { x: 0, y: 0, w: 1, h: 0.5, width: 1200 };
+
+        // Game text has a dark outline: keep bright pixels (white or coloured) as black ink
+        function binarize(src, mode) {
+            const c = document.createElement('canvas');
+            c.width = src.width; c.height = src.height;
+            const img = src.getContext('2d').getImageData(0, 0, src.width, src.height);
+            const d = img.data;
+            for (let i = 0; i < d.length; i += 4) {
+                const r = d[i], g = d[i + 1], b = d[i + 2];
+                const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+                const on = mode === 'white' ? (mn > 165 && mx - mn < 70) : (mx > 195 && (mn > 150 || mx - mn > 90));
+                d[i] = d[i + 1] = d[i + 2] = on ? 0 : 255; d[i + 3] = 255;
+            }
+            c.getContext('2d').putImageData(img, 0, 0);
+            return c;
+        }
+
+        // Ignore black bars / empty borders around the game inside the window
+        function contentBox(src) {
+            const sw = 160, sh = Math.max(1, Math.round(src.height * (160 / src.width)));
+            const c = document.createElement('canvas'); c.width = sw; c.height = sh;
+            const x = c.getContext('2d', { willReadFrequently: true });
+            x.drawImage(src, 0, 0, sw, sh);
+            const d = x.getImageData(0, 0, sw, sh).data;
+            let x0 = sw, y0 = sh, x1 = -1, y1 = -1;
+            for (let yy = 0; yy < sh; yy++) for (let xx = 0; xx < sw; xx++) {
+                const i = (yy * sw + xx) * 4;
+                if (d[i] + d[i + 1] + d[i + 2] > 60) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+            }
+            if (x1 < 0) return null;
+            const k = src.width / sw;
+            return { x: x0 * k, y: y0 * k, w: (x1 - x0 + 1) * k, h: (y1 - y0 + 1) * k };
+        }
+
+        function cropRegion(src, box, r) {
+            const sx = box.x + box.w * r.x, sy = box.y + box.h * r.y, sw = box.w * r.w, sh = box.h * r.h;
+            const scale = Math.max(0.5, Math.min(4, r.width / sw));
+            const c = document.createElement('canvas');
+            c.width = Math.round(sw * scale); c.height = Math.round(sh * scale);
+            const x = c.getContext('2d', { willReadFrequently: true });
+            x.imageSmoothingQuality = 'high';
+            x.drawImage(src, sx, sy, sw, sh, 0, 0, c.width, c.height);
+            return c;
+        }
+
+        async function readRegion(src, box, r) {
+            const worker = await getOcr();
+            const base = cropRegion(src, box, r);
+            const out = [];
+            for (const mode of ['bright', 'white']) {
+                // one pass is usually enough: the second only when the first read almost nothing
+                if (mode === 'white' && out.length >= 3) break;
+                const canvas = binarize(base, mode);
+                const { data } = await worker.recognize(canvas, {}, { blocks: true });
+                (data.blocks || []).forEach(b => (b.paragraphs || []).forEach(p => (p.lines || []).forEach(l => {
+                    const text = (l.text || '').trim();
+                    if (text && (l.confidence ?? 100) > 25) out.push({ t: text, y: Math.round((r.y + (l.bbox.y0 / canvas.height) * r.h) * 1000) / 1000 });
+                })));
+            }
+            return out;
+        }
+
+        let stream = null, video = null, timer = null, busy = false, tick = 0;
+        let lastSig = '', lastAsk = 0, lastFound = null;
+        const autoState = (text) => { $('auto-state').innerHTML = text; };
+        // Diagnostics under the status: what the reader sees and what the server answers
+        let diagText = '', lastServer = '';
+        const show = () => { $('auto-diag').hidden = false; $('auto-diag-text').textContent = diagText + (lastServer ? `\nLast server answer: ${lastServer}` : ''); };
+        const diag = (text) => { diagText = text; show(); };
+        const diagServer = (text) => { lastServer = `${new Date().toLocaleTimeString()} · ${text}`; show(); };
+
+        // One frame: read the corner (and every few frames the upper area), ask the server when the text changes
+        async function processFrame(src) {
+            const box = contentBox(src);
+            if (!box || box.w < 200) { diag(`Frame ${src.width}x${src.height}: no game picture (window minimized, black or covered?)`); return null; }
+            tick++;
+            // live preview of the corner the reader looks at
+            try {
+                const peek = $('auto-peek'), crop = cropRegion(src, box, CORNER);
+                peek.width = crop.width; peek.height = crop.height;
+                peek.getContext('2d').drawImage(crop, 0, 0);
+            } catch (_) {}
+            // the corner (name, clan, trophies during the battle) every frame; the VS screen every other frame
+            let lines = await readRegion(src, box, CORNER);
+            if (tick % 2 === 0) lines = lines.concat(await readRegion(src, box, UPPER));
+            lines = lines.filter(l => !/clash\s*royale/i.test(l.t)); // window title bar, not game text
+            // End-of-match screen (winner, rewards, play again): the names there are the last match, not the next one
+            if (lines.some(l => /vincitor|winner|gioca\s*ancora|play\s*again|ricompens|reward|pareggio|draw\b/i.test(l.t))) {
+                diag(`Frame ${src.width}x${src.height}: results screen, waiting for the next match`);
+                return null;
+            }
+            diag(`Frame ${src.width}x${src.height}, game ${Math.round(box.w)}x${Math.round(box.h)}\nRead: ${lines.map(l => l.t).join(' | ').slice(0, 220) || '(nothing)'}`);
+            const sig = [...new Set(lines.map(l => l.t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')).filter(w => w.length >= 4))].sort().join('|');
+            if (!sig || sig === lastSig || Date.now() - lastAsk < 1200) return null;
+            lastSig = sig; lastAsk = Date.now();
+            const r = await fetch('/api/scout/screen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lines: lines.slice(0, 40), me: myTag() }) });
+            if (r.status === 401) { stopAuto(); $('auto-start').hidden = true; $('auto-login').hidden = false; return null; }
+            if (!r.ok) { diagServer(`error HTTP ${r.status}`); return null; }
+            const data = await r.json();
+            const res = data.results || [];
+            const top = res[0];
+            diagServer(res.length ? res.slice(0, 3).map(x => `${x.name}${x.clan ? ' (' + x.clan + ')' : ''} ${Math.min(100, Math.round(x.score * 100))}%`).join(', ') + (data.fast ? ' [fast]' : '') : 'no player matched');
+            if (top && top.score >= 0.85 && (!res[1] || top.score - res[1].score >= 0.05) && top.tag !== lastFound) {
+                lastFound = top.tag;
+                $('op-name').value = top.name; $('op-clan').value = top.clan || '';
+                autoState(`${esc(t('Opponent found'))}: <b translate="no">${esc(top.name)}</b>${top.clan ? ` · <span translate="no">${esc(top.clan)}</span>` : ''}`);
+                openOpponent(top.tag);
+            }
+            return data;
+        }
+        window.__svProcessFrame = processFrame; // used by automated tests
+
+        async function loop() {
+            if (busy || !video || video.readyState < 2) return;
+            busy = true;
+            try {
+                const c = document.createElement('canvas');
+                c.width = video.videoWidth; c.height = video.videoHeight;
+                c.getContext('2d').drawImage(video, 0, 0);
+                await processFrame(c);
+            } catch (_) {} finally { busy = false; }
+        }
+
+        async function startAuto() {
+            try {
+                stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 2, max: 5 } }, audio: false });
+            } catch (_) {
+                return;
+            }
+            video = document.createElement('video');
+            video.muted = true; video.playsInline = true; video.srcObject = stream;
+            // keep it in the page (invisible) so Chrome keeps decoding frames while the tab is in the background
+            video.style.cssText = 'position:fixed;left:-10px;top:-10px;width:2px;height:2px;opacity:0;pointer-events:none';
+            document.body.appendChild(video);
+            await video.play().catch(() => {});
+            stream.getVideoTracks()[0].addEventListener('ended', stopAuto);
+            $('auto-start').hidden = true; $('auto-live').hidden = false;
+            autoState(esc(t('Loading the text reader (first time only)…')));
+            await getOcr();
+            autoState(esc(t('Watching the game window: start a match.')));
+            lastSig = ''; lastFound = null;
+            // A worker drives the timer: Chrome slows page timers of background tabs to once a minute
+            try {
+                const blob = new Blob(['setInterval(() => postMessage(0), 1500)'], { type: 'text/javascript' });
+                timer = new Worker(URL.createObjectURL(blob)); // ticks every 1.5 s; frames are skipped while one is still being read
+                timer.onmessage = loop;
+            } catch (_) {
+                timer = setInterval(loop, 1500);
+            }
+        }
+
+        function stopAuto() {
+            if (timer && timer.terminate) timer.terminate(); else clearInterval(timer);
+            timer = null;
+            if (video) video.remove();
+            if (stream) stream.getTracks().forEach(tr => tr.stop());
+            stream = null; video = null;
+            $('auto-start').hidden = false; $('auto-live').hidden = true; $('auto-diag').hidden = true;
+        }
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && matchMedia('(pointer: fine)').matches) {
+            $('auto-btn').addEventListener('click', startAuto);
+            $('auto-stop').addEventListener('click', stopAuto);
+            // Only for users logged in with Discord
+            fetch('/api/auth/me').then(r => r.ok ? r.json() : null).catch(() => null).then(me => {
+                const logged = Boolean(me && me.authenticated);
+                $('auto-start').hidden = !logged;
+                $('auto-login').hidden = logged;
+                $('auto').hidden = false;
+            });
+        }
+
+        // Live scout is PC only: on phones and tablets show a message instead
+        if (matchMedia('(hover: none), (pointer: coarse), (max-width: 900px)').matches) {
+            [...document.querySelector('main').children].forEach(el => { if (el.id !== 'pc-only') el.hidden = true; });
+            $('pc-only').hidden = false;
+            return;
+        }
+        renderMe();
+        const q = new URLSearchParams(location.search);
+        if (q.get('name')) { $('op-name').value = q.get('name'); $('op-clan').value = q.get('clan') || ''; $('scout-form').requestSubmit(); }
+    })();
+    </script>
+</body>
+</html>

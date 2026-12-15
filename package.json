@@ -1,0 +1,30 @@
+{
+  "name": "clash-royale-tracker",
+  "version": "1.0.0",
+  "description": "SiegeVille - Clash Royale stats tracker con login Discord, recensioni e profili verificati",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check analytics.js && node --check reseller.js && node --check spin.js && node --check insights.js && node --check decks.js && node --check public/app.js && node --check public/features.js && node --check public/matchup.js && node --check public/effects.js && node --check public/i18n.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.6",
+    "express": "^5.2.1",
+    "https-proxy-agent": "^9.1.0",
+    "mongodb": "^7.7.0",
+    "node-fetch": "^2.7.0",
+    "undici": "^8.11.2"
+  },
+  "private": true
+}

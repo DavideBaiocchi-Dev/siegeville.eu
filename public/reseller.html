@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Reseller Panel · SiegeVille Remote Control</title>
+    <meta name="description" content="Sell SiegeVille Remote Control keys: prepay at least €200 and create 1 month and 1 year keys at 50%.">
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+    <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face { font-family: 'Bricolage Grotesque'; font-display: swap; font-weight: 200 800; src: url('/fonts/bricolage-grotesque.woff2') format('woff2'); }
+        @font-face { font-family: 'Manrope'; font-display: swap; font-weight: 200 800; src: url('/fonts/manrope.woff2') format('woff2'); }
+        @font-face { font-family: 'JetBrains Mono'; font-display: swap; font-weight: 100 800; src: url('/fonts/jetbrains-mono.woff2') format('woff2'); }
+        :root {
+            --night: #050505; --surface: #0f0f0f; --surface-2: #161616; --line: #2a2a2a; --line-soft: rgba(255,255,255,.09);
+            --ink: #fff; --ink-2: #cfcfcf; --ink-3: #9a9a9a; --ok: #34d399; --bad: #f87171; --warn: #fbbf24;
+            --display: 'Bricolage Grotesque', system-ui, sans-serif; --main: 'Manrope', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { background: var(--night); }
+        body { min-height: 100vh; color: var(--ink); font-family: var(--main); background: var(--night); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        a { color: inherit; }
+        button, input, select, textarea { font: inherit; color: inherit; }
+        :focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 6px; }
+        .hidden { display: none !important; }
+        .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+        .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+            background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+            background-size: 44px 44px; mask-image: radial-gradient(ellipse 80% 50% at 50% 0, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 0, #000 30%, transparent 75%); }
+        .top { position: sticky; top: 0; z-index: 10; background: rgba(5,5,5,.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line-soft); }
+        .top-in { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 1.15rem; }
+        .brand img { width: 32px; height: 32px; }
+        .brand span { color: #bdbdbd; }
+        .who { display: flex; align-items: center; gap: 10px; font-size: .88rem; color: var(--ink-2); min-width: 0; }
+        .who img { width: 30px; height: 30px; border-radius: 50%; }
+        .who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 140px; }
+        main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 72px; }
+
+        h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 7vw, 3.2rem); letter-spacing: -.04em; line-height: 1; }
+        h2 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em; }
+        .lead { color: var(--ink-2); margin-top: 12px; line-height: 1.6; max-width: 40em; }
+        .kicker { display: inline-block; margin-bottom: 12px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 13px; border: 1px solid var(--line); background: rgba(255,255,255,.04); font-weight: 800; font-size: .95rem; text-decoration: none; cursor: pointer; transition: transform .15s ease, opacity .15s ease; }
+        .btn:hover { transform: translateY(-1px); }
+        .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+        .btn-main { background: #fff; color: #050505; border-color: #fff; }
+        .btn-discord { background: #5865f2; border-color: #5865f2; color: #fff; }
+        .btn-bad { border-color: rgba(248,113,113,.5); color: var(--bad); }
+        .btn-sm { min-height: 34px; padding: 0 12px; border-radius: 9px; font-size: .82rem; }
+
+        .panel { margin-top: 18px; padding: 22px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); }
+        .grid2 { display: grid; gap: 18px; }
+        .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 22px; }
+        .stat { padding: 16px; border-radius: 16px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.025); }
+        .stat span { display: block; color: var(--ink-3); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+        .stat b { display: block; margin-top: 6px; font-family: var(--display); font-size: 1.8rem; letter-spacing: -.03em; }
+        .stat.big { border-color: #fff; }
+
+        .price-table { display: grid; gap: 10px; margin-top: 16px; }
+        .price-row { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.02); }
+        .price-row small { display: block; color: var(--ink-3); font-size: .78rem; }
+        .price-row .you { text-align: right; }
+        .price-row .you b { font-family: var(--display); font-size: 1.3rem; }
+        .price-row .sell { text-align: right; color: var(--ink-3); }
+        .price-row.off { opacity: .55; }
+
+        .rules { margin-top: 14px; display: grid; gap: 10px; }
+        .rules li { list-style: none; display: flex; gap: 10px; color: var(--ink-2); line-height: 1.5; font-size: .94rem; }
+        .rules li::before { content: "!"; flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #050505; font-weight: 800; font-size: .78rem; margin-top: 1px; }
+
+        label { display: block; margin-top: 14px; color: var(--ink-3); font-size: .8rem; font-weight: 700; letter-spacing: .04em; }
+        input[type=text], input[type=number], select, textarea { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: .95rem; }
+        textarea { min-height: 84px; resize: vertical; }
+        .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; color: var(--ink-2); font-size: .9rem; line-height: 1.5; font-weight: 600; letter-spacing: 0; }
+        .check input { margin-top: 4px; width: 18px; height: 18px; flex: none; accent-color: #fff; }
+        .plan-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+        .plan-pick label { margin: 0; cursor: pointer; }
+        .plan-pick input { position: absolute; opacity: 0; pointer-events: none; }
+        .plan-pick .opt { display: block; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); letter-spacing: 0; }
+        .plan-pick .opt b { display: block; font-size: 1rem; }
+        .plan-pick .opt small { display: block; margin-top: 3px; color: var(--ink-3); font-weight: 600; }
+        .plan-pick input:checked + .opt { border-color: #fff; background: rgba(255,255,255,.07); }
+        .plan-pick input:focus-visible + .opt { outline: 2px solid #fff; outline-offset: 2px; }
+        .row { display: grid; grid-template-columns: 110px 1fr; gap: 10px; }
+        .total { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-soft); color: var(--ink-2); }
+        .total b { font-family: var(--display); font-size: 1.4rem; color: #fff; }
+
+        .msg { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: .9rem; line-height: 1.5; }
+        .msg.ok { background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.35); color: #a7f3d0; }
+        .msg.bad { background: rgba(248,113,113,.1); border: 1px solid rgba(248,113,113,.35); color: #fecaca; }
+        .msg.warn { background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.35); color: #fde68a; }
+
+        .new-keys { display: grid; gap: 8px; margin-top: 14px; }
+        .key { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+        .key code { font-family: var(--mono); font-size: .95rem; letter-spacing: .03em; overflow-wrap: anywhere; }
+
+        .table-wrap { margin-top: 14px; overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 14px; }
+        table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+        th { color: var(--ink-3); font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 800; background: rgba(255,255,255,.02); }
+        tr:last-child td { border-bottom: 0; }
+        td code { font-family: var(--mono); }
+        .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .74rem; font-weight: 800; border: 1px solid var(--line); }
+        .pill.ok { color: var(--ok); border-color: rgba(52,211,153,.4); }
+        .pill.bad { color: var(--bad); border-color: rgba(248,113,113,.4); }
+        .pill.warn { color: var(--warn); border-color: rgba(251,191,36,.4); }
+        .muted { color: var(--ink-3); }
+        .empty { padding: 22px; text-align: center; color: var(--ink-3); }
+        .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+        .tools input { max-width: 240px; margin-top: 0; padding: 9px 12px; }
+
+        .tabs { display: inline-flex; gap: 4px; margin-top: 24px; padding: 4px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+        .tabs button { padding: 8px 16px; border: 0; border-radius: 10px; background: none; color: var(--ink-2); font-weight: 800; cursor: pointer; }
+        .tabs button.on { background: #fff; color: #050505; }
+        .app-card { display: grid; gap: 10px; padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+        .app-card + .app-card { margin-top: 10px; }
+        .app-head { display: flex; align-items: center; gap: 10px; }
+        .app-head img { width: 34px; height: 34px; border-radius: 50%; }
+        .app-card dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; font-size: .88rem; }
+        .app-card dt { color: var(--ink-3); }
+        .app-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .app-actions input { width: 120px; margin: 0; padding: 8px 10px; }
+
+        @media (min-width: 900px) {
+            .grid2 { grid-template-columns: 1.1fr .9fr; align-items: start; }
+            .stats { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <header class="top"><div class="top-in">
+        <a class="brand" href="/remote" translate="no"><img src="/side_emblem_transparent.png" alt=""><b>Siege<span>Ville</span></b></a>
+        <div class="who" id="who"></div>
+    </div></header>
+
+    <main>
+        <div class="tabs hidden" id="tabs" role="tablist" style="margin:0 0 24px">
+            <button type="button" class="on" data-tab="mine">My panel</button>
+            <button type="button" data-tab="admin">Admin</button>
+        </div>
+        <div id="loading" class="empty">Loading…</div>
+
+        <!-- Not logged in / not a reseller: the program -->
+        <section id="intro" class="hidden">
+            <span class="kicker">Remote Control · reseller program</span>
+            <h1>Sell SiegeVille keys</h1>
+            <p class="lead">Prepay a balance, create Remote Control keys at half price whenever a customer buys, and resell them at the official price.</p>
+
+            <div class="grid2" style="margin-top:22px">
+                <div class="panel" style="margin-top:0">
+                    <h2>Your prices</h2>
+                    <div class="price-table" id="intro-prices"></div>
+                    <p class="muted" style="margin-top:14px;font-size:.88rem;line-height:1.55">Lifetime keys (€150) are sold only by SiegeVille. Example: a €200 deposit gives you 20 one-month keys, sold for €400.</p>
+                </div>
+                <div class="panel" style="margin-top:0">
+                    <h2>Rules</h2>
+                    <ul class="rules" id="rules"></ul>
+                </div>
+            </div>
+
+            <div class="panel" id="login-box">
+                <h2>Log in to apply</h2>
+                <p class="muted" style="margin-top:8px">We use your Discord account to identify you. Already a reseller? Log in to open your panel.</p>
+                <a class="btn btn-discord" style="margin-top:16px" href="/api/auth/discord?dest=reseller">Log in with Discord</a>
+            </div>
+
+            <div class="panel hidden" id="apply-box">
+                <h2>Apply</h2>
+                <p class="muted" style="margin-top:8px">We review every application by hand. Once approved you send the first deposit (at least €200) and your panel opens.</p>
+                <form id="apply-form">
+                    <label for="a-contact">How do we reach you? (Discord, Telegram…)</label>
+                    <input type="text" id="a-contact" maxlength="80" required>
+                    <label for="a-channels">Where will you sell the keys?</label>
+                    <textarea id="a-channels" maxlength="300" required placeholder="Your shop, Discord server, social pages…"></textarea>
+                    <label for="a-volume">How many keys a month do you expect to sell?</label>
+                    <input type="text" id="a-volume" maxlength="60" placeholder="e.g. 20-30">
+                    <label class="check"><input type="checkbox" id="a-terms" required> I will sell keys only at €20 (1 month) and €50 (1 year). I understand that if anything strange is found, my account is blocked and every key I created stops working, with no refund.</label>
+                    <button class="btn btn-main" style="margin-top:18px" type="submit">Send application</button>
+                    <div id="apply-msg"></div>
+                </form>
+            </div>
+
+            <div class="panel hidden" id="app-status"></div>
+        </section>
+
+        <!-- Reseller dashboard -->
+        <section id="dash" class="hidden">
+            <span class="kicker">Reseller panel</span>
+            <h1 id="dash-title">Your keys</h1>
+            <div id="blocked" class="msg bad hidden"></div>
+            <div class="stats">
+                <div class="stat big"><span>Balance</span><b class="num" id="s-balance">€0</b></div>
+                <div class="stat"><span>Keys created</span><b class="num" id="s-keys">0</b></div>
+                <div class="stat"><span>Deposited</span><b class="num" id="s-dep">€0</b></div>
+                <div class="stat"><span>1 month keys left</span><b class="num" id="s-left">0</b></div>
+            </div>
+
+            <div class="grid2">
+                <div class="panel">
+                    <h2>Create keys</h2>
+                    <form id="key-form">
+                        <label>Plan</label>
+                        <div class="plan-pick" id="plan-pick"></div>
+                        <div class="row">
+                            <div><label for="k-qty">Quantity</label><input type="number" id="k-qty" min="1" max="10" value="1"></div>
+                            <div><label for="k-customer">Customer (name or Discord)</label><input type="text" id="k-customer" maxlength="40" required></div>
+                        </div>
+                        <div class="total"><span>Taken from your balance</span><b class="num" id="k-total">€10</b></div>
+                        <div class="total" style="border:0;padding-top:4px;margin-top:4px"><span>Sell to the customer at</span><span class="num" id="k-retail">€20 each</span></div>
+                        <button class="btn btn-main" style="margin-top:16px;width:100%" type="submit" id="k-btn">Create key</button>
+                    </form>
+                    <div id="key-msg"></div>
+                    <div class="new-keys" id="new-keys"></div>
+                </div>
+                <div class="panel">
+                    <h2>Rules</h2>
+                    <ul class="rules" id="rules-2"></ul>
+                    <p class="muted" style="margin-top:14px;font-size:.88rem;line-height:1.55">Top-ups: send at least €200 and message us on Discord; the balance is added here once the payment arrives.</p>
+                    <a class="btn" style="margin-top:12px" href="https://discord.gg/g4sawHVRAH" target="_blank" rel="noopener">Top up on Discord</a>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="tools"><h2>History</h2><input type="text" id="hist-search" placeholder="Search key or customer"></div>
+                <div class="table-wrap"><table>
+                    <thead><tr><th>Date</th><th>Type</th><th>Key</th><th>Plan</th><th>Customer</th><th>Expires</th><th style="text-align:right">Amount</th></tr></thead>
+                    <tbody id="hist"></tbody>
+                </table></div>
+            </div>
+        </section>
+
+        <!-- Admin -->
+        <section id="admin" class="hidden">
+            <span class="kicker">Admin</span>
+            <h1>Resellers</h1>
+            <div id="admin-warn"></div>
+            <div class="panel">
+                <h2>Applications</h2>
+                <div id="apps" style="margin-top:14px"></div>
+            </div>
+            <div class="panel">
+                <h2>Resellers</h2>
+                <div class="table-wrap"><table>
+                    <thead><tr><th>Reseller</th><th>Status</th><th>Balance</th><th>Deposited</th><th>Keys</th><th>Since</th><th>Actions</th></tr></thead>
+                    <tbody id="rs"></tbody>
+                </table></div>
+            </div>
+            <div class="panel">
+                <h2>Latest activity</h2>
+                <div class="table-wrap"><table>
+                    <thead><tr><th>Date</th><th>Reseller</th><th>Type</th><th>Key</th><th>Customer / note</th><th style="text-align:right">Amount</th></tr></thead>
+                    <tbody id="act"></tbody>
+                </table></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+    (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var state = { me: null, admin: null };
+        var RULES = [
+            'Sell 1 month keys at exactly €20 and 1 year keys at exactly €50. No discounts, no markup, no bundles.',
+            'Every deposit is at least €200. Keys you create are paid from that balance at 50%.',
+            'Write the real customer on every key. Keys are tied to you.',
+            'If we find anything strange (other prices, resold or shared keys, chargebacks), your account is blocked and every key you created stops working. No refunds.',
+        ];
+
+        function eur(c) { var v = (c || 0) / 100; return '€' + (Number.isInteger(v) ? v : v.toFixed(2)); }
+        function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+        function date(ms) { return ms ? new Date(ms).toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' }) : '—'; }
+        function msg(el, kind, text) { el.innerHTML = text ? '<div class="msg ' + kind + '">' + esc(text) + '</div>' : ''; }
+        function show(id, on) { $(id).classList.toggle('hidden', !on); }
+        async function api(url, body) {
+            var res = await fetch(url, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) } : { credentials: 'same-origin' });
+            var data = {}; try { data = await res.json(); } catch (_) {}
+            if (!res.ok) { var e = new Error(data.error || ('Error ' + res.status)); e.status = res.status; throw e; }
+            return data;
+        }
+        function planById(id) { return (state.plans || []).find(function (p) { return p.id === id; }); }
+
+        function renderRules() {
+            var html = RULES.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('');
+            $('rules').innerHTML = html; $('rules-2').innerHTML = html;
+        }
+        function renderPrices() {
+            $('intro-prices').innerHTML = state.plans.map(function (p) {
+                return '<div class="price-row' + (p.resellable ? '' : ' off') + '"><div><b>' + esc(p.label) + '</b><small>' + (p.resellable ? 'you sell at ' + eur(p.retail) : 'SiegeVille only') + '</small></div>' +
+                    '<div class="sell">' + (p.resellable ? '<s>' + eur(p.retail) + '</s>' : eur(p.retail)) + '</div>' +
+                    '<div class="you">' + (p.resellable ? '<b>' + eur(p.resellerCost) + '</b><small>you pay</small>' : '<small>not available</small>') + '</div></div>';
+            }).join('');
+        }
+        function renderWho(user) {
+            if (!user) { $('who').innerHTML = '<a class="btn btn-sm" href="/remote">Back to Remote</a>'; return; }
+            $('who').innerHTML = '<img src="' + esc(user.avatar) + '" alt=""><b>' + esc(user.globalName || user.username) + '</b>' +
+                '<button class="btn btn-sm" type="button" id="logout">Log out</button>';
+            $('logout').onclick = async function () { try { await api('/api/auth/logout', {}); } catch (_) {} location.reload(); };
+        }
+
+        // ---------- Reseller dashboard ----------
+        function renderDash() {
+            var me = state.me, r = me.reseller;
+            $('dash-title').textContent = 'Hi ' + (r.globalName || r.username);
+            $('s-balance').textContent = eur(r.balance);
+            $('s-keys').textContent = r.keys;
+            $('s-dep').textContent = eur(r.deposited);
+            var cheapest = Math.min.apply(null, state.plans.filter(function (p) { return p.resellable; }).map(function (p) { return p.resellerCost; }));
+            $('s-left').textContent = Math.floor(r.balance / cheapest);
+            var blocked = r.status !== 'active';
+            show('blocked', blocked);
+            if (blocked) $('blocked').textContent = 'Your reseller account is blocked' + (r.blockedReason ? ': ' + r.blockedReason : '') + '. Your keys are suspended. Contact us on Discord.';
+            $('k-btn').disabled = blocked || !me.keyServer;
+            if (!me.keyServer) msg($('key-msg'), 'warn', 'Key creation is not available right now. Try again later.');
+
+            if (!$('plan-pick').children.length) {
+                $('plan-pick').innerHTML = state.plans.filter(function (p) { return p.resellable; }).map(function (p, i) {
+                    return '<label><input type="radio" name="plan" value="' + p.id + '"' + (i === 0 ? ' checked' : '') + '><span class="opt"><b>' + esc(p.label) + '</b><small>you pay ' + eur(p.resellerCost) + ' · sell ' + eur(p.retail) + '</small></span></label>';
+                }).join('');
+                $('plan-pick').addEventListener('change', updateTotal);
+                $('k-qty').addEventListener('input', updateTotal);
+            }
+            updateTotal();
+            renderHistory();
+        }
+        function selectedPlan() { var el = document.querySelector('input[name=plan]:checked'); return planById(el ? el.value : 'monthly'); }
+        function updateTotal() {
+            var p = selectedPlan(), q = Math.max(1, Math.min(10, parseInt($('k-qty').value, 10) || 1));
+            $('k-total').textContent = eur(p.resellerCost * q);
+            $('k-retail').textContent = eur(p.retail) + ' each';
+            $('k-btn').textContent = q === 1 ? 'Create key' : 'Create ' + q + ' keys';
+        }
+        function typeLabel(e) {
+            if (e.type === 'key') return '<span class="pill">Key</span>';
+            if (e.type === 'deposit') return '<span class="pill ok">Deposit</span>';
+            if (e.type === 'block') return '<span class="pill bad">Blocked</span>';
+            if (e.type === 'unblock') return '<span class="pill ok">Unblocked</span>';
+            return esc(e.type);
+        }
+        function renderHistory() {
+            var q = $('hist-search').value.trim().toLowerCase();
+            var rows = (state.me.ledger || []).filter(function (e) {
+                return !q || String(e.token || '').toLowerCase().includes(q) || String(e.customer || '').toLowerCase().includes(q);
+            });
+            $('hist').innerHTML = rows.length ? rows.map(function (e) {
+                var p = planById(e.plan);
+                return '<tr><td>' + date(e.at) + '</td><td>' + typeLabel(e) + '</td><td>' + (e.token ? '<code>' + esc(e.token) + '</code>' : '—') + '</td>' +
+                    '<td>' + (p ? esc(p.label) : '—') + '</td><td>' + esc(e.customer || e.note || '') + '</td><td>' + (e.type === 'key' ? (e.expires ? date(e.expires) : 'never') : '—') + '</td>' +
+                    '<td class="num" style="text-align:right;color:' + (e.amount > 0 ? 'var(--ok)' : 'inherit') + '">' + (e.amount ? (e.amount > 0 ? '+' : '−') + eur(Math.abs(e.amount)) : '—') + '</td></tr>';
+            }).join('') : '<tr><td colspan="7" class="empty">No keys yet.</td></tr>';
+        }
+        $('hist-search').addEventListener('input', function () { if (state.me) renderHistory(); });
+
+        $('key-form').addEventListener('submit', async function (ev) {
+            ev.preventDefault();
+            var p = selectedPlan(), q = parseInt($('k-qty').value, 10) || 1, customer = $('k-customer').value.trim();
+            if (!confirm('Create ' + q + ' × ' + p.label + ' for ' + customer + '?\n' + eur(p.resellerCost * q) + ' will be taken from your balance.\nSell at ' + eur(p.retail) + ' each.')) return;
+            $('k-btn').disabled = true; msg($('key-msg'), '', '');
+            try {
+                var out = await api('/api/reseller/keys', { plan: p.id, quantity: q, customer: customer });
+                msg($('key-msg'), 'ok', out.keys.length + ' key' + (out.keys.length > 1 ? 's' : '') + ' created. Send ' + (out.keys.length > 1 ? 'them' : 'it') + ' to ' + customer + '.' + (out.failed ? ' ' + out.failed + ' failed and were not charged.' : ''));
+                $('new-keys').innerHTML = out.keys.map(function (k) {
+                    return '<div class="key"><code>' + esc(k.token) + '</code><button class="btn btn-sm" type="button" data-copy="' + esc(k.token) + '">Copy</button></div>';
+                }).join('');
+                $('k-customer').value = '';
+                await load(true);
+            } catch (e) { msg($('key-msg'), 'bad', e.message); }
+            finally { $('k-btn').disabled = state.me && state.me.reseller && state.me.reseller.status !== 'active'; }
+        });
+        document.addEventListener('click', function (ev) {
+            var b = ev.target.closest('[data-copy]'); if (!b) return;
+            navigator.clipboard.writeText(b.dataset.copy).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); });
+        });
+
+        // ---------- Application ----------
+        $('apply-form').addEventListener('submit', async function (ev) {
+            ev.preventDefault();
+            try {
+                await api('/api/reseller/apply', { contact: $('a-contact').value, channels: $('a-channels').value, volume: $('a-volume').value, acceptTerms: $('a-terms').checked });
+                await load(true);
+            } catch (e) { msg($('apply-msg'), 'bad', e.message); }
+        });
+        function renderApplication(a) {
+            show('apply-box', !a || a.status === 'rejected');
+            show('app-status', Boolean(a));
+            if (!a) return;
+            if (a.status === 'pending') $('app-status').innerHTML = '<h2>Application under review</h2><p class="muted" style="margin-top:8px;line-height:1.55">Sent on ' + date(a.at) + '. We will contact you at <b style="color:#fff">' + esc(a.contact) + '</b> with the payment details for your first deposit (at least €200).</p>';
+            else if (a.status === 'rejected') $('app-status').innerHTML = '<div class="msg bad" style="margin:0">Your previous application was not accepted' + (a.reason ? ': ' + esc(a.reason) : '') + '. You can apply again below.</div>';
+        }
+
+        // ---------- Admin ----------
+        async function loadAdmin() {
+            state.admin = await api('/api/reseller/admin');
+            var d = state.admin;
+            msg($('admin-warn'), 'warn', d.keyServer ? '' : 'MATRIX_API_URL / MATRIX_API_KEY are not set: resellers cannot create keys and blocking cannot suspend them.');
+            var pending = d.applications.filter(function (a) { return a.status === 'pending'; });
+            $('apps').innerHTML = pending.length ? pending.map(function (a) {
+                return '<div class="app-card"><div class="app-head"><img src="' + esc(a.avatar) + '" alt=""><div><b>' + esc(a.globalName) + '</b> <span class="muted">@' + esc(a.username) + ' · ' + esc(a.id) + '</span></div></div>' +
+                    '<dl><dt>Contact</dt><dd>' + esc(a.contact) + '</dd><dt>Sells on</dt><dd>' + esc(a.channels) + '</dd><dt>Volume</dt><dd>' + esc(a.volume || '—') + '</dd><dt>Applied</dt><dd>' + date(a.at) + '</dd></dl>' +
+                    '<div class="app-actions"><input type="number" min="200" step="1" value="200" aria-label="First deposit in euro" data-dep="' + esc(a.id) + '"><button class="btn btn-sm btn-main" data-approve="' + esc(a.id) + '">Approve with deposit</button><button class="btn btn-sm btn-bad" data-reject="' + esc(a.id) + '">Reject</button></div></div>';
+            }).join('') : '<div class="empty">No pending applications.</div>';
+
+            $('rs').innerHTML = d.resellers.length ? d.resellers.map(function (r) {
+                var active = r.status === 'active';
+                return '<tr><td><b>' + esc(r.globalName || r.username) + '</b><br><span class="muted">@' + esc(r.username) + ' · ' + esc(r.contact) + '</span></td>' +
+                    '<td><span class="pill ' + (active ? 'ok' : 'bad') + '">' + (active ? 'Active' : 'Blocked') + '</span>' + (r.blockedReason ? '<br><span class="muted">' + esc(r.blockedReason) + '</span>' : '') + '</td>' +
+                    '<td class="num">' + eur(r.balance) + '</td><td class="num">' + eur(r.deposited) + '</td><td class="num">' + r.keys + '</td><td>' + date(r.createdAt) + '</td>' +
+                    '<td><div class="app-actions"><button class="btn btn-sm" data-deposit="' + esc(r.id) + '">+ Deposit</button>' +
+                    (active ? '<button class="btn btn-sm btn-bad" data-block="' + esc(r.id) + '">Block all</button>' : '<button class="btn btn-sm" data-unblock="' + esc(r.id) + '">Unblock</button>') + '</div></td></tr>';
+            }).join('') : '<tr><td colspan="7" class="empty">No resellers yet.</td></tr>';
+
+            $('act').innerHTML = d.ledger.length ? d.ledger.map(function (e) {
+                var p = planById(e.plan);
+                return '<tr><td>' + date(e.at) + '</td><td>' + esc(e.resellerName) + '</td><td>' + typeLabel(e) + (p ? ' ' + esc(p.label) : '') + '</td><td>' + (e.token ? '<code>' + esc(e.token) + '</code>' : '—') + '</td>' +
+                    '<td>' + esc(e.customer || e.note || '') + (e.by ? ' <span class="muted">by ' + esc(e.by) + '</span>' : '') + '</td>' +
+                    '<td class="num" style="text-align:right">' + (e.amount ? (e.amount > 0 ? '+' : '−') + eur(Math.abs(e.amount)) : '—') + '</td></tr>';
+            }).join('') : '<tr><td colspan="6" class="empty">Nothing yet.</td></tr>';
+        }
+        $('admin').addEventListener('click', async function (ev) {
+            var t = ev.target.closest('button'); if (!t) return;
+            try {
+                if (t.dataset.approve) {
+                    var amount = Number(document.querySelector('[data-dep="' + t.dataset.approve + '"]').value);
+                    if (!confirm('Approve and record a first deposit of €' + amount + '? Only do this once the money has arrived.')) return;
+                    await api('/api/reseller/admin/approve', { id: t.dataset.approve, amount: amount });
+                } else if (t.dataset.reject) {
+                    var reason = prompt('Reason (shown to the applicant):', ''); if (reason === null) return;
+                    await api('/api/reseller/admin/reject', { id: t.dataset.reject, reason: reason });
+                } else if (t.dataset.deposit) {
+                    var a = prompt('Deposit received, in euro (minimum 200):', '200'); if (a === null) return;
+                    var note = prompt('Note (payment method, reference):', '') || '';
+                    await api('/api/reseller/admin/deposit', { id: t.dataset.deposit, amount: Number(a), note: note });
+                } else if (t.dataset.block) {
+                    var why = prompt('Why are you blocking this reseller? All their keys will be suspended.', ''); if (!why) return;
+                    var out = await api('/api/reseller/admin/block', { id: t.dataset.block, reason: why });
+                    alert('Blocked. Keys suspended: ' + out.changed + '/' + out.keys + (out.failed ? ' (' + out.failed + ' failed, retry with Unblock then Block)' : ''));
+                } else if (t.dataset.unblock) {
+                    if (!confirm('Unblock this reseller and reactivate all their keys?')) return;
+                    var o2 = await api('/api/reseller/admin/unblock', { id: t.dataset.unblock });
+                    alert('Unblocked. Keys reactivated: ' + o2.changed + '/' + o2.keys);
+                } else return;
+                await loadAdmin();
+            } catch (e) { alert(e.message); }
+        });
+        $('tabs').addEventListener('click', function (ev) {
+            var b = ev.target.closest('button[data-tab]'); if (!b) return;
+            document.querySelectorAll('#tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+            var adminTab = b.dataset.tab === 'admin';
+            show('admin', adminTab);
+            show(state.me.reseller ? 'dash' : 'intro', !adminTab);
+            if (adminTab) loadAdmin().catch(function (e) { msg($('admin-warn'), 'bad', e.message); });
+        });
+
+        // ---------- Boot ----------
+        async function load(keepView) {
+            try {
+                var plans = await api('/api/remote/plans');
+                state.plans = plans.plans;
+                renderRules(); renderPrices();
+            } catch (_) {}
+            try {
+                state.me = await api('/api/reseller/me');
+                state.plans = state.me.plans;
+            } catch (e) {
+                state.me = null;
+                if (e.status !== 401) msg($('apply-msg'), 'bad', e.message);
+            }
+            show('loading', false);
+            var me = state.me;
+            renderWho(me && me.user);
+            var adminOpen = keepView && !$('admin').classList.contains('hidden');
+            show('login-box', !me);
+            if (me && me.reseller) { show('intro', false); if (!adminOpen) show('dash', true); renderDash(); }
+            else { show('dash', false); if (!adminOpen) show('intro', true); if (me) renderApplication(me.application); }
+            show('tabs', Boolean(me && me.isAdmin));
+        }
+        load();
+    })();
+    </script>
+</body>
+</html>
